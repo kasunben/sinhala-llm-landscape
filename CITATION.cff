@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this report, please cite it as below."
+type: software
+title: "Sinhala Language Support in Large Language Models: status, resources and gaps"
+authors:
+  - family-names: Benthara
+    given-names: Kasun
+version: "0.1.0"
+date-released: "2026-12-19"
+license: CC-BY-4.0
+repository-code: "https://github.com/kasunben/sinhala-llm-landscape"
+keywords:
+  - Sinhala
+  - large language models
+  - low-resource languages
+  - evaluation
+  - survey
+preferred-citation:
+  type: report
+  title: "Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026"
+  authors:
+    - family-names: Benthara
+      given-names: Kasun
+  year: 2026
+  month: 12
+  version: "0.1.0"
+  url: "https://github.com/kasunben/sinhala-llm-landscape"
