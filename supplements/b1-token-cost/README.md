@@ -1,0 +1,202 @@
+# Sinhala token cost in 14 tokenizers (measurement B1)
+
+Supplement B1 to [*Sinhala Language Support in Large Language Models*](../../paper/sinhala-llm-landscape.md), version 0.1.1 · 19 December 2026  \
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Corrections: [GitHub issues](https://github.com/kasunben/sinhala-llm-landscape/issues).
+
+## Summary
+
+For the same content, Sinhala text needs between 1.2 and 12.4 times more tokens than English text. The value changes with the tokenizer.
+
+We measured 14 tokenizers on two sets of Sinhala text. These are the main results:
+
+- Of the general models, Gemma 3 and Gemma 4 have the lowest cost: 2.3 Sinhala tokens for each English token.
+- SinLlama, a tokenizer with added Sinhala tokens, has a cost of only 1.2.
+- The Mistral tokenizer has no Sinhala tokens. It cuts each Sinhala letter into 3 bytes. Its cost is 12.4. The Nemotron tokenizer gives the same result.
+- No tokenizer damages Sinhala text. Each tokenizer that can decode gives back the exact text, with each zero-width joiner.
+
+Our values agree with a published paper for the three tokenizers that it measured.
+
+This report uses ASD Simplified Technical English (STE).
+
+## Problem
+
+A language model does not read words. It reads small units of text, called tokens. A tokenizer cuts the text into tokens. Each model has its own tokenizer.
+
+If a tokenizer cuts Sinhala into many small tokens, these problems occur:
+
+- Each request costs more, because services charge for each token.
+- The model can hold less Sinhala text in its context window.
+- The model writes Sinhala text more slowly, because it writes one token at a time.
+- During training, the model sees less Sinhala text in each step.
+
+Many Sinhala letter clusters use an invisible character, the zero-width joiner (ZWJ). If a tokenizer removes this character, the text becomes incorrect.
+
+Before this measurement, only one paper gave Sinhala token counts ([Darshana, 2026](https://arxiv.org/abs/2603.25309)). That paper measured three tokenizers. We found no published values for Gemma, Qwen, Mistral or Nemotron. The paper *Sinhala Language Support in Large Language Models*, version 0.1 ([repository](https://github.com/kasunben/sinhala-llm-landscape)), shows this gap in Section 4.1.
+
+## Method
+
+### Text
+
+We used two sets of text.
+
+| Set | Source | Sentences | Sinhala words | Zero-width joiners |
+| --- | --- | --- | --- | --- |
+| Wikipedia | Sinhala Wikipedia (snapshot 2023-11-01), training split only, 2,000 sentences selected with seed 20261219 | 2,000 | 31,214 | 2,473 |
+| FLORES+ | FLORES+ devtest, Sinhala (`sin_Sinh`) and English (`eng_Latn`), the same sentences in the two languages | 1,012 | 20,708 | 1,370 |
+
+The Wikipedia sample does not use the validation or test split. These splits stay sealed for later model tests. All text is in Unicode normalization form NFC.
+
+### Tokenizers
+
+We measured 14 tokenizers with three tools:
+
+- **GGUF vocabulary:** the vocabulary inside the GGUF model files of six models that we run locally, read with `llama-tokenize`. This tool counts tokens only. It cannot decode them.
+- **Hugging Face `tokenizer.json`:** read with the `tokenizers` library (version 1.0.0).
+- **OpenAI encodings:** read with the `tiktoken` library (version 0.14.0).
+
+We downloaded only the tokenizer files, not the model weights. Each file agrees with the size or the hash that Hugging Face publishes for it.
+
+### Counts
+
+For each tokenizer, we recorded these values:
+
+1. The number of tokens.
+2. The number of tokens for each word. A word is the text between two spaces.
+3. The number of characters for each token.
+4. On FLORES+: the number of Sinhala tokens, divided by the number of English tokens for the same sentences.
+5. If the decoded text is the same as the original text.
+6. If each zero-width joiner stays in the decoded text.
+
+We joined the sentences with one space. We did not add special tokens, such as a start token.
+
+Value 4 is the most important value. It compares each tokenizer with itself on the same content. Thus, it does not depend on how we count Sinhala words.
+
+## Results
+
+### Sinhala against English
+
+![Sinhala needs 1.2 to 12.4 times the English tokens for the same text](figures/sinhala-english-token-ratio.png)
+
+*Measured 2026-12-19 with scripts/03-token-cost.py · FLORES+ devtest, 1,012 Sinhala and English sentences · 14 tokenizers*
+
+The best tokenizer needs 1.2 Sinhala tokens for each English token. The worst needs 12.4. Of the general models, Gemma has the lowest cost (2.28).
+
+### Tokens for each word and decoding
+
+The two text sets give the same order. The values on FLORES+ are 3% to 7% lower than on Wikipedia. All counts are also in [`results/`](results/) as CSV.
+
+| Tokenizer | Tool | Tokens for each word, Wikipedia | Tokens for each word, FLORES+ | Text and ZWJ unchanged after decoding |
+| --- | --- | --- | --- | --- |
+| SinLlama (Llama 3 with Sinhala tokens added) | tokenizer.json | 1.66 | 1.54 | Yes |
+| Gemma 4 (12B, 26B A4B) | GGUF | 3.18 | 2.98 | Not examined |
+| Gemma 3 | tokenizer.json | 3.18 | 2.98 | Yes |
+| OpenAI o200k | tiktoken | 3.62 | 3.49 | Yes |
+| Phi-4-mini | tokenizer.json | 3.62 | 3.49 | Yes |
+| Llama 4 Scout | tokenizer.json | 3.71 | 3.52 | Yes |
+| Inkling 2 Mini | GGUF | 4.00 | 3.86 | Not examined |
+| Qwen4 35B A3B, Qwen3.8 Flash Next | GGUF | 5.12 | 4.93 | Not examined |
+| DeepSeek V3 | tokenizer.json | 6.13 | 5.98 | Yes |
+| Qwen3 | tokenizer.json | 9.47 | 9.26 | Yes |
+| Llama 3.1 | tokenizer.json | 11.63 | 11.37 | Yes |
+| OpenAI cl100k (GPT-4) | tiktoken | 11.71 | 11.44 | Yes |
+| Ministral 3 8B (Mistral Tekken) | tokenizer.json | 16.99 | 16.60 | Yes |
+| Nemotron 3.5 Super | GGUF | 16.99 | 16.60 | Not examined |
+
+## Findings
+
+### 1. Sinhala costs more than English in all tokenizers
+
+Each tokenizer needs more tokens for Sinhala than for English. The difference is 1.2 times for the best tokenizer and 12.4 times for the worst.
+
+### 2. Gemma has the lowest cost of the general models
+
+Gemma 3 and Gemma 4 need 2.3 Sinhala tokens for each English token. The two models give the same count, to the token. Thus, they almost certainly use the same vocabulary.
+
+### 3. Added Sinhala tokens almost remove the extra cost
+
+SinLlama is the Llama 3 tokenizer with added Sinhala tokens. Llama 3.1 needs 8.7 Sinhala tokens for each English token. SinLlama needs 1.2. The added tokens decrease the cost by approximately 7 times.
+
+### 4. Mistral has no Sinhala tokens
+
+The Mistral tokenizer (Tekken, 131,072 entries) has no token for a full Sinhala letter. We examined each of its 530,344 tokens on the Wikipedia sample. No token contains a full Sinhala character. Thus, the tokenizer cuts each Sinhala letter into its 3 UTF-8 bytes. The Nemotron tokenizer gives the same count, to the token.
+
+### 5. New tokenizers cost less than old tokenizers
+
+On FLORES+:
+
+- OpenAI o200k needs 3.2 times fewer tokens than the older cl100k.
+- Llama 4 Scout needs 3.2 times fewer tokens than Llama 3.1.
+- Qwen4 needs 1.9 times fewer tokens than Qwen3.
+
+The Qwen3 vocabulary has a high cost (7.0), but the Qwen3 web page names Sinhala as a supported language.
+
+### 6. No tokenizer damages Sinhala text
+
+Ten tokenizers can decode. For each of them, the decoded text is the same as the original text. Each zero-width joiner stays in the text. The four GGUF vocabularies were not examined, because `llama-tokenize` cannot decode. Gemma 3 has the same vocabulary as Gemma 4, so this result is probably also correct for Gemma 4.
+
+Thus, the ZWJ errors in other reports do not come from these tokenizers. One cause in other reports is the NLLB normaliser, which removes the ZWJ.
+
+## Validation
+
+Four checks show that the method is correct.
+
+### Comparison with a published paper
+
+[Darshana (2026)](https://arxiv.org/abs/2603.25309) measured three of our tokenizers on a different Sinhala corpus of 30 million sentences. Our values are 7% to 10% higher, in the same order.
+
+| Tokenizer | Tokens for each word (our Wikipedia sample) | Tokens for each word (Darshana, 2026) | Our value ÷ their value |
+| --- | --- | --- | --- |
+| OpenAI o200k | 3.62 | 3.324 | 1.09 |
+| Llama 4 Scout | 3.71 | 3.476 | 1.07 |
+| DeepSeek V3 | 6.13 | 5.581 | 1.10 |
+
+The difference is almost constant. A different corpus and a different method of counting words can cause a constant difference. An error in one tokenizer cannot cause it.
+
+### Agreement of the two text sets
+
+All 14 tokenizers are in the same order on the two text sets. On FLORES+, the tokens for each word are 3% to 7% lower than on Wikipedia.
+
+### Equal counts for equal vocabularies
+
+Three pairs gave the same count, to the token, on the two text sets:
+
+- Gemma 3 and Gemma 4.
+- OpenAI o200k and Phi-4-mini. These two counts come from two different tools (`tiktoken` and `tokenizers`).
+- Mistral (Ministral 3 8B) and Nemotron 3.5 Super.
+
+### English baseline
+
+English needs approximately 1.23 tokens for each word in Gemma (27,046 tokens for 21,901 words). Other reports give approximately 1.3.
+
+## Limits
+
+- **Formal text only.** Wikipedia and FLORES+ are formal, written text. FLORES+ is a professional translation from English. Informal text, social media text and code-mixed text can give different results.
+- **Cost, not quality.** A low token count does not show that a model writes good Sinhala. It shows only the cost.
+- **Words are approximate.** We count a word as the text between two spaces. This is only an approximation for Sinhala. The Sinhala ÷ English ratio does not use word counts.
+- **No decoding for GGUF vocabularies.** We did not examine the decoded text for Gemma 4, Inkling 2 Mini, Qwen4 and Nemotron.
+- **Closed models are not included.** We did not measure Claude or Gemini. Their token counts are available only through paid services with keys. We did not measure Kimi, because its tokenizer needs code from its repository.
+- **One tokenizer for each family.** For Mistral, we measured the tokenizer of Ministral 3 8B only. Other Mistral models can use different tokenizers.
+
+## Data, code and AI assistance
+
+### Code
+
+The script `03-token-cost.py` does all steps: it selects the sample, pairs the FLORES+ sentences and counts the tokens. It uses only the Python standard library, and `tokenizers` and `tiktoken` for those tools. It has a self-test. The script is in this repository: [`scripts/03-token-cost.py`](../../scripts/03-token-cost.py).
+
+### Data
+
+We do not publish the text samples or the tokenizer files. Their licences and gate terms do not permit it, or we did not read them for that use. The file [`results/files.sha256`](results/files.sha256) gives the SHA-256 hash of the Wikipedia sample (`3b2c562a…483d`) and of each tokenizer file. Thus, other persons can find the same files.
+
+All measurements ran on 2026-12-19 on one CPU, with no GPU. Each run took less than one minute.
+
+### AI assistance
+
+Claude (Anthropic) wrote the script, ran the measurements and wrote this report, under the direction of the author. The author accepted the gate terms and downloaded the gated files. A person did not examine each count. The checks in the Validation section were done by script.
+
+### References
+
+- Kusal Darshana. 2026. [Separate Before You Compress: The WWHO Tokenization Architecture](https://arxiv.org/abs/2603.25309). arXiv:2603.25309.
+- FLORES+ (Open Language Data Initiative). [openlanguagedata/flores\_plus](https://huggingface.co/datasets/openlanguagedata/flores_plus), devtest split.
+- Wikimedia. [Sinhala Wikipedia dataset](https://huggingface.co/datasets/wikimedia/wikipedia), snapshot 2023-11-01.
+- Kasun Benthara. 2026. [Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026](https://github.com/kasunben/sinhala-llm-landscape). Version 0.1.
+- Tokenizers: [Gemma 3](https://huggingface.co/google/gemma-3-27b-it), [Llama 3.1](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct), [Qwen3](https://huggingface.co/Qwen/Qwen3-8B), [DeepSeek V3](https://huggingface.co/deepseek-ai/DeepSeek-V3), [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct), [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512), [SinLlama](https://huggingface.co/polyglots/SinLlama_v01), [tiktoken](https://github.com/openai/tiktoken).

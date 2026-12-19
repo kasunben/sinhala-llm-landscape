@@ -5,7 +5,7 @@ title: "Sinhala Language Support in Large Language Models: status, resources and
 authors:
   - family-names: Benthara
     given-names: Kasun
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/kasunben/sinhala-llm-landscape"
@@ -14,6 +14,7 @@ keywords:
   - large language models
   - low-resource languages
   - evaluation
+  - tokenization
   - survey
 preferred-citation:
   type: report
@@ -23,5 +24,5 @@ preferred-citation:
       given-names: Kasun
   year: 2026
   month: 12
-  version: "0.1.0"
+  version: "0.1.1"
   url: "https://github.com/kasunben/sinhala-llm-landscape"

@@ -1,0 +1,18 @@
+# SHA-256 of every input file of measurement B1 (2026-12-19). Check a copy with: sha256sum -c (after placing the files under these names).
+# Not listed: the GGUF model files (7 to 72 GB; only their vocabularies were used): gemma-4-12B-it-qat-UD-Q4_K_XL.gguf, Inkling-2-Mini-NVFP4.gguf, Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf, NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-Q4_0.gguf.
+# Text
+3b2c562ab2fcf5ee5c63d8f8e4db5b5284ff4b867356e9d39d041cf6e470483d  sample-train-2000.txt
+111d661ffe8bb7f3ee3f6a4d8d644a8f28856b476df4ef74890f7bc97b1ab890  flores_plus/sin_Sinh.jsonl
+afa116a2ffb7de95aa320c11c229301d76a8108cba3125744c10304ffaa128bd  flores_plus/eng_Latn.jsonl
+# Tokenizers (Hugging Face repository as folder name, underscore for slash)
+621ac2e32d0dba658404412318818aaa8ce8cda492e59830109d8da6b517fb41  tokenizers/deepseek-ai_DeepSeek-V3/tokenizer.json
+4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795  tokenizers/google_gemma-3-27b-it/tokenizer.json
+79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4  tokenizers/meta-llama_Llama-3.1-8B-Instruct/tokenizer.json
+172c9eb4beafc72601690da3ccfcede5c2e6806a8d5ec1fca33e22acea8023a4  tokenizers/meta-llama_Llama-4-Scout-17B-16E-Instruct/tokenizer.json
+382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea  tokenizers/microsoft_Phi-4-mini-instruct/tokenizer.json
+99cf274236c60277fcfad861a5a1007518687ad06ba8938760f50b55ffa0b1ef  tokenizers/mistralai_Ministral-3-8B-Instruct-2512/tokenizer.json
+549f579ab85fa6f63fe7d9a4d9e62918011c35bebf45c6bb8000a6ae89a9a3d7  tokenizers/polyglots_SinLlama_v01/tokenizer.json
+aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  tokenizers/Qwen_Qwen3-8B/tokenizer.json
+# tiktoken encodings, stored by tiktoken under these cache names: o200k_base, cl100k_base
+446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d  tokenizers/tiktoken/fb374d419588a4632f3f557e76b4b70aebbca790
+223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7  tokenizers/tiktoken/9b5ad71b2ce5302211f9c61530b329a4922fc6a4

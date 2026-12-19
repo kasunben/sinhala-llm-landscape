@@ -1,0 +1,15 @@
+tokenizer,tool,sinhala_tokens,tokens_per_word,characters_per_token,exact_round_trip,zwj_kept
+"Gemma 4 (12B, 26B A4B)",GGUF vocabulary,99230,3.18,2.06,not tested,not tested
+Inkling 2 Mini,GGUF vocabulary,124834,4.00,1.63,not tested,not tested
+"Qwen4, Qwen3.8 Flash Next",GGUF vocabulary,159691,5.12,1.28,not tested,not tested
+Nemotron 3.5 Super,GGUF vocabulary,530344,16.99,0.38,not tested,not tested
+Qwen3,tokenizer.json,295506,9.47,0.69,yes,yes
+DeepSeek V3,tokenizer.json,191416,6.13,1.07,yes,yes
+Phi-4-mini,tokenizer.json,113060,3.62,1.80,yes,yes
+SinLlama (extended Llama 3),tokenizer.json,51778,1.66,3.94,yes,yes
+OpenAI o200k,tiktoken o200k_base,113060,3.62,1.80,yes,yes
+OpenAI cl100k,tiktoken cl100k_base,365641,11.71,0.56,yes,yes
+Ministral 3 8B (Tekken),tokenizer.json,530344,16.99,0.38,yes,yes
+Gemma 3,tokenizer.json,99230,3.18,2.06,yes,yes
+Llama 3.1,tokenizer.json,363142,11.63,0.56,yes,yes
+Llama 4 Scout,tokenizer.json,115742,3.71,1.76,yes,yes
