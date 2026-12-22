@@ -2,7 +2,7 @@
 
 A report on how well current large language models handle Sinhala, what open resources exist (papers, benchmarks, datasets, models, speech data and tools), and which gaps remain. Status as of December 2026.
 
-**Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md)
+**Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md) · DOI: [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
 
 **Version 0.1.2** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 adds [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
 
@@ -76,7 +76,12 @@ Facts about Sinhala support change quickly. If a figure is wrong or out of date,
 
 ## How to cite
 
-Use the "Cite this repository" button on GitHub, or the entry in [`CITATION.cff`](CITATION.cff). Releases are to be archived on Zenodo, each with its own DOI; the DOI will be added here once the first one exists.
+Use the "Cite this repository" button on GitHub, or the entry in [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI:
+
+- All versions (always the latest): [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
+- Version 0.1.2: [10.5281/zenodo.25522133](https://doi.org/10.5281/zenodo.25522133)
+
+Cite the DOI of all versions, or the DOI of the version that you used if a later version changes a result.
 
 ## Licence
 
