@@ -1,0 +1,34 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "ihalage-llama3-sinhala",
+  "tag": "belebele-en-probs",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-en.jsonl",
+  "items_sha256": "345ffe43631008e5457810d2714ad23a083bbd58553ff38bdb93b016cd12138f",
+  "served_model_names": [
+    "ihalage-llama3-sinhala"
+  ],
+  "mode": "probs-chat",
+  "wrap": "none",
+  "hf_tokenizer": null,
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "letter_is_top": 900,
+  "requested": 900,
+  "answered": 900,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 165324,
+  "completion_tokens": 900,
+  "request_seconds": 106.4,
+  "wall_seconds": 107.0,
+  "started": "2026-12-22T14:12:16+00:00",
+  "finished": "2026-12-22T14:14:03+00:00",
+  "complete": true
+}

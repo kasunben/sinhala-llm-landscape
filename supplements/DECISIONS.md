@@ -8,7 +8,15 @@ If you think that a decision is wrong, or that we did not consider a model, plea
 
 | Date | Supplement | Item | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| 2026-12-22 | B1 | SinhalaLLM 1.7B in the ratio figure | Included | Its ratio (1.16) compares correctly with the other tokenizers. The first version of 0.1.4 left it out only because the figure already existed. |
+| 2026-12-22 | B2 | `iCIIT/SinhaLM-Sinhala-Gemma-3-4b-it-FT` | Not tested yet | It is an adapter (LoRA) with 18 downloads. To test it, we must also download the Gemma 3 4B model and merge the adapter. |
+| 2026-12-22 | B2 | Sinhala run of `ihalage/llama3-sinhala` with probabilities in chat | Not in the results table; described in the text | On 40 questions, the server gave no probabilities, because the most probable first token was a part of a Sinhala character. The script stops on such a reply, and we did not change the script. |
+| 2026-12-22 | B2 | The older Sinhala GPT-2 and GPT-Neo models | Not tested in B2 | They are small base models without instruction training. Only their tokenizers are in B1. |
+| 2026-12-22 | B1 | Four Sinhala GPT-2 and GPT-Neo tokenizers in the ratio figure | Included | Their English costs are normal (1.2 to 1.9 tokens for each word), so their ratios compare correctly. |
+| 2026-12-22 | B1 | NanoGPT 98M and `flax-community/Sinhala-gpt2` in the ratio figure | Left out of the figure; shown in the table | Their ratios (0.55 and 0.65) are low because English is expensive in their vocabularies (approximately 2.6 and 6.0 tokens for each word). |
+| 2026-12-22 | B1 | `keshan/sinhala-gpt2-newswire`, `Ransaka/sinhala-gpt-lyrics`, `Suchinthana/sinhala-gpt-neo-cc100` and `-siwiki` | Not measured | Their `tokenizer.json` is the same file as that of a measured model (the same Hugging Face file id). |
+| 2026-12-22 | B1 | `enzer1992/gpt-sinhala` | Not measured | It has no `tokenizer.json`. |
+| 2026-12-22 | B1 | `si_tokenizer.py` of `keshan/sinhala-gpt2` | Not run; only `tokenizer.json` used | We do not run code from model repositories. |
+| 2026-12-22 | B1 | SinhalaLLM 1.7B in the ratio figure | Included | Its ratio (1.16) compares correctly with the other tokenizers. The first version of 1.0 left it out only because the figure already existed. |
 | 2026-12-22 | B2 | The three community models in the Belebele figure | Left out of the figure; shown in a table | They are at the random level. Bars near 25% beside models at 84 to 96% add no information. |
 | 2026-12-22 | B1 | NanoLlama 250M in the ratio figure | Left out of the figure; shown in the table | Its ratio (0.45) is low because English is expensive in its vocabulary (2.86 tokens for each word), not because Sinhala is cheap. The ratio does not compare it correctly with the other tokenizers. |
 | 2026-12-22 | B1 | `Captainsl/SinhalaLLM` as a tokenizer | Not counted as a new tokenizer | Its vocabulary is the same as the SinLlama vocabulary, entry by entry. |

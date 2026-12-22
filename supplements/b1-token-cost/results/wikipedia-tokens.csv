@@ -17,3 +17,9 @@ SinhalaLM (added 2026-12-22),word BPE (own copy),87070,2.79,2.34,no,no
 NanoLlama 250M (added 2026-12-22),GGUF vocabulary (decoded with llama-server),45395,1.45,4.49,yes,yes
 SinhalaLLM 1.7B (added 2026-12-22),tokenizer.json,51954,1.66,3.93,yes,yes
 Captainsl/SinhalaLLM (added 2026-12-22; same vocabulary as SinLlama),tokenizer.json,51778,1.66,3.94,yes,yes
+NanoGPT 98M (added 2026-12-22),GGUF vocabulary (decoded with llama-server),50702,1.62,4.02,yes,yes
+flax-community/Sinhala-gpt2 (added 2026-12-22; also keshan/sinhala-gpt2-newswire),tokenizer.json,133381,4.27,1.53,yes,yes
+keshan/sinhala-gpt2 (added 2026-12-22),tokenizer.json,133044,4.26,1.53,yes,yes
+Ransaka/sinhala-gpt2 (added 2026-12-22; also Ransaka/sinhala-gpt-lyrics),tokenizer.json,138536,4.44,1.47,yes,yes
+Suchinthana/sinhala-gpt-neo (added 2026-12-22; also -cc100 and -siwiki),tokenizer.json,529842,16.97,0.38,yes,yes
+yasas/gpt2-sinhala-large (added 2026-12-22),tokenizer.json,132919,4.26,1.53,no,yes

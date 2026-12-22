@@ -9,3 +9,5 @@ Muse Glimmer 1.5 30B,Qwen4 35B A3B,Sinhala,92,57
 Muse Glimmer 1.5 30B,Qwen4 35B A3B,English,65,43
 Llama 3 8B + SinLlama (base),Llama 3 8B (base),Sinhala,166,174
 Llama 3 8B + SinLlama (base),Llama 3 8B (base),English,39,356
+ihalage/llama3-sinhala,Llama 3 8B Instruct,Sinhala,134,192
+ihalage/llama3-sinhala,Llama 3 8B Instruct,English,48,95

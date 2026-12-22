@@ -30,11 +30,12 @@ e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7  meta-llama/Met
 e83a626579c2d9143a3f99070a0ff6f969b3345e76596c8e3debf69808e64926  polyglots/SinLlama_v01/adapter_model.safetensors
 0aa128f93a40e67c29d7d57d92f8d5c5215cb01aa1a1084722338a99380c9ea1  polyglots/SinLlama-Instruct-BactrianX/tokenizer.json
 549f579ab85fa6f63fe7d9a4d9e62918011c35bebf45c6bb8000a6ae89a9a3d7  polyglots/SinLlama_v01/tokenizer.json
-# Community Sinhala models, downloaded 2026-12-22 (added in version 0.1.4)
+# Community Sinhala models, downloaded 2026-12-22 (added in version 1.0; ihalage/llama3-sinhala as a GGUF copy)
 b138b1c7ea64831fb98e1f7922756dcb3f6cb1b86ae76e5c4dbd5df371d18d31  rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF/Sinhala-NanoLlama-250M-Instruct-F16.gguf
 82f2320af1920ec49e24e29250b0cb77948f6a8c7cecdc5326e3837903d1a144  namindu94/SinhalaLLM-1.7B/SinhalaLLM-v2.1-Q8_0.gguf
 d8441276aafbbf41e0d5ebb34d5394b8051102d6c29e696660c1b8845d4583f7  Captainsl/SinhalaLLM/SinhalaLLM.f16.gguf
 0a27f82eb1e3c8f36dbeb2b00f3fc6c1edc033089441e221d9c8e16b0a4c89c5  Captainsl/SinhalaLLM/tokenizer.json
+3c02d823510c76f9ceb9d162c652dfff6199b292ea754da9819d6674fccac2e5  featherless-ai-quants/ihalage-llama3-sinhala-GGUF/ihalage-llama3-sinhala-Q8_0.gguf
 # Models that were on the machine before; hashes from the list made at their download
 d4fcaf47c7f3efbbe057bcf2e516076b7a517017308284b2032c92851edfbd37  ggml-org/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf
 078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d  Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf

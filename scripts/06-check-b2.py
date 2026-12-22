@@ -74,6 +74,13 @@ for run, model, scoring in (
         ("SinhalaLLM-1.7B-v2.1.belebele-{l}-probs", "SinhalaLLM 1.7B v2.1", PCHAT)):
     for code, language in (("si", "Sinhala"), ("en", "English")):
         BELEBELE_ROWS[run.format(l=code)] = (model, scoring, language)
+# ihalage/llama3-sinhala (added 2026-12-22): its Sinhala chat-probability run is not complete (see the B2 README),
+# and the plain-text run is in Sinhala only, so these rows are given one by one.
+BELEBELE_ROWS.update({
+    "ihalage-llama3-sinhala.belebele-si": ("ihalage/llama3-sinhala", CHAT, "Sinhala"),
+    "ihalage-llama3-sinhala.belebele-en": ("ihalage/llama3-sinhala", CHAT, "English"),
+    "ihalage-llama3-sinhala.belebele-en-probs": ("ihalage/llama3-sinhala", PCHAT, "English"),
+    "ihalage-llama3-sinhala.belebele-si-raw": ("ihalage/llama3-sinhala", PLAIN, "Sinhala")})
 
 # The rows of results/belebele-low-reasoning-sample.csv: (no reasoning run, low reasoning run).
 LOW_ROWS = {"Inkling 2 Mini": ("Inkling-2-Mini-NVFP4.belebele-si-100-final", "Inkling-2-Mini-NVFP4.belebele-si-100-low"),

@@ -17,10 +17,17 @@ aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  tokenizers/Qwe
 5883d40718e284bcb6b4522c3f8ebda03bbeb6ab45e4c7a3cbda44274633ff38  tokenizers/LankaAI_SinhalaLM-V.0.0.1/bpe_vocabulary.json
 568fb42bf4c6d6e1d4490841a7d9cfb6c6fa65d5853e1114da4d1ee1b78b2453  tokenizers/LankaAI_SinhalaLM-V.0.0.1/tokenizer.json
 d0c555eec70caecd08999d27dc8454d8d40325db43d40fdce2877b803a860437  tokenizers/LankaAI_SinhalaLM-V.0.0.1-it/modeling_sinhalalm.py
-# Community Sinhala models, added 2026-12-22 (version 0.1.4). NanoLlama: its vocabulary is inside the GGUF file, so the GGUF file is listed
+# Community Sinhala models, added 2026-12-22 (version 1.0). NanoLlama: its vocabulary is inside the GGUF file, so the GGUF file is listed
 b138b1c7ea64831fb98e1f7922756dcb3f6cb1b86ae76e5c4dbd5df371d18d31  tokenizers/rasikarsw_Sinhala-NanoLlama-250M-Instruct-GGUF/Sinhala-NanoLlama-250M-Instruct-F16.gguf
 92eb9e4b8595d2c99deb4bae19e7127c9744e7bb9c7580e8e3c6beace806671e  tokenizers/namindu94_SinhalaLLM-1.7B/tokenizer.json
 0a27f82eb1e3c8f36dbeb2b00f3fc6c1edc033089441e221d9c8e16b0a4c89c5  tokenizers/Captainsl_SinhalaLLM/tokenizer.json
+# More community Sinhala tokenizers, added 2026-12-22 (version 1.0). NanoGPT: its vocabulary is inside the GGUF file
+ad525f614a691386a2582842c433bce975b3c05165410c0349f801c8b30be5e3  tokenizers/rasikarsw_Sinhala-NanoGPT-98M-Instruct-GGUF/Sinhala-NanoGPT-98M-Instruct-F16.gguf
+36f67afe821791c1b5f49f48dd6fd76052200146c4aef75019f46ece59bc0bff  tokenizers/flax-community_Sinhala-gpt2/tokenizer.json
+7b05daa54bc4918396f0e5c2e20c15e720f98eb46c658873ffeaf4576c8b7bb8  tokenizers/keshan_sinhala-gpt2/tokenizer.json
+cbde3a9673308a11e8451ebd773667c868bc5f479e4c1e5bc80f0c7268fb8981  tokenizers/Ransaka_sinhala-gpt2/tokenizer.json
+05bd839353f8feb68d8ee3930b357f2b8d696b544bfb1c83fed7ed9bd27c6986  tokenizers/Suchinthana_sinhala-gpt-neo/tokenizer.json
+56d24432d808166911a3673ed3ddb7ae672caaa890cca71926752eff11fbd7be  tokenizers/yasas_gpt2-sinhala-large/tokenizer.json
 # tiktoken encodings, stored by tiktoken under these cache names: o200k_base, cl100k_base
 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d  tokenizers/tiktoken/fb374d419588a4632f3f557e76b4b70aebbca790
 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7  tokenizers/tiktoken/9b5ad71b2ce5302211f9c61530b329a4922fc6a4

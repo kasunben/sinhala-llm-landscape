@@ -1,17 +1,21 @@
 # Changelog
 
-## 0.1.4 (not released)
+## Version plan
 
-Adds three small Sinhala models from the community to the two supplements. The paper text is unchanged.
+From 22 December 2026, the working versions are 1.x. They are not tagged and not released. More measurements are added under 1.x. When they are complete, the paper text is updated fully, and version 2.0 is tagged and released at one time, with a new Zenodo DOI. The latest released version is 0.1.3.
 
+## 1.0 (working version, not released)
+
+Adds Sinhala models from the community to the two supplements: eight tokenizers to B1 and four models to B2. Starts to add the results of B1 and B2 to the paper text.
+
+- Paper: the results of B1 and B2 added to the abstract and to Sections 1, 4.1, 4.2, 5.2 (the model table), 6, 7, 8 and 9, and to the AI-assistance statement. The version line says 1.0 (working version, not released).
 - Supplement B1: two tokenizers added, now 17 (measured 2026-12-22). NanoLlama 250M (`rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF`) needs 1.37 tokens for each Sinhala word on FLORES+, the lowest measured, and keeps each zero-width joiner; its tokens were decoded with the llama.cpp server. SinhalaLLM 1.7B (`namindu94/SinhalaLLM-1.7B`) needs 1.55. `Captainsl/SinhalaLLM` has the SinLlama tokenizer, so it is not a new tokenizer. New Finding 8; the two CSV files and `files.sha256` have the new rows.
 - Supplement B2: the same three models on Belebele (measured 2026-12-22). All three are at the random level in Sinhala: NanoLlama 250M 28.7% and SinhalaLLM 1.7B 24.3% with letter probabilities; `Captainsl/SinhalaLLM` (100 questions) gives no answer letters. New Finding 12. Nine runs added to `runs/` (now 55), with the CSV rows and model hashes.
 - Supplement B1, figure: SinhalaLLM 1.7B added to the ratio figure (1.16, the lowest); now 15 tokenizers in the figure.
+- Supplement B1: six more community tokenizers, now 23 (measured 2026-12-22): NanoGPT 98M (1.52 tokens for each Sinhala word, each joiner kept) and five older Sinhala GPT-2 and GPT-Neo tokenizers. Four of them need about 4.2 tokens for each word, because the GPT-2 pre-tokenizer splits the text before each vowel sign; `Suchinthana/sinhala-gpt-neo` has the English GPT-Neo tokenizer (16.57). New Finding 9; four of them added to the ratio figure, now 19 tokenizers in the figure (1.2 to 12.7 times).
+- Supplement B2: `ihalage/llama3-sinhala` on Belebele (measured 2026-12-22): 49.2% in Sinhala and 81.2% in English in chat, below Llama 3 8B Instruct (55.7%, 86.4%); 55.1% in Sinhala with the prompt as plain text. Its Sinhala run with probabilities in chat is not complete (40 questions with no answer) and is not in the results. New Finding 13 and Summary item 9. Four runs added to `runs/` (now 59).
 - `supplements/DECISIONS.md`: new. A log of each model, tokenizer, test or figure item that was left out or tested in a different way, with the reason.
-- `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 192 same, 0 different.
-
-## Not released
-
+- `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 204 same, 0 different (with the `ihalage/llama3-sinhala` rows).
 - `register/`: a list of the 420 Hugging Face models that we considered for the supplements (read 2026-12-22), with the decision and the reason for each.
 
 ## 0.1.3 (December 2026)

@@ -40,10 +40,10 @@ The searches miss models that do not have "sinhala" or "sinllama" in the name an
 
 | Decision | Models | Rule |
 |---|---|---|
-| tested | 6 | In B1, B2 or both. The reason gives the date and what was measured. |
-| candidate (B1) | 11 | Older Sinhala GPT-2 and GPT-Neo models with their own Sinhala tokenizer files. Too small and not instruction-tuned for B2; their tokenizers can go into B1. |
+| tested | 14 | In B1, B2 or both. The reason gives the date and what was measured. |
+| candidate (B1) | 0 | Older Sinhala GPT-2 and GPT-Neo models with their own Sinhala tokenizer files. Too small and not instruction-tuned for B2; their tokenizers can go into B1. All were measured or found identical on 22 December 2026. |
 | later (B3) | 41 | Trained for SinhalaMMLU (mostly the teams of the SinhalaMMLU shared task). They belong with measurement B3. |
-| not tested | 316 | General multilingual models with the `si` tag (not Sinhala models; general models are chosen by family, from the served models and the main providers), copies or quantizations of a tested model, and fine-tunes or adapters with few downloads and the base model's tokenizer. |
+| not tested | 319 | General multilingual models with the `si` tag (not Sinhala models; general models are chosen by family, from the served models and the main providers), copies or quantizations of a tested model, and fine-tunes or adapters with few downloads and the base model's tokenizer. |
 | out of scope | 46 | Speech, OCR, language-identification and classifier models. B1 and B2 measure text models. |
 
 Most decisions rest only on the API entry: the name, the task tag, the file list and the download count. The `evidence` column says so for each row. Rows with "card and files read" were checked by a person.

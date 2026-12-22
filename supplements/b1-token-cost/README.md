@@ -1,13 +1,13 @@
-# Sinhala token cost in 17 tokenizers (measurement B1)
+# Sinhala token cost in 23 tokenizers (measurement B1)
 
-Supplement B1 to [*Sinhala Language Support in Large Language Models*](../../paper/sinhala-llm-landscape.md), version 0.1.1 · 19 December 2026; SinhalaLM added in version 0.1.3, NanoLlama 250M and SinhalaLLM 1.7B in version 0.1.4 · 22 December 2026  \
+Supplement B1 to [*Sinhala Language Support in Large Language Models*](../../paper/sinhala-llm-landscape.md), version 0.1.1 · 19 December 2026; SinhalaLM added in version 0.1.3, NanoLlama 250M, SinhalaLLM 1.7B and six more community tokenizers in version 1.0 · 22 December 2026  \
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Corrections: [GitHub issues](https://github.com/kasunben/sinhala-llm-landscape/issues).
 
 ## Summary
 
-For the same content, Sinhala text needs between 1.2 and 12.4 times more tokens than English text. The value changes with the tokenizer.
+For the same content, Sinhala text needs between 1.2 and 12.7 times more tokens than English text. The value changes with the tokenizer.
 
-We measured 17 tokenizers on two sets of Sinhala text. These are the main results:
+We measured 23 tokenizers on two sets of Sinhala text. These are the main results:
 
 - Of the general models, Gemma 3 and Gemma 4 have the lowest cost: 2.3 Sinhala tokens for each English token.
 - SinLlama, a tokenizer with added Sinhala tokens, has a cost of only 1.2.
@@ -15,6 +15,7 @@ We measured 17 tokenizers on two sets of Sinhala text. These are the main result
 - No tokenizer of a general model damages Sinhala text. Each of them that can decode gives back the exact text, with each zero-width joiner.
 - SinhalaLM, a small model trained only for Sinhala, has a tokenizer that removes each zero-width joiner. Its vocabulary has no token for this character. Thus, after decoding, words such as ශ්‍රී are incorrect.
 - NanoLlama 250M, a small model trained only for Sinhala, has the lowest Sinhala cost of all: 1.37 tokens for each Sinhala word on FLORES+. It keeps each zero-width joiner. SinhalaLLM 1.7B, with Sinhala tokens added to SmolLM2, needs 1.55, almost the same as SinLlama.
+- Four older Sinhala GPT-2 tokenizers need approximately 4.2 tokens for each Sinhala word, although each has 14,000 to 48,000 Sinhala tokens. The GPT-2 rule that divides the text before tokenization makes a division before each Sinhala vowel sign. Thus, no token can contain a vowel sign in the middle of a word.
 
 Our values agree with a published paper for the three tokenizers that it measured.
 
@@ -50,14 +51,14 @@ The Wikipedia sample does not use the validation or test split. These splits sta
 
 ### Tokenizers
 
-We measured 17 tokenizers with four tools:
+We measured 23 tokenizers with four tools:
 
-- **GGUF vocabulary:** the vocabulary inside the GGUF model files of six models that we run locally, read with `llama-tokenize`. This tool counts tokens only. It cannot decode them. For NanoLlama 250M (added on 22 December 2026), the tokenizer is only in the GGUF file. Thus, we also decoded its tokens with the `/detokenize` function of the llama.cpp server.
+- **GGUF vocabulary:** the vocabulary inside the GGUF model files of six models that we run locally, read with `llama-tokenize`. This tool counts tokens only. It cannot decode them. For NanoLlama 250M and NanoGPT 98M (added on 22 December 2026), the tokenizer is only in the GGUF file. Thus, we also decoded their tokens with the `/detokenize` function of the llama.cpp server.
 - **Hugging Face `tokenizer.json`:** read with the `tokenizers` library (version 1.0.0).
 - **OpenAI encodings:** read with the `tiktoken` library (version 0.14.0).
 - **Word BPE (own copy):** for SinhalaLM only (added on 22 December 2026). Its `tokenizer.json` does not load: 6,462 of its merge rules make tokens that are not in its vocabulary. The model card says that the correct tokenizer is the `FastBPETokenizer` code, with the file `bpe_vocabulary.json`. We read this code and wrote the same procedure in our script. We did not run the code of SinhalaLM. The procedure divides the text at spaces, and divides each word into Unicode characters and an end mark. Then it applies the merge rules in their order of priority. A character that is not in the vocabulary becomes the token `<UNK>`.
 
-We downloaded only the tokenizer files, not the model weights, except for NanoLlama 250M (its GGUF file of 488 MB holds the tokenizer). Each file agrees with the size or the hash that Hugging Face publishes for it.
+We downloaded only the tokenizer files, not the model weights, except for NanoLlama 250M and NanoGPT 98M (their GGUF files of 488 MB and 197 MB hold the tokenizers). Each file agrees with the size or the hash that Hugging Face publishes for it.
 
 ### Counts
 
@@ -78,19 +79,21 @@ Value 4 is the most important value. It compares each tokenizer with itself on t
 
 ### Sinhala against English
 
-![Sinhala needs 1.2 to 12.4 times the English tokens for the same text](figures/sinhala-english-token-ratio.png)
+![Sinhala needs 1.2 to 12.7 times the English tokens for the same text](figures/sinhala-english-token-ratio.png)
 
-*Measured 2026-12-19 and 2026-12-22 with scripts/03-token-cost.py · FLORES+ devtest, 1,012 Sinhala and English sentences · 15 tokenizers (SinhalaLM and NanoLlama 250M are not in the figure; see below)*
+*Measured 2026-12-19 and 2026-12-22 with scripts/03-token-cost.py · FLORES+ devtest, 1,012 Sinhala and English sentences · 19 tokenizers (SinhalaLM, NanoLlama 250M, NanoGPT 98M and `flax-community/Sinhala-gpt2` are not in the figure; see below)*
 
-The best tokenizer needs 1.2 Sinhala tokens for each English token. The worst needs 12.4. Of the general models, Gemma has the lowest cost (2.28).
+The best tokenizer needs 1.2 Sinhala tokens for each English token. The worst needs 12.7. Of the general models, Gemma has the lowest cost (2.28).
 
 SinhalaLM is not in the figure. Its ratio is 0.72: it needs fewer tokens for Sinhala (54,757) than for English (76,389). This does not show a low Sinhala cost. It shows a high English cost, because its vocabulary was made from Sinhala text. English needs 3.49 tokens for each word in SinhalaLM, but approximately 1.23 in the other tokenizers. Thus, the ratio does not compare SinhalaLM with the other tokenizers. Compare its Sinhala tokens for each word in the table below.
 
 NanoLlama 250M is also not in the figure, for the same reason: its ratio is 0.45, because English needs 2.86 tokens for each word in its vocabulary. SinhalaLLM 1.7B (added on 22 December 2026) has the lowest ratio of all: 1.16.
 
+NanoGPT 98M (0.55) and `flax-community/Sinhala-gpt2` (0.65) are not in the figure, for the same reason: English needs approximately 2.6 and 6.0 tokens for each word in their vocabularies. The other four Sinhala GPT-2 and GPT-Neo tokenizers, added on 22 December 2026, are in the figure.
+
 ### Tokens for each word and decoding
 
-The two text sets give the same order. The values on FLORES+ are 3% to 7% lower than on Wikipedia. All counts are also in [`results/`](results/) as CSV.
+The two text sets give the same order. The values on FLORES+ are 2% to 7% lower than on Wikipedia. All counts are also in [`results/`](results/) as CSV.
 
 | Tokenizer | Tool | Tokens for each word, Wikipedia | Tokens for each word, FLORES+ | Text and ZWJ unchanged after decoding |
 | --- | --- | --- | --- | --- |
@@ -111,12 +114,18 @@ The two text sets give the same order. The values on FLORES+ are 3% to 7% lower 
 | SinhalaLM (added 2026-12-22) | word BPE (own copy) | 2.79 | 2.64 | **No**: each ZWJ is removed |
 | NanoLlama 250M (added 2026-12-22) | GGUF, decoded with the llama.cpp server | 1.45 | 1.37 | Yes (one space is added at the start) |
 | SinhalaLLM 1.7B (added 2026-12-22) | tokenizer.json | 1.66 | 1.55 | Yes |
+| NanoGPT 98M (added 2026-12-22) | GGUF, decoded with the llama.cpp server | 1.62 | 1.52 | Yes (one space is added at the start) |
+| `keshan/sinhala-gpt2` (added 2026-12-22) | tokenizer.json | 4.26 | 4.13 | Yes |
+| `yasas/gpt2-sinhala-large` (added 2026-12-22) | tokenizer.json | 4.26 | 4.13 | ZWJ yes; two Wikipedia lines with Greek and Korean text changed |
+| `flax-community/Sinhala-gpt2` (added 2026-12-22) | tokenizer.json | 4.27 | 4.14 | Yes |
+| `Ransaka/sinhala-gpt2` (added 2026-12-22) | tokenizer.json | 4.44 | 4.27 | Yes |
+| `Suchinthana/sinhala-gpt-neo` (added 2026-12-22) | tokenizer.json | 16.97 | 16.57 | Yes |
 
 ## Findings
 
 ### 1. Sinhala costs more than English in all tokenizers
 
-Each tokenizer needs more tokens for Sinhala than for English. The difference is 1.2 times for the best tokenizer and 12.4 times for the worst.
+Each tokenizer needs more tokens for Sinhala than for English. The difference is 1.2 times for the best tokenizer and 12.7 times for the worst.
 
 ### 2. Gemma has the lowest cost of the general models
 
@@ -170,6 +179,18 @@ These tokenizers show that a low Sinhala cost is possible with the joiners kept.
 
 A third model, `Captainsl/SinhalaLLM`, has the same tokenizer as SinLlama (see Validation). Thus, it is not a new tokenizer.
 
+### 9. Older Sinhala GPT-2 tokenizers divide each word at its vowel signs
+
+We added five older Sinhala models of the GPT-2 and GPT-Neo types on 22 December 2026: [`flax-community/Sinhala-gpt2`](https://huggingface.co/flax-community/Sinhala-gpt2), [`keshan/sinhala-gpt2`](https://huggingface.co/keshan/sinhala-gpt2), [`Ransaka/sinhala-gpt2`](https://huggingface.co/Ransaka/sinhala-gpt2), [`yasas/gpt2-sinhala-large`](https://huggingface.co/yasas/gpt2-sinhala-large) and [`Suchinthana/sinhala-gpt-neo`](https://huggingface.co/Suchinthana/sinhala-gpt-neo). We also added NanoGPT 98M ([rasikarsw/Sinhala-NanoGPT-98M-Instruct-GGUF](https://huggingface.co/rasikarsw/Sinhala-NanoGPT-98M-Instruct-GGUF)), the earlier version of NanoLlama 250M.
+
+- **Four have many Sinhala tokens, but a high cost.** The flax, keshan, Ransaka and yasas vocabularies have 14,000 to 48,000 Sinhala tokens. But each needs approximately 4.2 tokens for each Sinhala word on FLORES+, more than Gemma (2.98).
+- **The cause is the GPT-2 rule that divides the text before tokenization.** This rule keeps letters together, but Unicode does not classify the Sinhala vowel signs and the virama (්) as letters. Thus, the rule divides the text before each sign, and no token can contain a sign in the middle of a word. For example, සඳහා becomes ` සඳහ` and `ා`, and ලංකාවේ becomes 5 tokens. The four tokenizers divide our test phrase into the same 16 tokens. The largest vocabulary (yasas, 144,047 entries) does not help. We examined this on one phrase, and the token counts agree with it.
+- **The joiners stay.** Each of these tokenizers keeps each zero-width joiner. But ශ්‍රී becomes 4 or 5 tokens.
+- **`Suchinthana/sinhala-gpt-neo` has no Sinhala tokens.** It uses the English GPT-Neo tokenizer without changes. It needs 16.57 tokens for each Sinhala word, the highest value in this report.
+- **NanoGPT 98M is close to NanoLlama 250M.** It needs 1.52 tokens for each Sinhala word, and keeps each joiner. The word ශ්‍රී is one token.
+
+Four more repositories have a `tokenizer.json` that is the same file as one of these, by its Hugging Face file id: [`keshan/sinhala-gpt2-newswire`](https://huggingface.co/keshan/sinhala-gpt2-newswire) (the same as flax), [`Ransaka/sinhala-gpt-lyrics`](https://huggingface.co/Ransaka/sinhala-gpt-lyrics), and the two other [`Suchinthana`](https://huggingface.co/Suchinthana) GPT-Neo models (`-cc100`, `-siwiki`). We did not measure them again.
+
 ## Validation
 
 Four checks show that the method is correct.
@@ -188,7 +209,7 @@ The difference is almost constant. A different corpus and a different method of 
 
 ### Agreement of the two text sets
 
-All 14 tokenizers are in the same order on the two text sets. On FLORES+, the tokens for each word are 3% to 7% lower than on Wikipedia. SinhalaLM, added later, agrees: 5% lower on FLORES+. NanoLlama 250M and SinhalaLLM 1.7B also agree: 6% and 7% lower.
+All 14 tokenizers are in the same order on the two text sets. On FLORES+, the tokens for each word are 3% to 7% lower than on Wikipedia. SinhalaLM, added later, agrees: 5% lower on FLORES+. NanoLlama 250M and SinhalaLLM 1.7B also agree: 6% and 7% lower. The six tokenizers added after them are 2% to 6% lower, in the same order.
 
 ### Own copy of the SinhalaLM procedure
 
@@ -215,7 +236,9 @@ The models and tokenizers that we left out, and the reasons, are in [DECISIONS.m
 - **Formal text only.** Wikipedia and FLORES+ are formal, written text. FLORES+ is a professional translation from English. Informal text, social media text and code-mixed text can give different results.
 - **Cost, not quality.** A low token count does not show that a model writes good Sinhala. It shows only the cost.
 - **Words are approximate.** We count a word as the text between two spaces. This is only an approximation for Sinhala. The Sinhala ÷ English ratio does not use word counts.
-- **No decoding for GGUF vocabularies.** We did not examine the decoded text for Gemma 4, Inkling 2 Mini, Qwen4 and Nemotron. For NanoLlama 250M, the llama.cpp server decoded the text.
+- **No decoding for GGUF vocabularies.** We did not examine the decoded text for Gemma 4, Inkling 2 Mini, Qwen4 and Nemotron. For NanoLlama 250M and NanoGPT 98M, the llama.cpp server decoded the text.
+- **One cause, one phrase.** We found the cause of the high cost of the Sinhala GPT-2 tokenizers on one phrase. The counts agree with it, but we did not examine each word.
+- **yasas: two lines changed.** In `yasas/gpt2-sinhala-large`, a Greek letter and some Korean text came back as replacement characters, because some byte tokens are not in its vocabulary. The Sinhala text came back correctly.
 - **Closed models are not included.** We did not measure Claude or Gemini. Their token counts are available only through paid services with keys. We did not measure Kimi, because its tokenizer needs code from its repository.
 - **SinhalaLM: our own copy of its procedure.** We wrote the procedure again from its code, and did not run the original. The counts include each `<UNK>` token. Each unknown character also divides its word into more tokens. SinhalaLM was trained on a Sinhala text set that possibly contains Wikipedia text. If it does, the Wikipedia result is too good for SinhalaLM. The FLORES+ result is a better comparison.
 - **One tokenizer for each family.** For Mistral, we measured the tokenizer of Ministral 3 8B only. Other Mistral models can use different tokenizers.
@@ -230,13 +253,13 @@ The script `03-token-cost.py` does all steps: it selects the sample, pairs the F
 
 We do not publish the text samples or the tokenizer files. Their licences and gate terms do not permit it, or we did not read them for that use. The file [`results/files.sha256`](results/files.sha256) gives the SHA-256 hash of the Wikipedia sample (`3b2c562a…483d`) and of each tokenizer file. Thus, other persons can find the same files.
 
-All measurements ran on 2026-12-19 on one CPU, with no GPU, except SinhalaLM, NanoLlama 250M and SinhalaLLM 1.7B (2026-12-22). Each run took less than one minute.
+All measurements ran on 2026-12-19 on one CPU, with no GPU, except the tokenizers added later (2026-12-22). Each run took less than one minute.
 
 The SinhalaLM licence permits research and non-commercial evaluation, and does not permit redistribution of the tokenizer. We publish only counts.
 
 ### AI assistance
 
-Claude (Anthropic) wrote the script, ran the measurements and wrote this report, under the direction of the author. The author accepted the gate terms and downloaded the gated files. The author approved each SinhalaLM download, and the downloads of the three community models. A person did not examine each count. The checks in the Validation section were done by script.
+Claude (Anthropic) wrote the script, ran the measurements and wrote this report, under the direction of the author. The author accepted the gate terms and downloaded the gated files. The author approved each SinhalaLM download, and the downloads of the community models. The author downloaded the gated `yasas` tokenizer. A person did not examine each count. The checks in the Validation section were done by script.
 
 ### References
 
@@ -244,4 +267,4 @@ Claude (Anthropic) wrote the script, ran the measurements and wrote this report,
 - FLORES+ (Open Language Data Initiative). [openlanguagedata/flores\_plus](https://huggingface.co/datasets/openlanguagedata/flores_plus), devtest split.
 - Wikimedia. [Sinhala Wikipedia dataset](https://huggingface.co/datasets/wikimedia/wikipedia), snapshot 2023-11-01.
 - Kasun Benthara. 2026. [Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026](https://github.com/kasunben/sinhala-llm-landscape). Version 0.1.
-- Tokenizers: [Gemma 3](https://huggingface.co/google/gemma-3-27b-it), [Llama 3.1](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct), [Qwen3](https://huggingface.co/Qwen/Qwen3-8B), [DeepSeek V3](https://huggingface.co/deepseek-ai/DeepSeek-V3), [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct), [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512), [SinLlama](https://huggingface.co/polyglots/SinLlama_v01), [SinhalaLM](https://huggingface.co/LankaAI/SinhalaLM-V.0.0.1) (tokenizer code from [SinhalaLM-V.0.0.1-it](https://huggingface.co/LankaAI/SinhalaLM-V.0.0.1-it)), [NanoLlama 250M](https://huggingface.co/rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF), [SinhalaLLM 1.7B](https://huggingface.co/namindu94/SinhalaLLM-1.7B), [`Captainsl/SinhalaLLM`](https://huggingface.co/Captainsl/SinhalaLLM), [tiktoken](https://github.com/openai/tiktoken).
+- Tokenizers: [Gemma 3](https://huggingface.co/google/gemma-3-27b-it), [Llama 3.1](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), [Llama 4 Scout](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct), [Qwen3](https://huggingface.co/Qwen/Qwen3-8B), [DeepSeek V3](https://huggingface.co/deepseek-ai/DeepSeek-V3), [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct), [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512), [SinLlama](https://huggingface.co/polyglots/SinLlama_v01), [SinhalaLM](https://huggingface.co/LankaAI/SinhalaLM-V.0.0.1) (tokenizer code from [SinhalaLM-V.0.0.1-it](https://huggingface.co/LankaAI/SinhalaLM-V.0.0.1-it)), [NanoLlama 250M](https://huggingface.co/rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF), [SinhalaLLM 1.7B](https://huggingface.co/namindu94/SinhalaLLM-1.7B), [`Captainsl/SinhalaLLM`](https://huggingface.co/Captainsl/SinhalaLLM), [NanoGPT 98M](https://huggingface.co/rasikarsw/Sinhala-NanoGPT-98M-Instruct-GGUF), the Sinhala GPT-2 and GPT-Neo models named in Finding 9, [tiktoken](https://github.com/openai/tiktoken).

@@ -37,3 +37,7 @@ SinhalaLLM 1.7B v2.1,chat,Sinhala,900,186,20.7,18.1,23.4,129,210,9
 SinhalaLLM 1.7B v2.1,chat,English,900,275,30.6,27.6,33.6,68,187,8
 SinhalaLLM 1.7B v2.1,"letter probabilities, chat",Sinhala,900,219,24.3,21.6,27.2,0,210,1
 SinhalaLLM 1.7B v2.1,"letter probabilities, chat",English,900,289,32.1,29.1,35.2,0,187,1
+ihalage/llama3-sinhala,chat,Sinhala,900,443,49.2,46.0,52.5,43,1212,32
+ihalage/llama3-sinhala,chat,English,900,731,81.2,78.5,83.6,0,182,7
+ihalage/llama3-sinhala,"letter probabilities, chat",English,900,731,81.2,78.5,83.6,0,182,1
+ihalage/llama3-sinhala,"letter probabilities, plain text",Sinhala,900,496,55.1,51.8,58.3,0,1203,1

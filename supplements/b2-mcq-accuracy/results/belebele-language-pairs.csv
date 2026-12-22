@@ -18,3 +18,4 @@ NanoLlama 250M Instruct,chat,65,105,127,603
 NanoLlama 250M Instruct,"letter probabilities, chat",106,152,112,530
 SinhalaLLM 1.7B v2.1,chat,135,51,140,574
 SinhalaLLM 1.7B v2.1,"letter probabilities, chat",167,52,122,559
+ihalage/llama3-sinhala,chat,409,34,322,135
