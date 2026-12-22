@@ -4,7 +4,7 @@ A report on how well current large language models handle Sinhala, what open res
 
 **Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md) · DOI: [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
 
-**Version 0.1.2** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers (15 since 0.1.3)](supplements/b1-token-cost/README.md). Version 0.1.2 adds [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
+**Version 0.1.3** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 added [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). Version 0.1.3 adds SinhalaLM to B1 as the 15th tokenizer. The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
 
 ## Main findings
 
