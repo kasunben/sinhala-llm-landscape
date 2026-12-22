@@ -9,4 +9,6 @@ Measurements made after the paper was written. Each supplement has its own folde
 
 [DECISIONS.md](DECISIONS.md) records each model, tokenizer or test that we left out or tested in a different way, with the reason.
 
+The models we considered, tested or not, are listed with the reason in the [register](../register/README.md).
+
 The texts of B1 are not included: their licences or access terms do not allow it, or were not read for that use. The questions of B2 are not included either, except one example; they are public on Hugging Face. The replies of the models to each question are included. The hashes identify the exact files.

@@ -30,6 +30,7 @@ A report on how well current large language models handle Sinhala, what open res
 | `scripts/05-merge-adapter.py` | Merges a SinLlama adapter into Llama 3 8B (Supplement B2) |
 | `scripts/06-check-b2.py` | Checks the results of Supplement B2 against the public question files ([guide](supplements/b2-mcq-accuracy/CHECKING.md)) |
 | `supplements/` | Measurements made after the paper, each with its report, results and file hashes ([index](supplements/README.md)) |
+| `register/` | Every Hugging Face model that we considered for the supplements, with the decision and the reason ([list](register/README.md)) |
 
 ## How it was made
 

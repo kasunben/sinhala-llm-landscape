@@ -10,6 +10,10 @@ Adds three small Sinhala models from the community to the two supplements. The p
 - `supplements/DECISIONS.md`: new. A log of each model, tokenizer, test or figure item that was left out or tested in a different way, with the reason.
 - `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 192 same, 0 different.
 
+## Not released
+
+- `register/`: a list of the 420 Hugging Face models that we considered for the supplements (read 2026-12-22), with the decision and the reason for each.
+
 ## 0.1.3 (December 2026)
 
 Adds one tokenizer to the first supplement and changes one sentence of the second. The paper text is unchanged.
