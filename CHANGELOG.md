@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (not released)
+
+- Supplement B2, Problem: the first sentence is less absolute. It now says that we found no independent measurement, not that none exists.
+
 ## 0.1.2 (December 2026)
 
 Adds the second supplement. The paper text is unchanged.

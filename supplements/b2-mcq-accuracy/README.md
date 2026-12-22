@@ -23,7 +23,7 @@ This report uses ASD Simplified Technical English (STE).
 
 ## Problem
 
-No independent person has measured how well the current open models understand Sinhala. The most recent large test, SinhalaMMLU, used older models. It did not test Gemma 4 or Qwen4.
+We found no independent measurement of how well the current open models understand Sinhala. The most recent large test, SinhalaMMLU, used older models. It did not test Gemma 4 or Qwen4.
 
 Without this measurement, these problems occur:
 
