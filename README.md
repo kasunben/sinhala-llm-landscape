@@ -4,16 +4,17 @@ A report on how well current large language models handle Sinhala, what open res
 
 **Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md)
 
-**Version 0.1.1** (December 2026). This is a living report: later versions add new measurements. Version 0.1.1 adds the first, as a supplement: [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
+**Version 0.1.2** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 adds [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
 
 ## Main findings
 
 - Closed frontier models and the largest open-weight models answer Sinhala questions well. In a December 2026 benchmark with native-speaker annotation, question-answering accuracy is 97.0% for Claude-Opus-4.6 and 93.0% for DeepSeek-V4-Pro, against 38.7% for Llama-3.1-8B.
 - Few vendor pages name Sinhala. Among the pages read, only Qwen3 and Aya 101 list it.
 - Sinhala costs 3.3 to 5.6 tokens per word in three widely used tokenizers.
-- **New in Supplement B1:** for the same text, Sinhala needs 1.2 to 12.4 times the English tokens, depending on the tokenizer (14 tokenizers measured on FLORES+). Gemma 3 and 4 are the cheapest general models at 2.3 times; Mistral's tokenizer has no Sinhala tokens and needs 12.4 times.
+- **Supplement B1:** for the same text, Sinhala needs 1.2 to 12.4 times the English tokens, depending on the tokenizer (14 tokenizers measured on FLORES+). Gemma 3 and 4 are the cheapest general models at 2.3 times; Mistral's tokenizer has no Sinhala tokens and needs 12.4 times.
+- **New in Supplement B2:** on the same 900 reading questions (Belebele), eight open chat models are correct on 34.4 to 86.4% in Sinhala and on 86.4 to 96.2% in English, without reasoning. Gemma 4 26B (86.4%) and Inkling 2 Mini (86.1%) are the best in Sinhala. SinLlama, a Llama 3 8B extended for Sinhala, is not better than Llama 3 8B in Sinhala on this test.
 - Open Sinhala work is small, and most instruction data is machine-translated from English.
-- The report names six gaps. The first is the lack of a current, independent Sinhala baseline for open models such as Gemma 3 and 4.
+- The report names six gaps. The first is the lack of a current, independent Sinhala baseline for open models such as Gemma 3 and 4. Supplement B2 is a first step to fill it.
 
 ## Contents
 
@@ -25,6 +26,8 @@ A report on how well current large language models handle Sinhala, what open res
 | `scripts/01-extract-claims.py` | Lists the checkable claims of a report and the pages they cite |
 | `scripts/02-check-pages.py` | Fetches each cited page once and tests whether each figure or quote appears on it |
 | `scripts/03-token-cost.py` | Measures Sinhala token cost for any tokenizer (Supplement B1) |
+| `scripts/04-mcq-accuracy.py` | Measures the accuracy of a local model on Belebele and Global-MMLU (Supplement B2) |
+| `scripts/05-merge-adapter.py` | Merges a SinLlama adapter into Llama 3 8B (Supplement B2) |
 | `supplements/` | Measurements made after the paper, each with its report, results and file hashes ([index](supplements/README.md)) |
 
 ## How it was made
@@ -38,7 +41,7 @@ The figures were checked in two ways:
 
 The claims file was made from the longer underlying report, so some rows cover text that this paper does not include. Its `person_status` and `person_note` columns are empty: the author's hand check was not recorded row by row.
 
-The scripts read only public pages, one request per page, at least 3 seconds apart per host, and they obey `robots.txt`. Run their self-tests with:
+Scripts 01 and 02 read only public pages, one request per page, at least 3 seconds apart per host, and they obey `robots.txt`. Run the self-tests with:
 
 ```bash
 python3 -I scripts/01-extract-claims.py --selftest
@@ -50,6 +53,16 @@ python3 -I scripts/02-check-pages.py --selftest
 
 ```bash
 python3 -I scripts/03-token-cost.py --self-test
+```
+
+```bash
+python3 -I scripts/04-mcq-accuracy.py --self-test
+```
+
+This one needs PyTorch, Transformers, PEFT and safetensors:
+
+```bash
+python3 -I scripts/05-merge-adapter.py --self-test
 ```
 
 ## Corrections

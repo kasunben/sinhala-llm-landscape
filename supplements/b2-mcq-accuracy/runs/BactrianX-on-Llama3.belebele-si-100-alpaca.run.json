@@ -1,0 +1,36 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "BactrianX-on-Llama3",
+  "tag": "belebele-si-100-alpaca",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-si-100.jsonl",
+  "items_sha256": "c82c3f34a3a50e992312c9375c10c575266fef6b78400f941a454f8a08791ece",
+  "served_model_names": [
+    "BactrianX-on-Llama3"
+  ],
+  "mode": "probs-raw",
+  "wrap": "alpaca",
+  "hf_tokenizer": {
+    "path": "b2/merged/BactrianX-on-Llama3",
+    "tokenizer_json_sha256": "0aa128f93a40e67c29d7d57d92f8d5c5215cb01aa1a1084722338a99380c9ea1",
+    "bos_first": true
+  },
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": null,
+  "letter_is_top": 96,
+  "requested": 100,
+  "answered": 100,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 21057,
+  "completion_tokens": 100,
+  "request_seconds": 17.1,
+  "wall_seconds": 17.1,
+  "started": "2026-12-20T15:34:14+00:00",
+  "finished": "2026-12-20T15:34:31+00:00",
+  "complete": true
+}

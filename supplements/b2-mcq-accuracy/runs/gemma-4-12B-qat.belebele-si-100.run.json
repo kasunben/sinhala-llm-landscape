@@ -1,0 +1,29 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "gemma-4-12B-qat",
+  "tag": "belebele-si-100",
+  "base_url": "http://localhost:7101/v1",
+  "items": "belebele-si-100.jsonl",
+  "items_sha256": "c82c3f34a3a50e992312c9375c10c575266fef6b78400f941a454f8a08791ece",
+  "served_model_names": [
+    "gemma-4-12B-qat"
+  ],
+  "temperature": 0,
+  "max_tokens": 32,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "requested": 100,
+  "answered": 100,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 36645,
+  "completion_tokens": 200,
+  "request_seconds": 55.4,
+  "wall_seconds": 55.4,
+  "started": "2026-12-19T22:19:29+00:00",
+  "finished": "2026-12-19T22:20:24+00:00",
+  "complete": true
+}

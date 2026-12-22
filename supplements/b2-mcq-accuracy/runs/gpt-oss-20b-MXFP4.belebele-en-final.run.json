@@ -1,0 +1,31 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "gpt-oss-20b-MXFP4",
+  "tag": "belebele-en-final",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-en.jsonl",
+  "items_sha256": "345ffe43631008e5457810d2714ad23a083bbd58553ff38bdb93b016cd12138f",
+  "served_model_names": [
+    "gpt-oss-20b-MXFP4"
+  ],
+  "mode": "probs-raw",
+  "wrap": "gpt-oss-final",
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": null,
+  "letter_is_top": 900,
+  "requested": 900,
+  "answered": 900,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 218146,
+  "completion_tokens": 900,
+  "request_seconds": 161.9,
+  "wall_seconds": 161.9,
+  "started": "2026-12-20T10:31:22+00:00",
+  "finished": "2026-12-20T10:34:04+00:00",
+  "complete": true
+}

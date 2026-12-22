@@ -1,0 +1,41 @@
+# SHA-256 of the input files of measurement B2 (2026-12-19 to 2026-12-21). Folder names: the Hugging Face repository.
+# Not listed: gemma-4-12B-it-qat-UD-Q4_K_XL.gguf and gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf (hash not calculated).
+# Questions
+15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31  facebook/belebele/data/eng_Latn.jsonl
+5baec81ba97243728cc9557b2cba2f03aaeedf8232473db9f20cf995c6b0a1a9  CohereLabs/Global-MMLU/en/test-00000-of-00001.parquet
+7e6e2f17675e74843baaf5f5147f4683afe7a9ba089d651e45568c10acd96e40  CohereLabs/Global-MMLU/si/test-00000-of-00001.parquet
+ddad04b2b86750fcffece6041b2cd107e9d1ff22f482e5cb80bf80543a15ebcb  facebook/belebele/data/sin_Sinh.jsonl
+# Item files made from them by 04-mcq-accuracy.py (prepare, sample)
+345ffe43631008e5457810d2714ad23a083bbd58553ff38bdb93b016cd12138f  belebele-en.jsonl
+c82c3f34a3a50e992312c9375c10c575266fef6b78400f941a454f8a08791ece  belebele-si-100.jsonl
+b1098d8f663208ed0148fce7e6e8ff945b5e4f1a80b58f63040793064beb7df3  belebele-si.jsonl
+cf6e8cb05dacaa211d952908f9d5d2577c0be1a7f45b38e072e8ff76dd5f023f  gmmlu-en-labelled.jsonl
+03e55b74e922aba4e8465e7a696bae4349d59554295575060e67998dc11ed8ba  gmmlu-si-1000.jsonl
+d2f3bc76857ddddfec2adeba577170bd9fc7258a21361815de01e6bbcf710739  gmmlu-si-labelled.jsonl
+# Models, downloaded
+27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901  ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
+bd0ca58473b64618df4d08c1410cc25c910ca84e647833ebaf099e0fc0523b45  mistralai/Ministral-3-8B-Instruct-2512-GGUF/Ministral-3-8B-Instruct-2512-Q8_0.gguf
+ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91  meta-models/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf
+d8cf9c4d0dd972e1a2131bfe656235ee98221679711a3beef6d46dadf0f20b5c  meta-llama/Meta-Llama-3-8B-Instruct/model-00001-of-00004.safetensors
+8d4782b4a69ef03845159ce1a15e272aadaaf134dc138d68f616098e8531729c  meta-llama/Meta-Llama-3-8B-Instruct/model-00002-of-00004.safetensors
+3acdd690e65c24f42a24581b8467af98bd3ca357444580f8012aacd2bd607921  meta-llama/Meta-Llama-3-8B-Instruct/model-00003-of-00004.safetensors
+67e9ad31c8c32abf3a55ee7fc7217b3ecb35fd3c74d98a5bd233e0e4d6964f46  meta-llama/Meta-Llama-3-8B-Instruct/model-00004-of-00004.safetensors
+f2c144103072514542e327fa8080bd375cb300f2d453fba9ca3aea81d0d4cf33  meta-llama/Meta-Llama-3-8B/model-00001-of-00004.safetensors
+d9eee5f23d94405d90b7e9ff88b9443fee42f8528a658f54214c2aba7530d80c  meta-llama/Meta-Llama-3-8B/model-00002-of-00004.safetensors
+4b8fbc5e113f69768dd8de84661ea20af8a32b734a9976144b4236c447b40ccc  meta-llama/Meta-Llama-3-8B/model-00003-of-00004.safetensors
+5dc34e6bdf2da9e35f0d93b5c333c870f3677dc43dc3a91ea3a8ad28a1fe1acb  meta-llama/Meta-Llama-3-8B/model-00004-of-00004.safetensors
+e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7  meta-llama/Meta-Llama-3-8B-Instruct/tokenizer.json
+e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7  meta-llama/Meta-Llama-3-8B/tokenizer.json
+85c96f09f9296db9dbd364915ff881ebdf24e572eaa80f6a0a75c805dff3f792  polyglots/SinLlama-Instruct-BactrianX/adapter_model.safetensors
+e83a626579c2d9143a3f99070a0ff6f969b3345e76596c8e3debf69808e64926  polyglots/SinLlama_v01/adapter_model.safetensors
+0aa128f93a40e67c29d7d57d92f8d5c5215cb01aa1a1084722338a99380c9ea1  polyglots/SinLlama-Instruct-BactrianX/tokenizer.json
+549f579ab85fa6f63fe7d9a4d9e62918011c35bebf45c6bb8000a6ae89a9a3d7  polyglots/SinLlama_v01/tokenizer.json
+# Models that were on the machine before; hashes from the list made at their download
+d4fcaf47c7f3efbbe057bcf2e516076b7a517017308284b2032c92851edfbd37  ggml-org/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf
+078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d  Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
+537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e  Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf
+# Models, merged with 05-merge-adapter.py (SinLlama, BactrianX) and converted to GGUF
+ed1185a719e7925131baf1ca5971cad3e58a209be33042426af99d12a8c584f2  Meta-Llama-3-8B-Instruct-Q8_0.gguf
+48b05ccdabe456c8a71a9a40b4909f3a8df3184422e8268a646d4a346c2bdb41  Meta-Llama-3-8B-Q8_0.gguf
+51898a90741d6fa8b90c1741642ce64dfb7e386234fe019ad3fb4f620f915b0f  SinLlama-Q8_0.gguf
+4fdd43140b08ad02541b19f36ef63f34386a6f6b404e0a8ce21fd47b0f8d801f  BactrianX-on-Llama3-Q8_0.gguf

@@ -1,0 +1,31 @@
+model,scoring,language,items,right,accuracy_percent,interval_95_low,interval_95_high,invalid_replies,median_prompt_tokens,median_reply_tokens
+Gemma 4 26B A4B,chat,Sinhala,900,778,86.4,84.1,88.5,3,359,2
+Gemma 4 26B A4B,chat,English,900,866,96.2,94.8,97.3,6,187,2
+Inkling 2 Mini,"letter probabilities, start of the answer given",Sinhala,900,775,86.1,83.7,88.2,0,453,1
+Inkling 2 Mini,"letter probabilities, start of the answer given",English,900,861,95.7,94.1,96.8,0,200,1
+Gemma 4 12B,chat,Sinhala,900,760,84.4,81.9,86.7,8,359,2
+Gemma 4 12B,chat,English,900,864,96.0,94.5,97.1,5,187,2
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Sinhala,900,760,84.4,81.9,86.7,0,554,1
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",English,900,830,92.2,90.3,93.8,0,326,1
+Qwen4 35B A3B,chat,Sinhala,900,725,80.6,77.8,83.0,0,570.5,2
+Qwen4 35B A3B,chat,English,900,808,89.8,87.6,91.6,0,199,2
+gpt-oss-20b,"letter probabilities, start of the answer given",Sinhala,900,631,70.1,67.0,73.0,0,465,1
+gpt-oss-20b,"letter probabilities, start of the answer given",English,900,841,93.4,91.6,94.9,0,240,1
+gpt-oss-20b,"chat, low reasoning",Sinhala,900,710,78.9,76.1,81.4,0,462,91.5
+gpt-oss-20b,"chat, low reasoning",English,900,853,94.8,93.1,96.1,0,237,45
+Llama 3 8B Instruct,chat,Sinhala,900,501,55.7,52.4,58.9,0,1212,2
+Llama 3 8B Instruct,chat,English,900,778,86.4,84.1,88.5,0,182,2
+Llama 3 8B Instruct,"letter probabilities, chat",Sinhala,900,501,55.7,52.4,58.9,0,1212,1
+Llama 3 8B Instruct,"letter probabilities, chat",English,900,778,86.4,84.1,88.5,0,182,1
+Ministral 3 8B Instruct,chat,Sinhala,900,310,34.4,31.4,37.6,0,2275,2
+Ministral 3 8B Instruct,chat,English,900,825,91.7,89.7,93.3,0,709,2
+Ministral 3 8B Instruct,"letter probabilities, chat",Sinhala,900,309,34.3,31.3,37.5,0,2275,1
+Ministral 3 8B Instruct,"letter probabilities, chat",English,900,825,91.7,89.7,93.3,0,709,1
+Llama 3 8B (base),"letter probabilities, plain text",Sinhala,900,392,43.6,40.4,46.8,0,1203,1
+Llama 3 8B (base),"letter probabilities, plain text",English,900,745,82.8,80.2,85.1,0,173,1
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",Sinhala,900,384,42.7,39.5,45.9,0,196.5,1
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",English,900,428,47.6,44.3,50.8,0,173,1
+SinLlama-Instruct-BactrianX,"letter probabilities, plain text",Sinhala,900,266,29.6,26.7,32.6,1,196.5,1
+SinLlama-Instruct-BactrianX,"letter probabilities, plain text",English,900,315,35.0,32.0,38.2,0,173,1
+SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",Sinhala,900,237,26.3,23.6,29.3,0,202.5,1
+SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",English,900,241,26.8,24.0,29.8,0,179,1

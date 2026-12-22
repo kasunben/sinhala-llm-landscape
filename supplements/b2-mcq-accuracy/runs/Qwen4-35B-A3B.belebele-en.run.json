@@ -1,0 +1,29 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "Qwen4-35B-A3B",
+  "tag": "belebele-en",
+  "base_url": "http://localhost:7101/v1",
+  "items": "belebele-en.jsonl",
+  "items_sha256": "345ffe43631008e5457810d2714ad23a083bbd58553ff38bdb93b016cd12138f",
+  "served_model_names": [
+    "Qwen4-35B-A3B"
+  ],
+  "temperature": 0,
+  "max_tokens": 32,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "requested": 900,
+  "answered": 900,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 2,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 181178,
+  "completion_tokens": 1860,
+  "request_seconds": 378.5,
+  "wall_seconds": 378.5,
+  "started": "2026-12-19T23:35:52+00:00",
+  "finished": "2026-12-19T23:42:11+00:00",
+  "complete": true
+}

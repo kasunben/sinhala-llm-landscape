@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 (December 2026)
+
+Adds the second supplement. The paper text is unchanged.
+
+- `supplements/b2-mcq-accuracy/`: measurement B2, Sinhala multiple-choice accuracy of eleven open models, measured on 2026-12-19 to 2026-12-21. A report (in ASD Simplified Technical English) with three figures, one Belebele question as an example, the results as CSV, the replies of each model to each question with the run records (`runs/`, 46 runs), the SHA-256 of the input files, and steps to check the results. On Belebele, eight chat models are 7.8 to 57.3 points less accurate in Sinhala than in English. The best in Sinhala are Gemma 4 26B (86.4%) and Inkling 2 Mini (86.1%).
+- `scripts/04-mcq-accuracy.py` and `scripts/05-merge-adapter.py`: the scripts of B2, each with a self-test.
+
 ## 0.1.1 (December 2026)
 
 Adds the first supplement. The paper text is unchanged.

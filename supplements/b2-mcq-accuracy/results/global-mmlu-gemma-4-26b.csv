@@ -1,0 +1,20 @@
+questions,language,group,value,items,right,accuracy_percent,interval_95_low,interval_95_high,invalid_replies
+"2,850 labelled",Sinhala,all,all,2850,1876,65.8,64.1,67.5,13
+"2,850 labelled",Sinhala,culture label,CA,2058,1374,66.8,64.7,68.8,11
+"2,850 labelled",Sinhala,culture label,CS,792,502,63.4,60.0,66.7,2
+"2,850 labelled",Sinhala,subject category,Business,200,134,67.0,60.2,73.1,7
+"2,850 labelled",Sinhala,subject category,Humanities,650,424,65.2,61.5,68.8,1
+"2,850 labelled",Sinhala,subject category,Medical,350,240,68.6,63.5,73.2,1
+"2,850 labelled",Sinhala,subject category,Other,100,52,52.0,42.3,61.5,1
+"2,850 labelled",Sinhala,subject category,STEM,950,617,64.9,61.9,67.9,3
+"2,850 labelled",Sinhala,subject category,Social Sciences,600,409,68.2,64.3,71.8,0
+"2,850 labelled",English,all,all,2850,2317,81.3,79.8,82.7,47
+"2,850 labelled",English,culture label,CA,2058,1670,81.1,79.4,82.8,44
+"2,850 labelled",English,culture label,CS,792,647,81.7,78.8,84.2,3
+"2,850 labelled",English,subject category,Business,200,169,84.5,78.8,88.9,7
+"2,850 labelled",English,subject category,Humanities,650,535,82.3,79.2,85.0,3
+"2,850 labelled",English,subject category,Medical,350,285,81.4,77.0,85.2,5
+"2,850 labelled",English,subject category,Other,100,71,71.0,61.5,79.0,0
+"2,850 labelled",English,subject category,STEM,950,741,78.0,75.3,80.5,30
+"2,850 labelled",English,subject category,Social Sciences,600,516,86.0,83.0,88.5,2
+"random sample of 1,000",Sinhala,all,all,1000,644,64.4,61.4,67.3,5

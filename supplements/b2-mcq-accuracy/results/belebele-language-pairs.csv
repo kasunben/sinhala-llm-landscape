@@ -1,0 +1,16 @@
+model,scoring,right_in_both,right_only_in_sinhala,right_only_in_english,wrong_in_both
+Gemma 4 26B A4B,chat,767,11,99,23
+Inkling 2 Mini,"letter probabilities, start of the answer given",764,11,97,28
+Gemma 4 12B,chat,754,6,110,30
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",743,17,87,53
+Qwen4 35B A3B,chat,674,51,134,41
+gpt-oss-20b,"letter probabilities, start of the answer given",621,10,220,49
+gpt-oss-20b,"chat, low reasoning",696,14,157,33
+Llama 3 8B Instruct,chat,468,33,310,89
+Llama 3 8B Instruct,"letter probabilities, chat",468,33,310,89
+Ministral 3 8B Instruct,chat,298,12,527,63
+Ministral 3 8B Instruct,"letter probabilities, chat",297,12,528,63
+Llama 3 8B (base),"letter probabilities, plain text",347,45,398,110
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",290,94,138,378
+SinLlama-Instruct-BactrianX,"letter probabilities, plain text",158,108,157,477
+SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",172,65,69,594

@@ -1,0 +1,29 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "gemma-4-26B-A4B",
+  "tag": "gmmlu-si-1000",
+  "base_url": "http://localhost:7101/v1",
+  "items": "gmmlu-si-1000.jsonl",
+  "items_sha256": "03e55b74e922aba4e8465e7a696bae4349d59554295575060e67998dc11ed8ba",
+  "served_model_names": [
+    "gemma-4-26B-A4B"
+  ],
+  "temperature": 0,
+  "max_tokens": 32,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "requested": 1000,
+  "answered": 1000,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 5,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 242950,
+  "completion_tokens": 2150,
+  "request_seconds": 304.2,
+  "wall_seconds": 304.3,
+  "started": "2026-12-19T23:48:56+00:00",
+  "finished": "2026-12-19T23:54:01+00:00",
+  "complete": true
+}

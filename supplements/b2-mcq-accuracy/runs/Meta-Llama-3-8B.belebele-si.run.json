@@ -1,0 +1,36 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "Meta-Llama-3-8B",
+  "tag": "belebele-si",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-si.jsonl",
+  "items_sha256": "b1098d8f663208ed0148fce7e6e8ff945b5e4f1a80b58f63040793064beb7df3",
+  "served_model_names": [
+    "Meta-Llama-3-8B"
+  ],
+  "mode": "probs-raw",
+  "wrap": "none",
+  "hf_tokenizer": {
+    "path": "b2/llama3/Meta-Llama-3-8B",
+    "tokenizer_json_sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+    "bos_first": true
+  },
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": null,
+  "letter_is_top": 900,
+  "requested": 900,
+  "answered": 900,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 1097821,
+  "completion_tokens": 900,
+  "request_seconds": 836.5,
+  "wall_seconds": 836.6,
+  "started": "2026-12-20T15:47:55+00:00",
+  "finished": "2026-12-20T16:01:52+00:00",
+  "complete": true
+}

@@ -1,0 +1,35 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "tag": "belebele-si-100-low",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-si-100.jsonl",
+  "items_sha256": "c82c3f34a3a50e992312c9375c10c575266fef6b78400f941a454f8a08791ece",
+  "served_model_names": [
+    "Muse-Glimmer-1.5-30B-INT4"
+  ],
+  "mode": "chat",
+  "wrap": "none",
+  "hf_tokenizer": null,
+  "top_n": null,
+  "temperature": 0,
+  "max_tokens": 4096,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "reasoning_effort": "low"
+  },
+  "letter_is_top": null,
+  "requested": 100,
+  "answered": 100,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 100,
+  "prompt_tokens": 55890,
+  "completion_tokens": 15953,
+  "request_seconds": 1279.0,
+  "wall_seconds": 1279.0,
+  "started": "2026-12-21T14:35:48+00:00",
+  "finished": "2026-12-21T14:57:07+00:00",
+  "complete": true
+}
