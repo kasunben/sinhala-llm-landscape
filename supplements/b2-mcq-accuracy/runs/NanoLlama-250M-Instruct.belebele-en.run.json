@@ -1,0 +1,34 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "NanoLlama-250M-Instruct",
+  "tag": "belebele-en",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "belebele-en.jsonl",
+  "items_sha256": "345ffe43631008e5457810d2714ad23a083bbd58553ff38bdb93b016cd12138f",
+  "served_model_names": [
+    "NanoLlama-250M-Instruct"
+  ],
+  "mode": "chat",
+  "wrap": "none",
+  "hf_tokenizer": null,
+  "top_n": null,
+  "temperature": 0,
+  "max_tokens": 32,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "letter_is_top": null,
+  "requested": 900,
+  "answered": 900,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 593,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 377260,
+  "completion_tokens": 22811,
+  "request_seconds": 87.6,
+  "wall_seconds": 88.2,
+  "started": "2026-12-22T12:31:18+00:00",
+  "finished": "2026-12-22T12:32:46+00:00",
+  "complete": true
+}

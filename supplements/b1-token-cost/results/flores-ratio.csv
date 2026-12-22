@@ -14,3 +14,6 @@ Ministral 3 8B (Tekken),tokenizer.json,343752,27702,12.41,16.60,0.38,yes,yes
 OpenAI o200k,tiktoken o200k_base,72242,26802,2.70,3.49,1.83,yes,yes
 OpenAI cl100k,tiktoken cl100k_base,236800,27095,8.74,11.44,0.56,yes,yes
 SinhalaLM (added 2026-12-22),word BPE (own copy),54757,76389,0.72,2.64,2.41,no,no
+NanoLlama 250M (added 2026-12-22),GGUF vocabulary (decoded with llama-server),28357,62693,0.45,1.37,4.66,yes,yes
+SinhalaLLM 1.7B (added 2026-12-22),tokenizer.json,32082,27606,1.16,1.55,4.12,yes,yes
+Captainsl/SinhalaLLM (added 2026-12-22; same vocabulary as SinLlama),tokenizer.json,31936,27081,1.18,1.54,4.14,yes,yes

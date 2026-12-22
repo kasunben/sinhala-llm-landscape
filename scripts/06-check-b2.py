@@ -67,7 +67,11 @@ for run, model, scoring in (
         ("Meta-Llama-3-8B.belebele-{l}", "Llama 3 8B (base)", PLAIN),
         ("SinLlama.belebele-{l}", "Llama 3 8B + SinLlama (base)", PLAIN),
         ("BactrianX-on-Llama3.belebele-{l}-none", "SinLlama-Instruct-BactrianX", PLAIN),
-        ("BactrianX-on-Llama3.belebele-{l}-alpaca", "SinLlama-Instruct-BactrianX", "letter probabilities, Alpaca form")):
+        ("BactrianX-on-Llama3.belebele-{l}-alpaca", "SinLlama-Instruct-BactrianX", "letter probabilities, Alpaca form"),
+        ("NanoLlama-250M-Instruct.belebele-{l}", "NanoLlama 250M Instruct", CHAT),
+        ("NanoLlama-250M-Instruct.belebele-{l}-probs", "NanoLlama 250M Instruct", PCHAT),
+        ("SinhalaLLM-1.7B-v2.1.belebele-{l}", "SinhalaLLM 1.7B v2.1", CHAT),
+        ("SinhalaLLM-1.7B-v2.1.belebele-{l}-probs", "SinhalaLLM 1.7B v2.1", PCHAT)):
     for code, language in (("si", "Sinhala"), ("en", "English")):
         BELEBELE_ROWS[run.format(l=code)] = (model, scoring, language)
 

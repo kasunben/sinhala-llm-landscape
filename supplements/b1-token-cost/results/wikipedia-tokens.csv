@@ -14,3 +14,6 @@ Gemma 3,tokenizer.json,99230,3.18,2.06,yes,yes
 Llama 3.1,tokenizer.json,363142,11.63,0.56,yes,yes
 Llama 4 Scout,tokenizer.json,115742,3.71,1.76,yes,yes
 SinhalaLM (added 2026-12-22),word BPE (own copy),87070,2.79,2.34,no,no
+NanoLlama 250M (added 2026-12-22),GGUF vocabulary (decoded with llama-server),45395,1.45,4.49,yes,yes
+SinhalaLLM 1.7B (added 2026-12-22),tokenizer.json,51954,1.66,3.93,yes,yes
+Captainsl/SinhalaLLM (added 2026-12-22; same vocabulary as SinLlama),tokenizer.json,51778,1.66,3.94,yes,yes

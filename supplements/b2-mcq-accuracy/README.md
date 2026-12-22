@@ -1,6 +1,6 @@
 # Sinhala multiple-choice accuracy of open models (measurement B2)
 
-Supplement B2 to [*Sinhala Language Support in Large Language Models*](../../paper/sinhala-llm-landscape.md), version 0.1.2 · 22 December 2026  \
+Supplement B2 to [*Sinhala Language Support in Large Language Models*](../../paper/sinhala-llm-landscape.md), version 0.1.2 · 22 December 2026; three community Sinhala models added in version 0.1.4 · 22 December 2026  \
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except the Belebele example (CC BY-SA 4.0). Corrections: [GitHub issues](https://github.com/kasunben/sinhala-llm-landscape/issues).
 
 ## Summary
@@ -16,6 +16,7 @@ These are the main results:
 5. **Questions about culture possibly have a larger difference.** For culturally sensitive questions, the difference is 18.3 points. For other questions, it is 14.3 points. This result is not certain.
 6. **Most Sinhala errors are questions that the model answers correctly in English.** This is true for 62 to 89% of the Sinhala errors of each chat model on Belebele. Thus, the main problem is the Sinhala language, not the difficulty of the questions.
 7. **The Sinhala version of Llama 3 8B (SinLlama) is not better in Sinhala.** On Belebele, SinLlama is correct on 42.7% of the Sinhala questions, and Llama 3 8B is correct on 43.6%. SinLlama makes Sinhala text approximately 6 times shorter in tokens, but it loses 35 points in English.
+8. **Three small Sinhala models from the community are at the random level in Sinhala** (added in version 0.1.4). NanoLlama 250M and SinhalaLLM 1.7B are correct on 28.7% and 24.3% of the Sinhala questions. The third model, `Captainsl/SinhalaLLM`, does not give answer letters.
 
 This report is Supplement B2 to the paper *Sinhala Language Support in Large Language Models* (version 0.1). [Supplement B1](../b1-token-cost/README.md) measured the cost of Sinhala text in tokens. This supplement measures how well the models understand Sinhala.
 
@@ -128,6 +129,9 @@ Each result has a 95% interval (Wilson method).
 | Llama 3 8B, base model (Meta; converted by us to Q8\_0) | 8.5 GB | Belebele |
 | Llama 3 8B + SinLlama, base model (adapter merged by us) | 8.6 GB | Belebele |
 | SinLlama-Instruct-BactrianX (adapter on Llama 3 8B, merged by us) | 8.6 GB | Belebele |
+| NanoLlama 250M Instruct (`rasikarsw`; F16, from the author; added in 0.1.4) | 0.5 GB | Belebele |
+| SinhalaLLM 1.7B v2.1 (`namindu94`; Q8\_0, from the author; added in 0.1.4) | 1.9 GB | Belebele |
+| `Captainsl/SinhalaLLM` (F16, from the author; added in 0.1.4) | 3.8 GB | Belebele, 100 Sinhala questions |
 
 gpt-oss-20b cannot switch off its reasoning in chat. To test it without reasoning, we sent the prompt in its own chat format, and the prompt also started the answer part of the reply (the “final channel”). Thus, the next token is the answer. We used the letter A to D with the highest probability as the answer. We also tested gpt-oss-20b with “low” reasoning (see Results).
 
@@ -136,6 +140,8 @@ Inkling 2 Mini and Muse Glimmer 1.5 also cannot switch off their reasoning. We u
 SinLlama and SinLlama-Instruct-BactrianX are adapters (LoRA) for Llama 3 8B, published on Hugging Face by the group “polyglots”. They add 11,336 Sinhala tokens. We merged each adapter into Llama 3 8B and converted the result to GGUF (Q8\_0).
 
 Base models do not reliably reply with one letter. Thus, for Llama 3 8B, SinLlama and SinLlama-Instruct-BactrianX, we sent the prompt as plain text, and we used the letter A to D with the highest probability as the answer. SinLlama-Instruct-BactrianX has no chat template. Thus, we also tested it with the prompt in the Alpaca form (“### Instruction:” … “### Response:”). Llama 3 8B Instruct was tested in chat, as the other models.
+
+We added three small Sinhala models from Hugging Face in version 0.1.4. NanoLlama 250M was trained from the start for Sinhala. SinhalaLLM 1.7B adds 14,192 Sinhala tokens to SmolLM2 1.7B. `Captainsl/SinhalaLLM` is an undergraduate test on SmolLM2 1.7B. We found them with a search of Hugging Face on 22 December 2026, and we selected the models with their own Sinhala tokenizer and the most downloads. We tested NanoLlama 250M and SinhalaLLM 1.7B in chat and with probabilities in chat, as Llama 3 8B Instruct. The chat template of NanoLlama 250M adds its own Sinhala system message, so its prompt is not exactly the same as for the other models. `Captainsl/SinhalaLLM` has no chat template and has the Sinhala tokens of SinLlama. Thus, we tested it as the base models, with the tokens from its own tokenizer, on 100 Sinhala questions only. Its model card says that the model does not work.
 
 Two larger models that we have are not tested yet: Nemotron 3.5 Super VL (72.1 GB) and Qwen3.8 Flash-Next (94.5 GB).
 
@@ -170,6 +176,20 @@ Accuracy by subject category, Sinhala / English: Medical 68.6 / 81.4%, Social Sc
 *Measured 2026-12-20 with scripts/04-mcq-accuracy.py · Belebele, 900 questions per language*
 
 SinLlama makes the Sinhala prompts approximately 6 times shorter: the median is 197 tokens, against 1,203 tokens for Llama 3 8B. In the Alpaca form, SinLlama-Instruct-BactrianX is correct on 26.3% of the Sinhala questions and 26.8% of the English questions. Llama 3 8B Instruct gives the same answer letter in chat and with probabilities on all 1,800 questions.
+
+### Small Sinhala models from the community
+
+*Measured 2026-12-22 with scripts/04-mcq-accuracy.py · Belebele, 900 questions per language*
+
+| Model | Method | Sinhala | English | Invalid replies, Sinhala / English |
+| --- | --- | --- | --- | --- |
+| NanoLlama 250M Instruct | chat | 18.9% (16.5–21.6) | 21.3% (18.8–24.1) | 313 / 118 |
+| NanoLlama 250M Instruct | probabilities, chat | 28.7% (25.8–31.7) | 24.2% (21.5–27.1) | 0 / 0 |
+| SinhalaLLM 1.7B v2.1 | chat | 20.7% (18.1–23.4) | 30.6% (27.6–33.6) | 129 / 68 |
+| SinhalaLLM 1.7B v2.1 | probabilities, chat | 24.3% (21.6–27.2) | 32.1% (29.1–35.2) | 0 / 0 |
+| `Captainsl/SinhalaLLM` | probabilities, plain text | 11 of 100 | not tested | 54 of 100 |
+
+The numbers in brackets are 95% intervals. In chat, many replies are Sinhala text and not a letter. These replies are invalid. With probabilities, NanoLlama 250M selects B on 598 of the 900 Sinhala questions, and SinhalaLLM 1.7B selects A on 810.
 
 ### Result files
 
@@ -237,11 +257,17 @@ In English, Inkling 2 Mini (95.7%) is also at the level of Gemma 4 26B (96.2%). 
 
 Both models are better than Qwen4 in Sinhala. 99 questions are correct only with Inkling 2 Mini, and 49 only with Qwen4. For Muse Glimmer 1.5 and Qwen4, the numbers are 92 and 57.
 
+### Finding 12: Three small Sinhala models from the community do not answer this test
+
+NanoLlama 250M (28.7%) and SinhalaLLM 1.7B (24.3%) are at the random level in Sinhala. Each model selects one letter on most questions. SinhalaLLM 1.7B is a little better than random in English (32.1%). For `Captainsl/SinhalaLLM`, a letter was never the most probable token, and on 54 of 100 questions no letter was in its 50 most probable tokens. Its model card also says that the model does not work.
+
+The model card of SinhalaLLM 1.7B gives 34.8% on Belebele in Sinhala, and 38.0% for SinLlama. With our method, SinhalaLLM 1.7B is correct on 24.3%, and SinLlama on 42.7%. Thus, the card probably uses a different method to score the answers. We did not read the evaluation files of the card. These models are small, and the test needs reading of long passages. Thus, these results do not show that the models are not useful for other tasks.
+
 ## Validation
 
 We did nine checks.
 
-1. **Files.** We compared the hash of each downloaded file with the hash that Hugging Face publishes. All files agree: four data files, three GGUF model files, two adapters and the two Llama 3 8B models.
+1. **Files.** We compared the hash of each downloaded file with the hash that Hugging Face publishes. All files agree: four data files, six GGUF model files, two adapters and the two Llama 3 8B models.
 2. **Pairs.** Each question has the same identifier in Sinhala and in English. For Global-MMLU, the culture label and the correct answer are also the same in the two languages.
 3. **Replies.** We read each reply that is not one letter only. This check found an error in the first scoring rule. That rule read a letter in an explanation as the answer, for example “None of the options (A, B, C or D)”. We changed the rule (see Scoring), and we calculated all results again from the saved replies. Only one result changed: Gemma 4 26B in English, from 96.3% to 96.2%.
 4. **Thinking.** No reply contains reasoning text, except in the tests with “low” reasoning. Thus, the switch for thinking operated correctly on Gemma 4, Qwen4, Ministral 3 8B and Llama 3 8B Instruct.
@@ -255,14 +281,14 @@ The script has a self-test. The self-test does a check of the scoring rule, the 
 
 ## How to check the results
 
-The folder [`runs/`](runs/) has the replies of each model to each question, and a run record for each run. Each line of an `.answers.jsonl` file has the identifier of the question, the reply of the model, the length of the prompt in tokens and, for the probability method, the log-probability of each letter. Each `.run.json` file has the settings, the SHA-256 of the question file, the counts and the times of the run. There are 46 runs.
+The folder [`runs/`](runs/) has the replies of each model to each question, and a run record for each run. Each line of an `.answers.jsonl` file has the identifier of the question, the reply of the model, the length of the prompt in tokens and, for the probability method, the log-probability of each letter. Each `.run.json` file has the settings, the SHA-256 of the question file, the counts and the times of the run. There are 55 runs.
 
 You can check the results without a GPU. The guide [CHECKING.md](CHECKING.md) tells how, step by step. In summary:
 
 1. Download the question files from Hugging Face, and compare their SHA-256 with [`results/files.sha256`](results/files.sha256).
 2. Make the question files again with `04-mcq-accuracy.py`, and compare their SHA-256 with the value in each run record.
 3. Calculate the scores again from the saved replies, and compare them with [`results/`](results/).
-4. Tokenize each prompt again with the public SinLlama tokenizers, and compare the token counts with the saved counts.
+4. Tokenize each prompt again with the public tokenizers of SinLlama, SinLlama-Instruct-BactrianX and `Captainsl/SinhalaLLM`, and compare the token counts with the saved counts.
 
 The script [`scripts/06-check-b2.py`](../../scripts/06-check-b2.py) does these four checks:
 
@@ -272,7 +298,7 @@ python3 -I scripts/06-check-b2.py --belebele-si sin_Sinh.jsonl --belebele-en eng
 
 You can also run a model again on some questions with the `run` command of `04-mcq-accuracy.py`, and compare its replies with the saved replies. This needs a GPU and a local llama.cpp server.
 
-We did all the checks on 22 December 2026 with the scripts of this repository, in an empty folder. All 165 checks agreed.
+We did all the checks on 22 December 2026 with the scripts of this repository, in an empty folder. All 192 checks agreed (165 before version 0.1.4 added three models).
 
 ## Limits
 
@@ -281,10 +307,11 @@ We did all the checks on 22 December 2026 with the scripts of this repository, i
 - **Translation.** Most Sinhala questions are translations from English. They do not show Sri Lankan culture.
 - **One prompt.** We used one prompt and one run for each model. A different prompt can change the results.
 - **Reply length.** In English, 38 Global-MMLU replies started to calculate the answer and stopped at 32 tokens. These replies count as wrong. Thus, the English result of Gemma 4 26B on Global-MMLU is possibly up to 1.6 points too low.
-- **Models.** We tested eleven models on Belebele. Global-MMLU was tested on one model only.
+- **Models.** We tested eleven models on Belebele, and three small community models in version 0.1.4. Global-MMLU was tested on one model only.
 - **Compressed files.** All models are compressed (quantized) files. Gemma 4, Inkling 2 Mini, Muse Glimmer 1.5 and gpt-oss-20b use approximately 4 bits for each weight, Qwen4 uses 6, and the other models use 8. The full versions can give different results.
 - **Base models.** Llama 3 8B, SinLlama and SinLlama-Instruct-BactrianX each select one letter much too frequently. A test with examples in the prompt, or a test that scores the answer text, can give different results for these models.
 - **Alpaca form.** We do not know the exact prompt form that was used to train SinLlama-Instruct-BactrianX. The Alpaca form is our assumption.
+- **Model card of SinhalaLLM 1.7B.** Its score of 34.8% on Belebele is different from our result. We did not read its evaluation method, so we do not know why.
 - **Letter B.** Qwen4 and, to a smaller degree, Gemma 4 26B select B too frequently. We did not change the order of the answers to examine this.
 
 ## Data, code and AI assistance
@@ -292,7 +319,7 @@ We did all the checks on 22 December 2026 with the scripts of this repository, i
 - **Code:** [`scripts/04-mcq-accuracy.py`](../../scripts/04-mcq-accuracy.py) prepares the questions, runs the models and calculates the results (Python standard library; `pyarrow` to read Global-MMLU). [`scripts/05-merge-adapter.py`](../../scripts/05-merge-adapter.py) merges the SinLlama adapters (PyTorch, Transformers, PEFT). Each script has a self-test.
 - **Data:** the replies of the models are in [`runs/`](runs/). The questions are not in this repository, except one example. They are public on Hugging Face. The file [`results/files.sha256`](results/files.sha256) gives the SHA-256 hash of the question files and of the model files, except the two Gemma 4 files.
 - **Machine:** a workstation with an AMD Ryzen AI Max+ 395 and 128 GB of shared memory. The models ran through llama.cpp and LiteLLM.
-- **Dates:** 19 to 21 December 2026.
+- **Dates:** 19 to 21 December 2026; the three community models on 22 December 2026.
 - **AI assistance:** Claude (Anthropic) wrote the script, ran the tests with the approval of the author for each model, and wrote this report. The author approved each download and each model run. A script calculated all results. No person did a check of individual replies, except where this report says so.
 
 ### References
@@ -300,4 +327,4 @@ We did all the checks on 22 December 2026 with the scripts of this repository, i
 - Belebele: [facebook/belebele](https://huggingface.co/datasets/facebook/belebele), `sin_Sinh` and `eng_Latn`.
 - Global-MMLU: [CohereLabs/Global-MMLU](https://huggingface.co/datasets/CohereLabs/Global-MMLU), `si` and `en`, test split.
 - Kasun Benthara. 2026. [Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026](https://github.com/kasunben/sinhala-llm-landscape). Version 0.1.
-- Models: [Inkling 2 Mini](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF), [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF), [gpt-oss-20b](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF), [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), [Llama 3 8B](https://huggingface.co/meta-llama/Meta-Llama-3-8B), [Llama 3 8B Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct), [SinLlama](https://huggingface.co/polyglots/SinLlama_v01), [SinLlama-Instruct-BactrianX](https://huggingface.co/polyglots/SinLlama-Instruct-BactrianX). Gemma 4 and Qwen4 are GGUF files from Unsloth.
+- Models: [Inkling 2 Mini](https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF), [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF), [gpt-oss-20b](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF), [Ministral 3 8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF), [Llama 3 8B](https://huggingface.co/meta-llama/Meta-Llama-3-8B), [Llama 3 8B Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct), [SinLlama](https://huggingface.co/polyglots/SinLlama_v01), [SinLlama-Instruct-BactrianX](https://huggingface.co/polyglots/SinLlama-Instruct-BactrianX), [NanoLlama 250M Instruct](https://huggingface.co/rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF), [SinhalaLLM 1.7B](https://huggingface.co/namindu94/SinhalaLLM-1.7B), [`Captainsl/SinhalaLLM`](https://huggingface.co/Captainsl/SinhalaLLM). Gemma 4 and Qwen4 are GGUF files from Unsloth.

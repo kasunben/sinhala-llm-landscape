@@ -14,3 +14,7 @@ Llama 3 8B (base),"letter probabilities, plain text",347,45,398,110
 Llama 3 8B + SinLlama (base),"letter probabilities, plain text",290,94,138,378
 SinLlama-Instruct-BactrianX,"letter probabilities, plain text",158,108,157,477
 SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",172,65,69,594
+NanoLlama 250M Instruct,chat,65,105,127,603
+NanoLlama 250M Instruct,"letter probabilities, chat",106,152,112,530
+SinhalaLLM 1.7B v2.1,chat,135,51,140,574
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",167,52,122,559

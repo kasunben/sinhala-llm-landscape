@@ -11,7 +11,7 @@ You do not need a GPU or a model. You need Python 3, `curl`, and approximately 5
 | 1. File hashes | Your downloaded question files are the files that we used. | The question files |
 | 2. Item files | The script made the questions for each run from these files. Each run record names the SHA-256 of its question file. | The question files |
 | 3. Scores | Each run has one reply to each question. The scores in `results/` come from these replies. The script scores a run only if its question file passed check 2. | The question files |
-| 4. Token counts | For 11 runs, the models read the downloaded text, in the correct language. | One or two tokenizer files and the `tokenizers` package |
+| 4. Token counts | For 12 runs, the models read the downloaded text, in the correct language. | One to three tokenizer files and the `tokenizers` package |
 
 Checks 1 to 3 show that the files agree with each other. They do not show that a model made the replies. Check 3 alone also does not show the language: Belebele has the same correct answers in Sinhala and in English, so the replies give the same score with the two files. Checks 1 and 2 show the language. Check 4 is stronger: the number of tokens of each prompt depends on the exact text. Without the Sinhala text, a person cannot know these numbers.
 
@@ -97,11 +97,11 @@ The script prints one line for each check:
 - `different`: the check does not agree. Please tell us in a [GitHub issue](https://github.com/kasunben/sinhala-llm-landscape/issues).
 - `skipped`: you did not give the file that the check needs.
 
-The last line gives the counts. With the two Belebele files, it is `124 same, 0 different, 27 skipped`. If a check is `different`, the exit status is 1.
+The last line gives the counts. With the two Belebele files, it is `150 same, 0 different, 27 skipped`. If a check is `different`, the exit status is 1.
 
 ## Step 4: Check Global-MMLU and the token counts (optional)
 
-Two tokenizers are public, without a sign-in: SinLlama (19.3 MB) and SinLlama-Instruct-BactrianX (11.2 MB). 11 runs used them to make the prompts: SinLlama, and SinLlama-Instruct-BactrianX on Llama 3 8B and on SinLlama.
+Three tokenizers are public, without a sign-in: SinLlama (19.3 MB), SinLlama-Instruct-BactrianX (11.2 MB) and `Captainsl/SinhalaLLM` (19.3 MB). 12 runs used them to make the prompts: SinLlama, SinLlama-Instruct-BactrianX on Llama 3 8B and on SinLlama, and the 100-question run of `Captainsl/SinhalaLLM`.
 
 1. Download the tokenizers:
 
@@ -111,6 +111,10 @@ Two tokenizers are public, without a sign-in: SinLlama (19.3 MB) and SinLlama-In
 
    ```bash
    curl -L -o b2-files/bactrianx-tokenizer.json https://huggingface.co/polyglots/SinLlama-Instruct-BactrianX/resolve/main/tokenizer.json
+   ```
+
+   ```bash
+   curl -L -o b2-files/captainsl-tokenizer.json https://huggingface.co/Captainsl/SinhalaLLM/resolve/main/tokenizer.json
    ```
 
 2. Install the `tokenizers` and `pyarrow` packages in a new Python environment:
@@ -126,12 +130,12 @@ Two tokenizers are public, without a sign-in: SinLlama (19.3 MB) and SinLlama-In
 3. Run all the checks:
 
    ```bash
-   b2-env/bin/python -I sinhala-llm-landscape/scripts/06-check-b2.py --belebele-si b2-files/sin_Sinh.jsonl --belebele-en b2-files/eng_Latn.jsonl --gmmlu-si b2-files/gmmlu-si.parquet --gmmlu-en b2-files/gmmlu-en.parquet --tokenizer b2-files/sinllama-tokenizer.json --tokenizer b2-files/bactrianx-tokenizer.json
+   b2-env/bin/python -I sinhala-llm-landscape/scripts/06-check-b2.py --belebele-si b2-files/sin_Sinh.jsonl --belebele-en b2-files/eng_Latn.jsonl --gmmlu-si b2-files/gmmlu-si.parquet --gmmlu-en b2-files/gmmlu-en.parquet --tokenizer b2-files/sinllama-tokenizer.json --tokenizer b2-files/bactrianx-tokenizer.json --tokenizer b2-files/captainsl-tokenizer.json
    ```
 
-   For each of the 11 runs, the script tokenizes each prompt again and compares the count with the saved `prompt_tokens`. A line such as `same  4. run SinLlama.belebele-si: prompt tokens (900 of 900 questions agree)` means that all the counts agree.
+   For each of the 12 runs, the script tokenizes each prompt again and compares the count with the saved `prompt_tokens`. A line such as `same  4. run SinLlama.belebele-si: prompt tokens (900 of 900 questions agree)` means that all the counts agree.
 
-We ran all the checks on 22 December 2026, in an empty folder, with these files: 165 same, 0 different, 0 skipped.
+We ran all the checks on 22 December 2026, in an empty folder, with these files: 192 same, 0 different, 0 skipped. (Before version 0.1.4 added three models, the count was 165.)
 
 ## Test the check with a wrong file
 
@@ -154,5 +158,5 @@ A different model file, llama.cpp version or GPU can change some replies. Thus, 
 ## What the checks cannot show
 
 - **That a run occurred at the time in its record.** No file can show this.
-- **The token counts of most runs.** Check 4 is possible only for the 13 runs whose record names a `tokenizer.json`. The 11 runs in step 4 use public tokenizers. The 2 runs of Llama 3 8B (base) use the Llama 3 tokenizer, which you can download only after you accept the Meta licence. Give it with `--tokenizer` to check these 2 runs too. For the other runs, the llama.cpp server made and counted the tokens, with the tokenizer in the model file.
+- **The token counts of most runs.** Check 4 is possible only for the 14 runs whose record names a `tokenizer.json`. The 12 runs in step 4 use public tokenizers. The 2 runs of Llama 3 8B (base) use the Llama 3 tokenizer, which you can download only after you accept the Meta licence. Give it with `--tokenizer` to check these 2 runs too. For the other runs, the llama.cpp server made and counted the tokens, with the tokenizer in the model file.
 - **The runs of Gemma 4 26B and Gemma 4 12B with their exact model files.** We did not record the SHA-256 of these two model files.

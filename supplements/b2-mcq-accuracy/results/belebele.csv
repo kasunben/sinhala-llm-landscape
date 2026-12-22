@@ -29,3 +29,11 @@ SinLlama-Instruct-BactrianX,"letter probabilities, plain text",Sinhala,900,266,2
 SinLlama-Instruct-BactrianX,"letter probabilities, plain text",English,900,315,35.0,32.0,38.2,0,173,1
 SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",Sinhala,900,237,26.3,23.6,29.3,0,202.5,1
 SinLlama-Instruct-BactrianX,"letter probabilities, Alpaca form",English,900,241,26.8,24.0,29.8,0,179,1
+NanoLlama 250M Instruct,chat,Sinhala,900,170,18.9,16.5,21.6,313,245,23.5
+NanoLlama 250M Instruct,chat,English,900,192,21.3,18.8,24.1,118,410,32
+NanoLlama 250M Instruct,"letter probabilities, chat",Sinhala,900,258,28.7,25.8,31.7,0,245,1
+NanoLlama 250M Instruct,"letter probabilities, chat",English,900,218,24.2,21.5,27.1,0,410,1
+SinhalaLLM 1.7B v2.1,chat,Sinhala,900,186,20.7,18.1,23.4,129,210,9
+SinhalaLLM 1.7B v2.1,chat,English,900,275,30.6,27.6,33.6,68,187,8
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",Sinhala,900,219,24.3,21.6,27.2,0,210,1
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",English,900,289,32.1,29.1,35.2,0,187,1
