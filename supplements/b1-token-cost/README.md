@@ -80,13 +80,13 @@ Value 4 is the most important value. It compares each tokenizer with itself on t
 
 ![Sinhala needs 1.2 to 12.4 times the English tokens for the same text](figures/sinhala-english-token-ratio.png)
 
-*Measured 2026-12-19 with scripts/03-token-cost.py · FLORES+ devtest, 1,012 Sinhala and English sentences · 14 tokenizers (SinhalaLM is not in the figure; see below)*
+*Measured 2026-12-19 and 2026-12-22 with scripts/03-token-cost.py · FLORES+ devtest, 1,012 Sinhala and English sentences · 15 tokenizers (SinhalaLM and NanoLlama 250M are not in the figure; see below)*
 
 The best tokenizer needs 1.2 Sinhala tokens for each English token. The worst needs 12.4. Of the general models, Gemma has the lowest cost (2.28).
 
 SinhalaLM is not in the figure. Its ratio is 0.72: it needs fewer tokens for Sinhala (54,757) than for English (76,389). This does not show a low Sinhala cost. It shows a high English cost, because its vocabulary was made from Sinhala text. English needs 3.49 tokens for each word in SinhalaLM, but approximately 1.23 in the other tokenizers. Thus, the ratio does not compare SinhalaLM with the other tokenizers. Compare its Sinhala tokens for each word in the table below.
 
-NanoLlama 250M is also not in the figure, for the same reason: its ratio is 0.45, because English needs 2.86 tokens for each word in its vocabulary. SinhalaLLM 1.7B (1.16) is not in the figure, because we added it after the figure was made. It is in the table below.
+NanoLlama 250M is also not in the figure, for the same reason: its ratio is 0.45, because English needs 2.86 tokens for each word in its vocabulary. SinhalaLLM 1.7B (added on 22 December 2026) has the lowest ratio of all: 1.16.
 
 ### Tokens for each word and decoding
 
@@ -209,6 +209,8 @@ Three pairs gave the same count, to the token, on the two text sets:
 English needs approximately 1.23 tokens for each word in Gemma (27,046 tokens for 21,901 words). Other reports give approximately 1.3.
 
 ## Limits
+
+The models and tokenizers that we left out, and the reasons, are in [DECISIONS.md](../DECISIONS.md).
 
 - **Formal text only.** Wikipedia and FLORES+ are formal, written text. FLORES+ is a professional translation from English. Informal text, social media text and code-mixed text can give different results.
 - **Cost, not quality.** A low token count does not show that a model writes good Sinhala. It shows only the cost.

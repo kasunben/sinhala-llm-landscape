@@ -302,6 +302,8 @@ We did all the checks on 22 December 2026 with the scripts of this repository, i
 
 ## Limits
 
+The models and tokenizers that we left out, and the reasons, are in [DECISIONS.md](../DECISIONS.md).
+
 - **Training data.** The questions are public. Some models possibly learned them during training.
 - **Type of test.** The tests use questions with four answers. They do not test if a model writes good Sinhala.
 - **Translation.** Most Sinhala questions are translations from English. They do not show Sri Lankan culture.

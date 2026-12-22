@@ -6,6 +6,8 @@ Adds three small Sinhala models from the community to the two supplements. The p
 
 - Supplement B1: two tokenizers added, now 17 (measured 2026-12-22). NanoLlama 250M (`rasikarsw/Sinhala-NanoLlama-250M-Instruct-GGUF`) needs 1.37 tokens for each Sinhala word on FLORES+, the lowest measured, and keeps each zero-width joiner; its tokens were decoded with the llama.cpp server. SinhalaLLM 1.7B (`namindu94/SinhalaLLM-1.7B`) needs 1.55. `Captainsl/SinhalaLLM` has the SinLlama tokenizer, so it is not a new tokenizer. New Finding 8; the two CSV files and `files.sha256` have the new rows.
 - Supplement B2: the same three models on Belebele (measured 2026-12-22). All three are at the random level in Sinhala: NanoLlama 250M 28.7% and SinhalaLLM 1.7B 24.3% with letter probabilities; `Captainsl/SinhalaLLM` (100 questions) gives no answer letters. New Finding 12. Nine runs added to `runs/` (now 55), with the CSV rows and model hashes.
+- Supplement B1, figure: SinhalaLLM 1.7B added to the ratio figure (1.16, the lowest); now 15 tokenizers in the figure.
+- `supplements/DECISIONS.md`: new. A log of each model, tokenizer, test or figure item that was left out or tested in a different way, with the reason.
 - `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 192 same, 0 different.
 
 ## 0.1.3 (December 2026)
