@@ -1,0 +1,34 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "gemma-4-26B-A4B",
+  "tag": "sinhalammlu-easy",
+  "base_url": "http://localhost:7101/v1",
+  "items": "sinhalammlu-easy.jsonl",
+  "items_sha256": "ed65ad20c8dad79a5bf11300d5ce7277386fd83f215064fdec04c02b803688ab",
+  "served_model_names": [
+    "gemma-4-26B-A4B"
+  ],
+  "mode": "chat",
+  "wrap": "none",
+  "hf_tokenizer": null,
+  "top_n": null,
+  "temperature": 0,
+  "max_tokens": 32,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "letter_is_top": null,
+  "requested": 1734,
+  "answered": 1734,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 1,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 207528,
+  "completion_tokens": 3498,
+  "request_seconds": 390.0,
+  "wall_seconds": 390.3,
+  "started": "2026-12-22T16:20:54+00:00",
+  "finished": "2026-12-22T16:27:24+00:00",
+  "complete": true
+}

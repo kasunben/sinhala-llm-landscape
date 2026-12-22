@@ -1,0 +1,36 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "Meta-Llama-3-8B",
+  "tag": "sinhalammlu-easy",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "sinhalammlu-easy.jsonl",
+  "items_sha256": "ed65ad20c8dad79a5bf11300d5ce7277386fd83f215064fdec04c02b803688ab",
+  "served_model_names": [
+    "Meta-Llama-3-8B"
+  ],
+  "mode": "probs-raw",
+  "wrap": "none",
+  "hf_tokenizer": {
+    "path": "b2/llama3/Meta-Llama-3-8B",
+    "tokenizer_json_sha256": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+    "bos_first": true
+  },
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": null,
+  "letter_is_top": 1734,
+  "requested": 1734,
+  "answered": 1734,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 485541,
+  "completion_tokens": 1734,
+  "request_seconds": 416.6,
+  "wall_seconds": 417.2,
+  "started": "2026-12-22T18:11:10+00:00",
+  "finished": "2026-12-22T18:18:07+00:00",
+  "complete": true
+}

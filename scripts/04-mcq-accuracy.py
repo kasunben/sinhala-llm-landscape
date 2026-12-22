@@ -7,12 +7,20 @@ results, limits). The result tables are in supplements/b2-mcq-accuracy/results/.
 Four steps.
 
 prepare
-    Turns a Belebele JSONL file or a Global-MMLU Parquet file into one item
+    Turns a Belebele JSONL file, a Global-MMLU Parquet file or a SinhalaMMLU
+    folder of JSON files into one item
     file: one JSON line per question with id, benchmark, passage (Belebele
     only), question, four options, the right letter, and for Global-MMLU the
     subject, its category and the cultural-sensitivity label. Item ids are the
     same in every language of a benchmark, so Sinhala and English can be paired.
     Reading Parquet needs pyarrow.
+    SinhalaMMLU (B3, added 2026-12-22): the source is a folder such as
+    TEST/easy of naist-nlp/SinhalaMMLU. Each *_f_<n>.json file is one subject;
+    the *_fewshot.json files are not test questions and are skipped. The item
+    id is <file name without .json>#<q_no>. The answer (1 to 4) becomes A to D.
+    Subject and category come from the file (the subject spelling in a few
+    rows differs; the most frequent spelling in the file is used). Grade and
+    year are kept. Exactly four options are required.
 
 sample
     A fixed subset of an item file (seed, file order kept), with its SHA-256.
@@ -46,14 +54,18 @@ run
     data is in this form; that its training used exactly this text is an
     assumption).
     In the probs modes a reply is invalid when none of A to D is among the top
-    TOP_N tokens. With --key-file none no key is read or sent (a local
+    TOP_N tokens. It is also invalid when the server sends no probabilities
+    (finish "probs-missing"; llama-server does this when the first reply token
+    is part of a UTF-8 character): it counts as no letter, not as an error,
+    so the run does not stop (both modes since 2026-12-22; probs-raw before). With --key-file none no key is read or sent (a local
     llama-server started without one).
 
 score
     Reads an item file and one or more answer files and prints a Markdown
     table: accuracy with a 95% Wilson interval, invalid replies (no letter
     A to D found; counted as wrong), and for Global-MMLU the culturally
-    sensitive and culturally agnostic questions apart.
+    sensitive and culturally agnostic questions apart; for SinhalaMMLU each
+    category apart.
 
 The prompt (fixed before any result was seen; the same in every language):
     Read the passage and answer the question. Reply with one letter only: A, B, C or D.
@@ -208,6 +220,34 @@ def gmmlu_items(rows, path="global-mmlu"):
     return out
 
 
+def sinhala_mmlu_items(folder):
+    import collections
+    names = sorted(f for f in os.listdir(folder) if f.endswith(".json") and not f.endswith("_fewshot.json"))
+    if not names:
+        die(f"{folder}: no SinhalaMMLU test files (*.json other than *_fewshot.json)")
+    out = []
+    for name in names:
+        path = os.path.join(folder, name)
+        with open(path, encoding="utf-8") as fh:
+            rows = json.load(fh)
+        if not isinstance(rows, list):
+            die(f"{path}: expected a JSON list")
+        subject = collections.Counter(str(r.get("subject", "")).strip() for r in rows).most_common(1)[0][0]
+        for r in rows:
+            need(r, ("q_no", "question", "choices", "answer", "category"), path)
+            if len(r["choices"]) != 4:
+                die(f"{path} q_no {r['q_no']}: {len(r['choices'])} options, expected 4")
+            n = int(r["answer"])
+            if n not in (1, 2, 3, 4):
+                die(f"{path} q_no {r['q_no']}: answer {r['answer']!r}")
+            meta = r.get("metadata") or {}
+            out.append({"id": f"{name[:-5]}#{r['q_no']}", "benchmark": "sinhala-mmlu", "passage": None,
+                        "question": str(r["question"]).strip(), "options": [str(c).strip() for c in r["choices"]],
+                        "answer": LETTERS[n - 1], "subject": subject, "category": str(r["category"]).strip(),
+                        "grade": meta.get("grade"), "year": meta.get("year"), "difficulty": meta.get("difficulty")})
+    return out
+
+
 def read_rows(path):
     if path.endswith(".parquet"):
         import pyarrow.parquet as pq  # optional dependency
@@ -313,6 +353,12 @@ def letter_from_top(tops):
 
 
 def parse_probs(r, mode):
+    if mode == "probs-chat" and not ((r.get("choices") or [{}])[0].get("logprobs") or {}).get("content"):
+        # The same for the chat endpoint: no "logprobs" in the reply. Invalid, not an error.
+        ch = (r.get("choices") or [{}])[0]
+        return {"reply": "", "letter_logprobs": {}, "top_token": (ch.get("message") or {}).get("content"),
+                "letter_is_top": False, "finish": "probs-missing", "reasoning_chars": 0, "served_model": r.get("model"),
+                "prompt_tokens": (r.get("usage") or {}).get("prompt_tokens"), "completion_tokens": 1}
     if mode == "probs-chat":
         tops = [(x["token"], x["logprob"]) for x in r["choices"][0]["logprobs"]["content"][0]["top_logprobs"]]
     elif "completion_probabilities" not in r and r.get("tokens_predicted") == 1:
@@ -458,6 +504,9 @@ def score(items, answers):
     groups = {"all": items}
     for label in sorted({it.get("cultural") for it in items if it.get("cultural")}):
         groups[f"cultural {label}"] = [it for it in items if it.get("cultural") == label]
+    if any(it.get("benchmark") == "sinhala-mmlu" for it in items):
+        for label in sorted({it.get("category") for it in items if it.get("category")}):
+            groups[f"category {label}"] = [it for it in items if it.get("category") == label]
     out = {}
     for name, its in groups.items():
         got = [parse_letter(answers[it["id"]]) for it in its]
@@ -481,8 +530,11 @@ def score_table(rows):
 # --------------------------------------------------------------------------------------------- commands
 
 def cmd_prepare(a):
-    rows = read_rows(a.source)
-    items = belebele_items(rows, a.source) if a.benchmark == "belebele" else gmmlu_items(rows, a.source)
+    if a.benchmark == "sinhala-mmlu":
+        items = sinhala_mmlu_items(a.source)
+    else:
+        rows = read_rows(a.source)
+        items = belebele_items(rows, a.source) if a.benchmark == "belebele" else gmmlu_items(rows, a.source)
     digest = write_items(items, a.out)
     print(f"{len(items)} items -> {a.out}  SHA-256 {digest}")
 
@@ -585,6 +637,9 @@ class Fake(http.server.BaseHTTPRequestHandler):
         model = body["model"]
         if model == "broken":
             return self.send(500, {"error": "boom " + self.headers.get("Authorization")})
+        if body.get("logprobs") and model == "probsMissing":
+            return self.send(200, {"model": model, "choices": [{"message": {"content": "\ufffd"}, "finish_reason": "length"}],
+                             "usage": {"prompt_tokens": 50, "completion_tokens": 1}})
         if body.get("logprobs"):
             tops = {"probsD": [("D", -0.1), ("B", -2.5), (" A", -3.0)], "probsNone": [("The", -0.1), ("I", -1.0)]}[model]
             return self.send(200, {"model": model, "choices": [{"message": {"content": tops[0][0]}, "finish_reason": "length",
@@ -614,6 +669,27 @@ def self_test():
                        "option_d": "d", "answer": "D", "subject": "x", "subject_category": "STEM",
                        "cultural_sensitivity_label": "CA"}])
     assert gm[0]["answer"] == "D" and gm[0]["cultural"] == "CA" and gm[0]["passage"] is None
+    with tempfile.TemporaryDirectory() as d:
+        row = {"q_no": 1, "subject": "Arts", "category": "humanities", "question": " q ", "choices": ["a", "b", "c", "d"],
+               "answer": 2, "metadata": {"grade": 6, "year": 2022, "difficulty": "easy"}}
+        with open(os.path.join(d, "Arts_humanities_easy_f_2.json"), "w", encoding="utf-8") as fh:
+            json.dump([row, dict(row, q_no=2, subject="Arts_", answer=4)], fh)
+        with open(os.path.join(d, "Geo_social_science_easy_fewshot.json"), "w", encoding="utf-8") as fh:
+            json.dump([dict(row, subject="Geo")], fh)
+        sm = sinhala_mmlu_items(d)
+        assert [x["id"] for x in sm] == ["Arts_humanities_easy_f_2#1", "Arts_humanities_easy_f_2#2"]
+        assert [x["answer"] for x in sm] == ["B", "D"] and {x["subject"] for x in sm} == {"Arts"}
+        assert sm[0]["question"] == "q" and sm[0]["passage"] is None and sm[0]["grade"] == 6 and sm[0]["category"] == "humanities"
+        assert prompt(sm[0]).startswith("Answer the question. Reply with one letter only")
+        res = score(sm, {"Arts_humanities_easy_f_2#1": "B", "Arts_humanities_easy_f_2#2": "A"})
+        assert res["all"]["right"] == 1 and res["category humanities"]["n"] == 2
+        with open(os.path.join(d, "Arts_humanities_easy_f_2.json"), "w", encoding="utf-8") as fh:
+            json.dump([dict(row, choices=["a", "b", "c"])], fh)
+        try:
+            sinhala_mmlu_items(d)
+            raise AssertionError("accepted three options")
+        except SystemExit:
+            pass
     p = prompt(bb[0])
     assert p.startswith("Read the passage and answer the question. Reply with one letter only: A, B, C or D.\n\nPassage: p\n\nQuestion: q\n\nA. a\nB. b\nC. c\nD. d\n\nAnswer:"), p
     assert prompt(gm[0]).startswith("Answer the question. Reply") and "Passage" not in prompt(gm[0])
@@ -686,6 +762,11 @@ def self_test():
         Fake.seen.clear()
         run = run_items("raw", base, "", items[:2], ip, d, "w", log=quiet, sleep=nosleep, mode="probs-raw", wrap="alpaca")
         assert Fake.seen[0]["prompt"] == "### Instruction:\n" + prompt(items[0]) + "\n\n### Response:\n" and run["wrap"] == "alpaca"
+        run = run_items("probsMissing", base, key, items, ip, d, "m", log=quiet, sleep=nosleep, mode="probs-chat")
+        assert run["complete"] and run["errors"] == 0 and run["answered"] == 12
+        ans = [json.loads(l) for l in open(os.path.join(d, "probsMissing.m.answers.jsonl"), encoding="utf-8")]
+        assert all(e["finish"] == "probs-missing" and e["reply"] == "" for e in ans)
+        assert score(items, {e["id"]: e["reply"] for e in ans})["all"]["invalid"] == 12
         p = parse_probs({"content": " \ufffd", "tokens_predicted": 1, "tokens_evaluated": 9}, "probs-raw")
         assert p["reply"] == "" and p["finish"] == "probs-missing"
         global ENCODE
@@ -710,7 +791,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
-    p.add_argument("benchmark", choices=("belebele", "global-mmlu"))
+    p.add_argument("benchmark", choices=("belebele", "global-mmlu", "sinhala-mmlu"))
     p.add_argument("source")
     p.add_argument("out")
     s = sub.add_parser("sample")

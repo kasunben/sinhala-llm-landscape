@@ -40,9 +40,9 @@ The searches miss models that do not have "sinhala" or "sinllama" in the name an
 
 | Decision | Models | Rule |
 |---|---|---|
-| tested | 14 | In B1, B2 or both. The reason gives the date and what was measured. |
+| tested | 15 | In B1, B2, B3 or more than one. The reason gives the date and what was measured. |
 | candidate (B1) | 0 | Older Sinhala GPT-2 and GPT-Neo models with their own Sinhala tokenizer files. Too small and not instruction-tuned for B2; their tokenizers can go into B1. All were measured or found identical on 22 December 2026. |
-| later (B3) | 41 | Trained for SinhalaMMLU (mostly the teams of the SinhalaMMLU shared task). They belong with measurement B3. |
+| later (B3) | 40 | Trained for SinhalaMMLU (mostly the teams of the SinhalaMMLU shared task). They belong with measurement B3. B3 tested one of them (`sinhala-mmlu/gemma-4-e4b-sinhala-mmlu`); the others are not tested yet (see [DECISIONS.md](../supplements/DECISIONS.md)). |
 | not tested | 319 | General multilingual models with the `si` tag (not Sinhala models; general models are chosen by family, from the served models and the main providers), copies or quantizations of a tested model, and fine-tunes or adapters with few downloads and the base model's tokenizer. |
 | out of scope | 46 | Speech, OCR, language-identification and classifier models. B1 and B2 measure text models. |
 
@@ -51,3 +51,4 @@ Most decisions rest only on the API entry: the name, the task tag, the file list
 ## Changes
 
 - 2026-12-22: first version, 420 models.
+- 2026-12-22: `sinhala-mmlu/gemma-4-e4b-sinhala-mmlu` changed from "later (B3)" to "tested" (measurement B3).

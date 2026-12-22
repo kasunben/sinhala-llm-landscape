@@ -1,0 +1,13 @@
+run_a,run_b,items,right_a,right_b,right_only_a,right_only_b,same_letter,mcnemar_exact_p
+gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,1734,927,925,76,74,1496,0.935
+gemma-4-26B-A4B.sinhalammlu-easy,Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,1734,1154,1034,271,151,1138,5.5e-09
+gemma-4-26B-A4B.sinhalammlu-easy,gemma-4-12B-qat.sinhalammlu-easy,1734,1154,978,308,132,1124,2.72e-17
+Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,gemma-4-12B-qat.sinhalammlu-easy,1734,1034,978,250,194,1078,0.00897
+gemma-4-12B-qat.sinhalammlu-easy,Qwen4-35B-A3B.sinhalammlu-easy,1734,978,965,264,251,984,0.597
+Qwen4-35B-A3B.sinhalammlu-easy,Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,1734,965,951,268,254,950,0.569
+Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,1734,951,925,254,228,978,0.255
+gpt-oss-20b-MXFP4.sinhalammlu-easy-final,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,1734,690,666,336,312,712,0.366
+SinLlama.sinhalammlu-easy,Meta-Llama-3-8B.sinhalammlu-easy,1734,588,573,304,289,704,0.565
+ihalage-llama3-sinhala.sinhalammlu-easy-raw,Meta-Llama-3-8B.sinhalammlu-easy,1734,659,573,367,281,615,0.000827
+ihalage-llama3-sinhala.sinhalammlu-easy-raw,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,1734,659,666,309,316,697,0.81
+ihalage-llama3-sinhala.sinhalammlu-easy,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,1734,490,666,248,424,455,1.13e-11

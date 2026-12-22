@@ -6,9 +6,10 @@ Measurements made after the paper was written. Each supplement has its own folde
 |---|---|---|
 | [B1: Sinhala token cost in 23 tokenizers](b1-token-cost/README.md) | 2026-12-19; SinhalaLM and seven community tokenizers 2026-12-22 | How many tokens Sinhala needs compared with English, tokenizer by tokenizer, and whether each tokenizer gives Sinhala text back intact |
 | [B2: Sinhala multiple-choice accuracy of open models](b2-mcq-accuracy/README.md) | 2026-12-19 to 2026-12-22 | How well eleven open models, and four community Sinhala models, answer the same questions in Sinhala and in English: reading (Belebele) and, for one model, knowledge (Global-MMLU) |
+| [B3: Sinhala knowledge of open models on SinhalaMMLU](b3-sinhalammlu/README.md) | 2026-12-22 | How well 15 open models answer the 1,734 public SinhalaMMLU questions, written in Sinhala for Sri Lankan school examinations, and whether a SinhalaMMLU fine-tune is better than its base model |
 
 [DECISIONS.md](DECISIONS.md) records each model, tokenizer or test that we left out or tested in a different way, with the reason.
 
 The models we considered, tested or not, are listed with the reason in the [register](../register/README.md).
 
-The texts of B1 are not included: their licences or access terms do not allow it, or were not read for that use. The questions of B2 are not included either, except one example; they are public on Hugging Face. The replies of the models to each question are included. The hashes identify the exact files.
+The texts of B1 are not included: their licences or access terms do not allow it, or were not read for that use. The questions of B2 are not included either, except one example; they are public on Hugging Face. The questions of B3 are not included: SinhalaMMLU is gated and its licence does not allow changed copies. Only the identifiers, the correct letters and a SHA-256 of each question are published, and long replies of the models are replaced by their letter and a SHA-256. The replies of the models to each question are included. The hashes identify the exact files.

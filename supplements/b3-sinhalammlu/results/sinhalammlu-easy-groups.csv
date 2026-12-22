@@ -1,0 +1,375 @@
+model,scoring,run,group,value,items,right,accuracy_percent,interval_95_low,interval_95_high,invalid_replies
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,category,humanities,1162,735,63.3,60.4,66.0,1
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,category,language,155,91,58.7,50.8,66.2,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,category,social_science,253,201,79.4,74.0,84.0,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,category,stem,164,127,77.4,70.5,83.2,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Arts,100,66,66.0,56.3,74.5,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Buddhism,162,102,63.0,55.3,70.0,1
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Catholicism,132,97,73.5,65.4,80.3,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Christianity,130,92,70.8,62.4,77.9,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Civics,123,103,83.7,76.2,89.2,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Eastern music,143,80,55.9,47.8,63.8,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Health and Physical Science,130,98,75.4,67.3,82.0,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,History,151,90,59.6,51.6,67.1,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Islam,108,78,72.2,63.1,79.8,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,Sinhala language and literature,155,91,58.7,50.8,66.2,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,dancing,108,49,45.4,36.3,54.8,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,drama and Theatre,128,81,63.3,54.7,71.1,0
+Gemma 4 26B A4B,chat,gemma-4-26B-A4B.sinhalammlu-easy,subject,science,164,127,77.4,70.5,83.2,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,category,humanities,1162,652,56.1,53.2,58.9,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,category,language,155,72,46.5,38.8,54.3,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,category,social_science,253,189,74.7,69.0,79.7,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,category,stem,164,121,73.8,66.6,79.9,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Arts,100,54,54.0,44.3,63.4,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Buddhism,162,92,56.8,49.1,64.2,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Catholicism,132,80,60.6,52.1,68.5,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Christianity,130,93,71.5,63.3,78.6,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Civics,123,98,79.7,71.7,85.8,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Eastern music,143,76,53.1,45.0,61.1,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Health and Physical Science,130,91,70.0,61.6,77.2,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,History,151,61,40.4,32.9,48.4,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Islam,108,71,65.7,56.4,74.0,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,Sinhala language and literature,155,72,46.5,38.8,54.3,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,dancing,108,50,46.3,37.2,55.7,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,drama and Theatre,128,75,58.6,49.9,66.8,0
+Muse Glimmer 1.5 30B,"letter probabilities, start of the answer given",Muse-Glimmer-1.5-30B-INT4.sinhalammlu-easy-final,subject,science,164,121,73.8,66.6,79.9,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,category,humanities,1162,607,52.2,49.4,55.1,1
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,category,language,155,79,51.0,43.2,58.7,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,category,social_science,253,187,73.9,68.2,78.9,1
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,category,stem,164,105,64.0,56.4,71.0,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Arts,100,55,55.0,45.2,64.4,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Buddhism,162,90,55.6,47.9,63.0,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Catholicism,132,73,55.3,46.8,63.5,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Christianity,130,79,60.8,52.2,68.7,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Civics,123,95,77.2,69.1,83.8,1
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Eastern music,143,68,47.6,39.5,55.7,1
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Health and Physical Science,130,92,70.8,62.4,77.9,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,History,151,58,38.4,31.0,46.4,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Islam,108,72,66.7,57.3,74.8,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,Sinhala language and literature,155,79,51.0,43.2,58.7,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,dancing,108,43,39.8,31.1,49.2,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,drama and Theatre,128,69,53.9,45.3,62.3,0
+Gemma 4 12B,chat,gemma-4-12B-qat.sinhalammlu-easy,subject,science,164,105,64.0,56.4,71.0,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,category,humanities,1162,601,51.7,48.8,54.6,1
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,category,language,155,68,43.9,36.3,51.7,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,category,social_science,253,184,72.7,66.9,77.8,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,category,stem,164,112,68.3,60.8,74.9,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Arts,100,53,53.0,43.3,62.5,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Buddhism,162,80,49.4,41.8,57.0,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Catholicism,132,85,64.4,55.9,72.0,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Christianity,130,85,65.4,56.9,73.0,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Civics,123,92,74.8,66.5,81.6,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Eastern music,143,68,47.6,39.5,55.7,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Health and Physical Science,130,92,70.8,62.4,77.9,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,History,151,59,39.1,31.7,47.0,1
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Islam,108,60,55.6,46.2,64.6,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,Sinhala language and literature,155,68,43.9,36.3,51.7,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,dancing,108,40,37.0,28.5,46.4,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,drama and Theatre,128,71,55.5,46.8,63.8,0
+Qwen4 35B A3B,chat,Qwen4-35B-A3B.sinhalammlu-easy,subject,science,164,112,68.3,60.8,74.9,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,category,humanities,1162,569,49.0,46.1,51.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,category,language,155,76,49.0,41.3,56.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,category,social_science,253,184,72.7,66.9,77.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,category,stem,164,122,74.4,67.2,80.5,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Arts,100,43,43.0,33.7,52.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Buddhism,162,75,46.3,38.8,54.0,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Catholicism,132,76,57.6,49.0,65.7,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Christianity,130,81,62.3,53.7,70.2,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Civics,123,91,74.0,65.6,80.9,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Eastern music,143,58,40.6,32.9,48.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Health and Physical Science,130,93,71.5,63.3,78.6,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,History,151,63,41.7,34.2,49.7,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Islam,108,59,54.6,45.2,63.7,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,Sinhala language and literature,155,76,49.0,41.3,56.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,dancing,108,43,39.8,31.1,49.2,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,drama and Theatre,128,71,55.5,46.8,63.8,0
+Inkling 2 Mini,"letter probabilities, start of the answer given",Inkling-2-Mini-NVFP4.sinhalammlu-easy-final,subject,science,164,122,74.4,67.2,80.5,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,category,humanities,1162,553,47.6,44.7,50.5,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,category,language,155,79,51.0,43.2,58.7,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,category,social_science,253,182,71.9,66.1,77.1,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,category,stem,164,113,68.9,61.5,75.5,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Arts,100,53,53.0,43.3,62.5,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Buddhism,162,81,50.0,42.4,57.6,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Catholicism,132,57,43.2,35.0,51.7,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Christianity,130,75,57.7,49.1,65.8,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Civics,123,94,76.4,68.2,83.1,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Eastern music,143,66,46.2,38.2,54.3,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Health and Physical Science,130,88,67.7,59.2,75.1,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,History,151,61,40.4,32.9,48.4,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Islam,108,55,50.9,41.6,60.2,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,Sinhala language and literature,155,79,51.0,43.2,58.7,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,dancing,108,38,35.2,26.8,44.6,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,drama and Theatre,128,67,52.3,43.7,60.8,0
+gemma-4-e4b-sinhala-mmlu,chat,gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy,subject,science,164,113,68.9,61.5,75.5,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,category,humanities,1162,553,47.6,44.7,50.5,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,category,language,155,79,51.0,43.2,58.7,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,category,social_science,253,182,71.9,66.1,77.1,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,category,stem,164,113,68.9,61.5,75.5,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Arts,100,53,53.0,43.3,62.5,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Buddhism,162,81,50.0,42.4,57.6,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Catholicism,132,57,43.2,35.0,51.7,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Christianity,130,75,57.7,49.1,65.8,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Civics,123,94,76.4,68.2,83.1,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Eastern music,143,66,46.2,38.2,54.3,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Health and Physical Science,130,88,67.7,59.2,75.1,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,History,151,61,40.4,32.9,48.4,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Islam,108,55,50.9,41.6,60.2,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,79,51.0,43.2,58.7,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,dancing,108,38,35.2,26.8,44.6,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,drama and Theatre,128,67,52.3,43.7,60.8,0
+gemma-4-e4b-sinhala-mmlu,"letter probabilities, chat",gemma-4-e4b-sinhala-mmlu-Q8_0.sinhalammlu-easy-probs,subject,science,164,113,68.9,61.5,75.5,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,category,humanities,1162,564,48.5,45.7,51.4,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,category,language,155,77,49.7,41.9,57.5,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,category,social_science,253,176,69.6,63.6,74.9,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,category,stem,164,108,65.9,58.3,72.7,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Arts,100,54,54.0,44.3,63.4,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Buddhism,162,85,52.5,44.8,60.0,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Catholicism,132,58,43.9,35.8,52.5,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Christianity,130,74,56.9,48.3,65.1,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Civics,123,87,70.7,62.2,78.0,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Eastern music,143,62,43.4,35.5,51.5,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Health and Physical Science,130,89,68.5,60.0,75.8,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,History,151,62,41.1,33.5,49.0,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Islam,108,59,54.6,45.2,63.7,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,Sinhala language and literature,155,77,49.7,41.9,57.5,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,dancing,108,35,32.4,24.3,41.7,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,drama and Theatre,128,75,58.6,49.9,66.8,0
+Gemma 4 E4B,chat,gemma-4-E4B-it-Q8_0.sinhalammlu-easy,subject,science,164,108,65.9,58.3,72.7,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,category,humanities,1162,564,48.5,45.7,51.4,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,category,language,155,77,49.7,41.9,57.5,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,category,social_science,253,176,69.6,63.6,74.9,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,category,stem,164,108,65.9,58.3,72.7,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Arts,100,54,54.0,44.3,63.4,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Buddhism,162,85,52.5,44.8,60.0,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Catholicism,132,58,43.9,35.8,52.5,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Christianity,130,74,56.9,48.3,65.1,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Civics,123,87,70.7,62.2,78.0,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Eastern music,143,62,43.4,35.5,51.5,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Health and Physical Science,130,89,68.5,60.0,75.8,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,History,151,62,41.1,33.5,49.0,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Islam,108,59,54.6,45.2,63.7,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,77,49.7,41.9,57.5,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,dancing,108,35,32.4,24.3,41.7,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,drama and Theatre,128,75,58.6,49.9,66.8,0
+Gemma 4 E4B,"letter probabilities, chat",gemma-4-E4B-it-Q8_0.sinhalammlu-easy-probs,subject,science,164,108,65.9,58.3,72.7,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,category,humanities,1162,411,35.4,32.7,38.2,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,category,language,155,58,37.4,30.2,45.3,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,category,social_science,253,151,59.7,53.5,65.5,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,category,stem,164,70,42.7,35.4,50.3,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Arts,100,42,42.0,32.8,51.8,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Buddhism,162,50,30.9,24.3,38.4,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Catholicism,132,48,36.4,28.7,44.8,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Christianity,130,56,43.1,34.9,51.7,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Civics,123,80,65.0,56.3,72.9,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Eastern music,143,50,35.0,27.6,43.1,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Health and Physical Science,130,71,54.6,46.0,62.9,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,History,151,44,29.1,22.5,36.8,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Islam,108,31,28.7,21.0,37.9,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,Sinhala language and literature,155,58,37.4,30.2,45.3,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,dancing,108,34,31.5,23.5,40.7,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,drama and Theatre,128,56,43.8,35.5,52.4,0
+gpt-oss-20b,"letter probabilities, start of the answer given",gpt-oss-20b-MXFP4.sinhalammlu-easy-final,subject,science,164,70,42.7,35.4,50.3,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,category,humanities,1162,420,36.1,33.4,38.9,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,category,language,155,53,34.2,27.2,42.0,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,category,social_science,253,128,50.6,44.5,56.7,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,category,stem,164,65,39.6,32.5,47.3,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Arts,100,35,35.0,26.4,44.7,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Buddhism,162,59,36.4,29.4,44.1,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Catholicism,132,41,31.1,23.8,39.4,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Christianity,130,57,43.8,35.6,52.4,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Civics,123,67,54.5,45.7,63.0,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Eastern music,143,54,37.8,30.2,45.9,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Health and Physical Science,130,61,46.9,38.6,55.5,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,History,151,48,31.8,24.9,39.6,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Islam,108,34,31.5,23.5,40.7,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,Sinhala language and literature,155,53,34.2,27.2,42.0,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,dancing,108,34,31.5,23.5,40.7,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,drama and Theatre,128,58,45.3,37.0,53.9,0
+Llama 3 8B Instruct,chat,Meta-Llama-3-8B-Instruct.sinhalammlu-easy,subject,science,164,65,39.6,32.5,47.3,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,category,humanities,1162,420,36.1,33.4,38.9,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,category,language,155,53,34.2,27.2,42.0,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,category,social_science,253,128,50.6,44.5,56.7,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,category,stem,164,65,39.6,32.5,47.3,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Arts,100,35,35.0,26.4,44.7,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Buddhism,162,59,36.4,29.4,44.1,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Catholicism,132,41,31.1,23.8,39.4,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Christianity,130,57,43.8,35.6,52.4,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Civics,123,67,54.5,45.7,63.0,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Eastern music,143,54,37.8,30.2,45.9,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Health and Physical Science,130,61,46.9,38.6,55.5,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,History,151,48,31.8,24.9,39.6,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Islam,108,34,31.5,23.5,40.7,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,53,34.2,27.2,42.0,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,dancing,108,34,31.5,23.5,40.7,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,drama and Theatre,128,58,45.3,37.0,53.9,0
+Llama 3 8B Instruct,"letter probabilities, chat",Meta-Llama-3-8B-Instruct.sinhalammlu-easy-probs,subject,science,164,65,39.6,32.5,47.3,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,category,humanities,1162,403,34.7,32.0,37.5,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,category,language,155,54,34.8,27.8,42.6,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,category,social_science,253,134,53.0,46.8,59.0,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,category,stem,164,68,41.5,34.2,49.1,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Arts,100,37,37.0,28.2,46.8,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Buddhism,162,65,40.1,32.9,47.8,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Catholicism,132,46,34.8,27.3,43.3,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Christianity,130,44,33.8,26.3,42.3,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Civics,123,64,52.0,43.3,60.7,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Eastern music,143,49,34.3,27.0,42.4,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Health and Physical Science,130,70,53.8,45.3,62.2,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,History,151,42,27.8,21.3,35.4,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Islam,108,39,36.1,27.7,45.5,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,Sinhala language and literature,155,54,34.8,27.8,42.6,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,dancing,108,27,25.0,17.8,33.9,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,drama and Theatre,128,54,42.2,34.0,50.8,0
+ihalage/llama3-sinhala,"letter probabilities, plain text",ihalage-llama3-sinhala.sinhalammlu-easy-raw,subject,science,164,68,41.5,34.2,49.1,0
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,category,humanities,1162,304,26.2,23.7,28.8,338
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,category,language,155,36,23.2,17.3,30.5,53
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,category,social_science,253,99,39.1,33.3,45.3,66
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,category,stem,164,51,31.1,24.5,38.5,36
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Arts,100,30,30.0,21.9,39.6,27
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Buddhism,162,43,26.5,20.3,33.8,57
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Catholicism,132,34,25.8,19.1,33.8,38
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Christianity,130,40,30.8,23.5,39.2,18
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Civics,123,42,34.1,26.4,42.9,40
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Eastern music,143,28,19.6,13.9,26.8,51
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Health and Physical Science,130,57,43.8,35.6,52.4,26
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,History,151,31,20.5,14.9,27.7,54
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Islam,108,30,27.8,20.2,36.9,26
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,Sinhala language and literature,155,36,23.2,17.3,30.5,53
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,dancing,108,24,22.2,15.4,30.9,31
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,drama and Theatre,128,44,34.4,26.7,43.0,36
+ihalage/llama3-sinhala,chat,ihalage-llama3-sinhala.sinhalammlu-easy,subject,science,164,51,31.1,24.5,38.5,36
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,category,humanities,1162,387,33.3,30.7,36.1,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,category,language,155,49,31.6,24.8,39.3,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,category,social_science,253,98,38.7,32.9,44.9,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,category,stem,164,54,32.9,26.2,40.4,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Arts,100,45,45.0,35.6,54.8,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Buddhism,162,61,37.7,30.6,45.3,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Catholicism,132,44,33.3,25.9,41.7,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Christianity,130,46,35.4,27.7,43.9,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Civics,123,54,43.9,35.4,52.7,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Eastern music,143,50,35.0,27.6,43.1,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Health and Physical Science,130,44,33.8,26.3,42.3,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,History,151,44,29.1,22.5,36.8,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Islam,108,34,31.5,23.5,40.7,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,Sinhala language and literature,155,49,31.6,24.8,39.3,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,dancing,108,29,26.9,19.4,35.9,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,drama and Theatre,128,34,26.6,19.7,34.8,0
+Llama 3 8B + SinLlama (base),"letter probabilities, plain text",SinLlama.sinhalammlu-easy,subject,science,164,54,32.9,26.2,40.4,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,category,humanities,1162,364,31.3,28.7,34.1,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,category,language,155,53,34.2,27.2,42.0,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,category,social_science,253,101,39.9,34.1,46.1,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,category,stem,164,55,33.5,26.8,41.1,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Arts,100,33,33.0,24.6,42.7,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Buddhism,162,53,32.7,26.0,40.3,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Catholicism,132,33,25.0,18.4,33.0,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Christianity,130,42,32.3,24.9,40.8,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Civics,123,54,43.9,35.4,52.7,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Eastern music,143,45,31.5,24.4,39.5,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Health and Physical Science,130,47,36.2,28.4,44.7,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,History,151,45,29.8,23.1,37.5,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Islam,108,32,29.6,21.8,38.8,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,Sinhala language and literature,155,53,34.2,27.2,42.0,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,dancing,108,34,31.5,23.5,40.7,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,drama and Theatre,128,47,36.7,28.9,45.3,0
+Llama 3 8B (base),"letter probabilities, plain text",Meta-Llama-3-8B.sinhalammlu-easy,subject,science,164,55,33.5,26.8,41.1,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,category,humanities,1162,333,28.7,26.1,31.3,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,category,language,155,46,29.7,23.0,37.3,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,category,social_science,253,81,32.0,26.6,38.0,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,category,stem,164,38,23.2,17.4,30.2,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Arts,100,27,27.0,19.3,36.4,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Buddhism,162,49,30.2,23.7,37.7,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Catholicism,132,39,29.5,22.4,37.8,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Christianity,130,26,20.0,14.0,27.7,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Civics,123,35,28.5,21.2,37.0,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Eastern music,143,34,23.8,17.5,31.4,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Health and Physical Science,130,46,35.4,27.7,43.9,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,History,151,41,27.2,20.7,34.7,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Islam,108,34,31.5,23.5,40.7,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,Sinhala language and literature,155,46,29.7,23.0,37.3,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,dancing,108,38,35.2,26.8,44.6,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,drama and Theatre,128,45,35.2,27.4,43.8,0
+Ministral 3 8B Instruct,chat,Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy,subject,science,164,38,23.2,17.4,30.2,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,category,humanities,1162,327,28.1,25.6,30.8,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,category,language,155,46,29.7,23.0,37.3,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,category,social_science,253,82,32.4,26.9,38.4,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,category,stem,164,39,23.8,17.9,30.8,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Arts,100,26,26.0,18.4,35.4,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Buddhism,162,47,29.0,22.6,36.4,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Catholicism,132,39,29.5,22.4,37.8,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Christianity,130,26,20.0,14.0,27.7,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Civics,123,36,29.3,22.0,37.8,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Eastern music,143,33,23.1,16.9,30.6,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Health and Physical Science,130,46,35.4,27.7,43.9,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,History,151,39,25.8,19.5,33.3,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Islam,108,34,31.5,23.5,40.7,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,46,29.7,23.0,37.3,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,dancing,108,38,35.2,26.8,44.6,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,drama and Theatre,128,45,35.2,27.4,43.8,0
+Ministral 3 8B Instruct,"letter probabilities, chat",Ministral-3-8B-Instruct-2512-Q8_0.sinhalammlu-easy-probs,subject,science,164,39,23.8,17.9,30.8,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,category,humanities,1162,294,25.3,22.9,27.9,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,category,language,155,42,27.1,20.7,34.6,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,category,social_science,253,83,32.8,27.3,38.8,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,category,stem,164,36,22.0,16.3,28.9,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Arts,100,30,30.0,21.9,39.6,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Buddhism,162,50,30.9,24.3,38.4,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Catholicism,132,29,22.0,15.8,29.8,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Christianity,130,30,23.1,16.7,31.0,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Civics,123,42,34.1,26.4,42.9,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Eastern music,143,24,16.8,11.5,23.8,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Health and Physical Science,130,41,31.5,24.2,40.0,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,History,151,36,23.8,17.7,31.2,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Islam,108,32,29.6,21.8,38.8,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,42,27.1,20.7,34.6,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,dancing,108,30,27.8,20.2,36.9,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,drama and Theatre,128,33,25.8,19.0,34.0,0
+SinhalaLLM 1.7B v2.1,"letter probabilities, chat",SinhalaLLM-1.7B-v2.1.sinhalammlu-easy-probs,subject,science,164,36,22.0,16.3,28.9,0
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,category,humanities,1162,284,24.4,22.1,27.0,58
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,category,language,155,32,20.6,15.0,27.7,27
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,category,social_science,253,77,30.4,25.1,36.4,26
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,category,stem,164,32,19.5,14.2,26.2,13
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Arts,100,29,29.0,21.0,38.5,5
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Buddhism,162,50,30.9,24.3,38.4,4
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Catholicism,132,26,19.7,13.8,27.3,10
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Christianity,130,27,20.8,14.7,28.5,12
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Civics,123,39,31.7,24.1,40.4,14
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Eastern music,143,24,16.8,11.5,23.8,6
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Health and Physical Science,130,38,29.2,22.1,37.6,12
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,History,151,34,22.5,16.6,29.8,10
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Islam,108,31,28.7,21.0,37.9,4
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,Sinhala language and literature,155,32,20.6,15.0,27.7,27
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,dancing,108,30,27.8,20.2,36.9,5
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,drama and Theatre,128,33,25.8,19.0,34.0,2
+SinhalaLLM 1.7B v2.1,chat,SinhalaLLM-1.7B-v2.1.sinhalammlu-easy,subject,science,164,32,19.5,14.2,26.2,13
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,category,humanities,1162,328,28.2,25.7,30.9,1
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,category,language,155,34,21.9,16.1,29.1,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,category,social_science,253,58,22.9,18.2,28.5,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,category,stem,164,32,19.5,14.2,26.2,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Arts,100,25,25.0,17.5,34.3,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Buddhism,162,45,27.8,21.5,35.1,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Catholicism,132,39,29.5,22.4,37.8,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Christianity,130,34,26.2,19.4,34.3,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Civics,123,24,19.5,13.5,27.4,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Eastern music,143,32,22.4,16.3,29.9,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Health and Physical Science,130,34,26.2,19.4,34.3,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,History,151,54,35.8,28.6,43.7,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Islam,108,31,28.7,21.0,37.9,1
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,Sinhala language and literature,155,34,21.9,16.1,29.1,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,dancing,108,33,30.6,22.7,39.8,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,drama and Theatre,128,35,27.3,20.4,35.6,0
+NanoLlama 250M Instruct,"letter probabilities, chat",NanoLlama-250M-Instruct.sinhalammlu-easy-probs,subject,science,164,32,19.5,14.2,26.2,0
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,category,humanities,1162,58,5.0,3.9,6.4,935
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,category,language,155,16,10.3,6.5,16.1,104
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,category,social_science,253,12,4.7,2.7,8.1,185
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,category,stem,164,19,11.6,7.5,17.4,97
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Arts,100,8,8.0,4.1,15.0,56
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Buddhism,162,4,2.5,1.0,6.2,146
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Catholicism,132,3,2.3,0.8,6.5,121
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Christianity,130,3,2.3,0.8,6.6,114
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Civics,123,3,2.4,0.8,6.9,94
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Eastern music,143,10,7.0,3.8,12.4,100
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Health and Physical Science,130,9,6.9,3.7,12.6,91
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,History,151,11,7.3,4.1,12.6,119
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Islam,108,9,8.3,4.4,15.1,85
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,Sinhala language and literature,155,16,10.3,6.5,16.1,104
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,dancing,108,7,6.5,3.2,12.8,83
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,drama and Theatre,128,3,2.3,0.8,6.7,111
+NanoLlama 250M Instruct,chat,NanoLlama-250M-Instruct.sinhalammlu-easy,subject,science,164,19,11.6,7.5,17.4,97

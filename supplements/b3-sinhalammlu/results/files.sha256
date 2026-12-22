@@ -1,0 +1,31 @@
+# SHA-256 of the input files of measurement B3 (2026-12-22). Folder names: the Hugging Face repository and revision.
+# The other model files are the files of measurement B2: see ../../b2-mcq-accuracy/results/files.sha256.
+# Questions (naist-nlp/SinhalaMMLU, revision f59f5551d6e8036edee7765997e15e6a003ea4b0, gated; CC BY-NC-ND 4.0)
+12181be791f112f9e599fdc7322d8fdc4d85a7b0ee2599181ad418021d6564c1  naist-nlp/SinhalaMMLU/README.md
+dedc161ad6d4d09f0e5de024c02d1ee6a567475ecaefc2f0046f4a65f52245db  naist-nlp/SinhalaMMLU/TEST/easy/Arts_humanities_easy_f_97.json
+07bd46c099cb25a5b52b297b5097652ca50fb01ce33dda7153123756ddc8d781  naist-nlp/SinhalaMMLU/TEST/easy/Buddhism_humanities_easy_f_162.json
+f3130dd9390c45c021f8c15f770b85555a3534a502341958e9f643ef077a76d8  naist-nlp/SinhalaMMLU/TEST/easy/Catholicism_humanities_easy_f_132.json
+a2be0968aa335e486ce64b216128dee4435516ee4400298f6dd048db0c8e1fb7  naist-nlp/SinhalaMMLU/TEST/easy/Christianity_humanities_easy_f_130.json
+701797b230e2ee2119895119f827fb8d3070e00cc8a34faec66e878d32d60f47  naist-nlp/SinhalaMMLU/TEST/easy/Civics_social_science_easy_f_129.json
+cd7f036c89b00311962f79dec9a09fc602cca1d956ca309851b0a58a7f7b28b6  naist-nlp/SinhalaMMLU/TEST/easy/dancing_humanities_easy_f_108.json
+752e63eeb314515eadc4fc076ed8570294949c440726926d88a48f7ebe06bf4b  naist-nlp/SinhalaMMLU/TEST/easy/drama_and_theatre_humanities_easy_f_128.json
+50a1551e0782e817f115d6052dfe44db6ddd64fcf12e91b6b993d3c899dfa724  naist-nlp/SinhalaMMLU/TEST/easy/Eastern_music_humanities_easy_f_143.json
+5260d02e43f4ca5e5026f6e3cda1dad1f8501ffdd88ca88ebecc04fd0d959cef  naist-nlp/SinhalaMMLU/TEST/easy/Geography_social_science_easy_fewshot.json
+a874ab3da019efd18ce9968e50441ae4e5aaf62472b1c83319d37057493a8053  naist-nlp/SinhalaMMLU/TEST/easy/Health_and_Physical_Science_social_science_easy_f_130.json
+65c479ccb71db8e4d208b06d00eea0cc0d6c9af725713c00deeb872c12f5175d  naist-nlp/SinhalaMMLU/TEST/easy/History_social_science_easy_f_151.json
+81b105870c49c485805e7e998ca5e47892531c6752e4f019cc85e0d448a8db7d  naist-nlp/SinhalaMMLU/TEST/easy/Islam_humanities_easy_f_108.json
+e7b5c72e937fddac36413001932825e964b346f35a4adf7ea93b1cdd3600a781  naist-nlp/SinhalaMMLU/TEST/easy/science_stem_easy_f_163.json
+3a6b56ef3b874e1f9e30c34e704611382d5183274df045ca34d615965295a2e2  naist-nlp/SinhalaMMLU/TEST/easy/Sinhala_language_and_literature_language_easy_f_155.json
+# Item file made from them by 04-mcq-accuracy.py (prepare sinhala-mmlu <folder TEST/easy>)
+ed65ad20c8dad79a5bf11300d5ce7277386fd83f215064fdec04c02b803688ab  sinhalammlu-easy.jsonl
+# Model files downloaded for B3 (SHA-256 published by Hugging Face, and checked after the download)
+cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503  google/gemma-4-E4B-it@4ecc2ba6/model.safetensors
+91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc  google/gemma-4-E4B-it@4ecc2ba6/tokenizer.json
+aa3e9d1e0443f9874260af4efbe8f0aa4c8fed25d41c9ca172e4c354d101c709  sinhala-mmlu/gemma-4-e4b-sinhala-mmlu@0252bd38/model-00001-of-00004.safetensors
+f82460db1d73d7b2d674bc9f189940f4e77d1809fca66aceacc016c78bb49e64  sinhala-mmlu/gemma-4-e4b-sinhala-mmlu@0252bd38/model-00002-of-00004.safetensors
+47a825c49dc0ee18c398aec63bf76560f14b37cb2d363dcfccc0abf46b5ddb42  sinhala-mmlu/gemma-4-e4b-sinhala-mmlu@0252bd38/model-00003-of-00004.safetensors
+8080cb1ab73a91528449fc238665f6a2938583e5f1dc877c099292a1f31f6144  sinhala-mmlu/gemma-4-e4b-sinhala-mmlu@0252bd38/model-00004-of-00004.safetensors
+cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f  sinhala-mmlu/gemma-4-e4b-sinhala-mmlu@0252bd38/tokenizer.json
+# GGUF files made by us with convert_hf_to_gguf.py (llama.cpp a4e5552), --outtype q8_0
+083fa6b5ab9da583ff5e3ad4a33c6d9e0bae3d35fe8d807c24fb4b64c04292ba  gemma-4-E4B-it-Q8_0.gguf
+0acbc1fe9e792b95cc978d1fccedc4726e21e339f4ffb24e8a752779bacd33ca  gemma-4-e4b-sinhala-mmlu-Q8_0.gguf

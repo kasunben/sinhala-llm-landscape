@@ -8,6 +8,13 @@ If you think that a decision is wrong, or that we did not consider a model, plea
 
 | Date | Supplement | Item | Decision | Reason |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | B3 | The other 40 models trained for SinhalaMMLU in the [register](../register/README.md) (36 from the SinhalaMMLU shared task) | Not tested yet | Most are not ready to run: 21 have no tokenizer files, 14 are adapters (LoRA) that need a merge, and the most downloaded has 20 downloads. B3 tested the most downloaded model trained for SinhalaMMLU, `sinhala-mmlu/gemma-4-e4b-sinhala-mmlu` (71 downloads). |
+| 2026-12-22 | B3 | Thinking for the Gemma 4 E4B fine-tune | Not tested | The other models were tested without thinking, so B3 tests the fine-tune in the same way. Its card gives 68.00% with thinking. |
+| 2026-12-22 | B3 | Replies longer than 8 characters in the public `runs/` | Removed; letter, length and SHA-256 kept | Some replies copy parts of the questions, and the SinhalaMMLU licence (CC BY-NC-ND 4.0) does not let us publish them. The scores do not change. |
+| 2026-12-22 | B3 | SinLlama-Instruct-BactrianX | Not tested | In B2 it was at the random level in Sinhala and in English (26.3% to 35.0%), in both prompt forms. |
+| 2026-12-22 | B3 | `Captainsl/SinhalaLLM` | Not tested | In B2 it gave no answer letters (100 Sinhala questions). |
+| 2026-12-22 | B3 | SinhalaMMLU Medium and Hard questions | Not tested yet | The public copy (`naist-nlp/SinhalaMMLU`, revision `f59f5551`) has only the Easy test questions. The dataset card says that the full set is available from the authors on request. B3 uses the 1,734 Easy questions. |
+| 2026-12-22 | B3 | SinhalaMMLU Easy, Geography | Not tested | The public file for Geography has only 3 example questions (`_fewshot.json`) and no test questions. |
 | 2026-12-22 | B2 | `iCIIT/SinhaLM-Sinhala-Gemma-3-4b-it-FT` | Not tested yet | It is an adapter (LoRA) with 18 downloads. To test it, we must also download the Gemma 3 4B model and merge the adapter. |
 | 2026-12-22 | B2 | Sinhala run of `ihalage/llama3-sinhala` with probabilities in chat | Not in the results table; described in the text | On 40 questions, the server gave no probabilities, because the most probable first token was a part of a Sinhala character. The script stops on such a reply, and we did not change the script. |
 | 2026-12-22 | B2 | The older Sinhala GPT-2 and GPT-Neo models | Not tested in B2 | They are small base models without instruction training. Only their tokenizers are in B1. |

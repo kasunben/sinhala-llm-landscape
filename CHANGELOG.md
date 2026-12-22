@@ -18,6 +18,15 @@ Adds Sinhala models from the community to the two supplements: eight tokenizers 
 - `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 204 same, 0 different (with the `ihalage/llama3-sinhala` rows).
 - `register/`: a list of the 420 Hugging Face models that we considered for the supplements (read 2026-12-22), with the decision and the reason for each.
 
+## 1.1 (working version, not released)
+
+Adds the third supplement. The paper text is unchanged.
+
+- `supplements/b3-sinhalammlu/`: measurement B3, Sinhala knowledge of 15 open models on the 1,734 public SinhalaMMLU questions (Easy), measured on 2026-12-22. A report (in ASD Simplified Technical English) with one figure, the results as CSV, the replies of each model with the run records (`runs/`, 22 runs; replies longer than 8 characters replaced by their letter and a SHA-256), the identifier, correct letter and SHA-256 of each question without its text, the SHA-256 of the input files, and steps to check the results. The best model is Gemma 4 26B (66.6%), then Muse Glimmer 1.5 30B (59.6%). Each model above the random level is 6 to 31 points lower than on Belebele in Sinhala. The SinhalaMMLU fine-tune of Gemma 4 E4B (53.5%) is not better than Gemma 4 E4B (53.3%) without thinking.
+- `scripts/04-mcq-accuracy.py`: reads the SinhalaMMLU files (`prepare sinhala-mmlu`), adds the categories to the scores, and counts a probability reply without probabilities as invalid, not as an error. New self-tests.
+- `scripts/07-check-b3.py` and `supplements/b3-sinhalammlu/CHECKING.md`: a script and a guide for readers, to check the results of B3 against the SinhalaMMLU files, without a GPU. All checks: 120 same, 0 different.
+- `supplements/DECISIONS.md`: the B3 decisions. `register/`: `sinhala-mmlu/gemma-4-e4b-sinhala-mmlu` is now tested.
+
 ## 0.1.3 (December 2026)
 
 Adds one tokenizer to the first supplement and changes one sentence of the second. The paper text is unchanged.

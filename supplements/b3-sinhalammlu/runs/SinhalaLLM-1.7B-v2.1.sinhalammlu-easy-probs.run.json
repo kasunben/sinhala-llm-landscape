@@ -1,0 +1,34 @@
+{
+  "script": "04-mcq-accuracy.py",
+  "model": "SinhalaLLM-1.7B-v2.1",
+  "tag": "sinhalammlu-easy-probs",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "items": "sinhalammlu-easy.jsonl",
+  "items_sha256": "ed65ad20c8dad79a5bf11300d5ce7277386fd83f215064fdec04c02b803688ab",
+  "served_model_names": [
+    "SinhalaLLM-1.7B-v2.1"
+  ],
+  "mode": "probs-chat",
+  "wrap": "none",
+  "hf_tokenizer": null,
+  "top_n": 50,
+  "temperature": 0,
+  "max_tokens": 1,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "letter_is_top": 1611,
+  "requested": 1734,
+  "answered": 1734,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 146749,
+  "completion_tokens": 1734,
+  "request_seconds": 49.8,
+  "wall_seconds": 48.8,
+  "started": "2026-12-22T18:10:03+00:00",
+  "finished": "2026-12-22T18:10:52+00:00",
+  "complete": true
+}
