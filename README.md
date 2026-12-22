@@ -28,6 +28,7 @@ A report on how well current large language models handle Sinhala, what open res
 | `scripts/03-token-cost.py` | Measures Sinhala token cost for any tokenizer (Supplement B1) |
 | `scripts/04-mcq-accuracy.py` | Measures the accuracy of a local model on Belebele and Global-MMLU (Supplement B2) |
 | `scripts/05-merge-adapter.py` | Merges a SinLlama adapter into Llama 3 8B (Supplement B2) |
+| `scripts/06-check-b2.py` | Checks the results of Supplement B2 against the public question files ([guide](supplements/b2-mcq-accuracy/CHECKING.md)) |
 | `supplements/` | Measurements made after the paper, each with its report, results and file hashes ([index](supplements/README.md)) |
 
 ## How it was made
@@ -63,6 +64,10 @@ This one needs PyTorch, Transformers, PEFT and safetensors:
 
 ```bash
 python3 -I scripts/05-merge-adapter.py --self-test
+```
+
+```bash
+python3 -I scripts/06-check-b2.py --self-test
 ```
 
 ## Corrections

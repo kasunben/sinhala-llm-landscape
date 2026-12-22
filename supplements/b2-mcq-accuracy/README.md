@@ -257,26 +257,22 @@ The script has a self-test. The self-test does a check of the scoring rule, the 
 
 The folder [`runs/`](runs/) has the replies of each model to each question, and a run record for each run. Each line of an `.answers.jsonl` file has the identifier of the question, the reply of the model, the length of the prompt in tokens and, for the probability method, the log-probability of each letter. Each `.run.json` file has the settings, the SHA-256 of the question file, the counts and the times of the run. There are 46 runs.
 
-You can do these checks without a GPU:
+You can check the results without a GPU. The guide [CHECKING.md](CHECKING.md) tells how, step by step. In summary:
 
-1. Download `data/sin_Sinh.jsonl` and `data/eng_Latn.jsonl` from [facebook/belebele](https://huggingface.co/datasets/facebook/belebele). Compare their SHA-256 with [`results/files.sha256`](results/files.sha256).
-2. Make the question files. The script prints their SHA-256. It must be the same as the value in `files.sha256` and in each run record:
+1. Download the question files from Hugging Face, and compare their SHA-256 with [`results/files.sha256`](results/files.sha256).
+2. Make the question files again with `04-mcq-accuracy.py`, and compare their SHA-256 with the value in each run record.
+3. Calculate the scores again from the saved replies, and compare them with [`results/`](results/).
+4. Tokenize each prompt again with the public SinLlama tokenizers, and compare the token counts with the saved counts.
 
-```bash
-python3 -I scripts/04-mcq-accuracy.py prepare belebele sin_Sinh.jsonl belebele-si.jsonl
-```
-
-3. Calculate a result again from the saved replies, for example for Inkling 2 Mini. The result must be the same as in [`results/belebele.csv`](results/belebele.csv):
+The script [`scripts/06-check-b2.py`](../../scripts/06-check-b2.py) does these four checks:
 
 ```bash
-python3 -I scripts/04-mcq-accuracy.py score belebele-si.jsonl supplements/b2-mcq-accuracy/runs/Inkling-2-Mini-NVFP4.belebele-si-final.answers.jsonl
+python3 -I scripts/06-check-b2.py --belebele-si sin_Sinh.jsonl --belebele-en eng_Latn.jsonl
 ```
 
-4. Run a model again on some questions, and compare its answers with the saved answers, letter by letter. The `run` command of the script does this with a local llama.cpp server. The answers can be a little different if your model file or your llama.cpp version is different.
+You can also run a model again on some questions with the `run` command of `04-mcq-accuracy.py`, and compare its replies with the saved replies. This needs a GPU and a local llama.cpp server.
 
-The 100-question sample is `sample belebele-si.jsonl belebele-si-100 --n 100`. For Global-MMLU, `prepare global-mmlu` reads the Parquet file (this needs `pyarrow`). The 1,000-question sample is `sample gmmlu-si.jsonl gmmlu-si-1000 --n 1000`. The labelled file has the questions with the culture label `CA` or `CS`, in file order.
-
-We did these checks on 22 December 2026 with the scripts of this repository, in an empty folder. All hashes and all results were the same.
+We did all the checks on 22 December 2026 with the scripts of this repository, in an empty folder. All 165 checks agreed.
 
 ## Limits
 
