@@ -36,6 +36,10 @@ measure
       --hf NAME=PATH          a Hugging Face tokenizer.json (needs `tokenizers`)
       --tiktoken NAME=ENC     an OpenAI encoding such as o200k_base (needs
                               `tiktoken`; it downloads the encoding file once)
+      --word-bpe NAME=PATH    a word-level BPE vocabulary in the SinhalaLM form
+                              (bpe_vocabulary.json: "stoi", "itos", "merges",
+                              "merge_priority"), applied by this script's own
+                              copy of the procedure (standard library only)
     Writes nothing except the table on stdout.
 
 Method choices (stated in the table header too)
@@ -190,6 +194,60 @@ def hf_count(path, text):
     return len(ids), tok.decode(list(ids), skip_special_tokens=False)
 
 
+class WordBPE:
+    """Word-level BPE as in SinhalaLM's FastBPETokenizer (modeling_sinhalalm.py
+    of LankaAI/SinhalaLM-V.0.0.1-it, read 2026-12-22; written again here, not
+    imported). The text is split on whitespace; each word is its Unicode code
+    points plus "</w>"; the pair with the lowest merge priority is merged until
+    none is left. A symbol not in the vocabulary becomes <UNK>. Decoding joins
+    the tokens, drops the special tokens and turns each "</w>" into a space."""
+
+    SPECIAL = ("<PAD>", "<UNK>", "<BOS>", "<EOS>")
+
+    def __init__(self, data):
+        def pair(k):
+            return tuple(k.split("|||", 1)) if "|||" in k else tuple(k.split("|", 1))
+        self.stoi = data["stoi"]
+        self.itos = {int(k): v for k, v in data["itos"].items()}
+        self.merges = {pair(k): v for k, v in data["merges"].items()}
+        if "merge_priority" in data:
+            self.priority = {pair(k): v for k, v in data["merge_priority"].items()}
+        else:
+            self.priority = {pr: i for i, pr in enumerate(self.merges)}
+        self.cache = {}
+
+    def word(self, w):
+        if w not in self.cache:
+            sym = list(w) + ["</w>"]
+            while len(sym) > 1:
+                best = None
+                for i in range(len(sym) - 1):
+                    p = self.priority.get((sym[i], sym[i + 1]))
+                    if p is not None and (best is None or p < best[0]):
+                        best = (p, i)
+                if best is None:
+                    break
+                i = best[1]
+                sym = sym[:i] + [self.merges[(sym[i], sym[i + 1])]] + sym[i + 2:]
+            self.cache[w] = sym
+        return self.cache[w]
+
+    def encode(self, text):
+        unk = self.stoi.get("<UNK>", 1)
+        return [self.stoi.get(t, unk) for w in text.split() for t in self.word(w)]
+
+    def decode(self, ids):
+        toks = [self.itos.get(i, "<UNK>") for i in ids]
+        return "".join(t for t in toks if t not in self.SPECIAL).replace("</w>", " ").strip()
+
+
+def word_bpe_count(path, text):
+    with open(path, encoding="utf-8") as fh:
+        tok = WordBPE(json.load(fh))
+    ids = tok.encode(text)
+    return len(ids), tok.decode(ids)
+
+
 def tiktoken_count(encoding, text):
     import tiktoken  # optional dependency
     enc = tiktoken.get_encoding(encoding)
@@ -268,8 +326,13 @@ def cmd_measure(args):
         n, dec = tiktoken_count(enc, si_text)
         en = tiktoken_count(enc, en_text)[0] if en_text else None
         rows.append(row(name, f"tiktoken {enc}", si_text, n, dec, en))
+    for spec in args.word_bpe or []:
+        name, _, path = spec.partition("=")
+        n, dec = word_bpe_count(path, si_text)
+        en = word_bpe_count(path, en_text)[0] if en_text else None
+        rows.append(row(name, "word BPE (own copy)", si_text, n, dec, en))
     if not rows:
-        sys.exit("name at least one tokenizer (--gguf, --hf or --tiktoken)")
+        sys.exit("name at least one tokenizer (--gguf, --hf, --tiktoken or --word-bpe)")
     print(table(rows, text_stats(si_text), bool(en_text)))
 
 
@@ -298,6 +361,16 @@ def self_test():
     si, en = align([{"id": 2, "text": "b"}, {"id": 1, "text": "a"}],
                    [{"id": 1, "text": "A"}, {"id": 2, "text": "B"}])
     assert si == ["a", "b"] and en == ["A", "B"]
+    # word-level BPE: lowest priority first, unknown symbols become <UNK>
+    v = ["<PAD>", "<UNK>", "<BOS>", "<EOS>", "a", "b", "</w>", "ab", "b</w>", "ab</w>"]
+    tok = WordBPE({"stoi": {t: i for i, t in enumerate(v)}, "itos": {str(i): t for i, t in enumerate(v)},
+                   "merges": {"a|||b": "ab", "b|||</w>": "b</w>", "ab|||</w>": "ab</w>"},
+                   "merge_priority": {"a|||b": 1, "b|||</w>": 0, "ab|||</w>": 2}})
+    assert tok.word("ab") == ["a", "b</w>"]          # b</w> (0) is merged before ab (1)
+    assert tok.word("aab") == ["a", "a", "b</w>"]
+    assert tok.encode("ab  ax") == [4, 8, 4, 1, 6]   # "x" is unknown; "</w>" stays alone
+    assert tok.decode(tok.encode("ab ab")) == "ab ab"
+    assert tok.decode(tok.encode("ab ax")) != "ab ax"  # the unknown symbol is lost
     print("self-test passed")
 
 
@@ -321,6 +394,7 @@ def main():
     m.add_argument("--gguf", action="append", metavar="NAME=PATH")
     m.add_argument("--hf", action="append", metavar="NAME=PATH")
     m.add_argument("--tiktoken", action="append", metavar="NAME=ENCODING")
+    m.add_argument("--word-bpe", action="append", metavar="NAME=PATH")
     m.add_argument("--llama-bin", default="/opt/llama.cpp/bin")
     args = ap.parse_args()
     {"sample": cmd_sample, "parallel": cmd_parallel, "measure": cmd_measure}[args.cmd](args)

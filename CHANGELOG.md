@@ -2,6 +2,7 @@
 
 ## 0.1.3 (not released)
 
+- Supplement B1: SinhalaLM added, the 15th tokenizer (measured 2026-12-22). Its `tokenizer.json` does not load, so `scripts/03-token-cost.py` has a new option, `--word-bpe`, with our own copy of its procedure (with a self-test). It needs 2.64 tokens for each Sinhala word on FLORES+, second after SinLlama, but its vocabulary has no zero-width joiner: it removes each one. Finding 6 is now limited to the tokenizers of general models, and Finding 7 is new. The two CSV files and `files.sha256` have the new rows.
 - Supplement B2, Problem: the first sentence is less absolute. It now says that we found no independent measurement, not that none exists.
 
 ## 0.1.2 (December 2026)

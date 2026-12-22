@@ -4,14 +4,14 @@ A report on how well current large language models handle Sinhala, what open res
 
 **Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md) · DOI: [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
 
-**Version 0.1.2** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 adds [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
+**Version 0.1.2** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers (15 since 0.1.3)](supplements/b1-token-cost/README.md). Version 0.1.2 adds [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). The paper text is unchanged from 0.1. See the [changelog](CHANGELOG.md).
 
 ## Main findings
 
 - Closed frontier models and the largest open-weight models answer Sinhala questions well. In a December 2026 benchmark with native-speaker annotation, question-answering accuracy is 97.0% for Claude-Opus-4.6 and 93.0% for DeepSeek-V4-Pro, against 38.7% for Llama-3.1-8B.
 - Few vendor pages name Sinhala. Among the pages read, only Qwen3 and Aya 101 list it.
 - Sinhala costs 3.3 to 5.6 tokens per word in three widely used tokenizers.
-- **Supplement B1:** for the same text, Sinhala needs 1.2 to 12.4 times the English tokens, depending on the tokenizer (14 tokenizers measured on FLORES+). Gemma 3 and 4 are the cheapest general models at 2.3 times; Mistral's tokenizer has no Sinhala tokens and needs 12.4 times.
+- **Supplement B1:** for the same text, Sinhala needs 1.2 to 12.4 times the English tokens, depending on the tokenizer (14 tokenizers measured on FLORES+). Gemma 3 and 4 are the cheapest general models at 2.3 times; Mistral's tokenizer has no Sinhala tokens and needs 12.4 times. SinhalaLM, a small model trained only for Sinhala, has a cheap tokenizer that removes each zero-width joiner, so words such as ශ්‍රී are damaged.
 - **New in Supplement B2:** on the same 900 reading questions (Belebele), eight open chat models are correct on 34.4 to 86.4% in Sinhala and on 86.4 to 96.2% in English, without reasoning. Gemma 4 26B (86.4%) and Inkling 2 Mini (86.1%) are the best in Sinhala. SinLlama, a Llama 3 8B extended for Sinhala, is not better than Llama 3 8B in Sinhala on this test.
 - Open Sinhala work is small, and most instruction data is machine-translated from English.
 - The report names six gaps. The first is the lack of a current, independent Sinhala baseline for open models such as Gemma 3 and 4. Supplement B2 is a first step to fill it.

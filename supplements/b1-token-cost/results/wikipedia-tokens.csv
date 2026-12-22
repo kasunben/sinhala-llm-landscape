@@ -13,3 +13,4 @@ Ministral 3 8B (Tekken),tokenizer.json,530344,16.99,0.38,yes,yes
 Gemma 3,tokenizer.json,99230,3.18,2.06,yes,yes
 Llama 3.1,tokenizer.json,363142,11.63,0.56,yes,yes
 Llama 4 Scout,tokenizer.json,115742,3.71,1.76,yes,yes
+SinhalaLM (added 2026-12-22),word BPE (own copy),87070,2.79,2.34,no,no

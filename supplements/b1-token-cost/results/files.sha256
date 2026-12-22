@@ -13,6 +13,10 @@ afa116a2ffb7de95aa320c11c229301d76a8108cba3125744c10304ffaa128bd  flores_plus/en
 99cf274236c60277fcfad861a5a1007518687ad06ba8938760f50b55ffa0b1ef  tokenizers/mistralai_Ministral-3-8B-Instruct-2512/tokenizer.json
 549f579ab85fa6f63fe7d9a4d9e62918011c35bebf45c6bb8000a6ae89a9a3d7  tokenizers/polyglots_SinLlama_v01/tokenizer.json
 aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  tokenizers/Qwen_Qwen3-8B/tokenizer.json
+# SinhalaLM, added 2026-12-22: the vocabulary used, the broken tokenizer.json (not used), and the code that was read (not run)
+5883d40718e284bcb6b4522c3f8ebda03bbeb6ab45e4c7a3cbda44274633ff38  tokenizers/LankaAI_SinhalaLM-V.0.0.1/bpe_vocabulary.json
+568fb42bf4c6d6e1d4490841a7d9cfb6c6fa65d5853e1114da4d1ee1b78b2453  tokenizers/LankaAI_SinhalaLM-V.0.0.1/tokenizer.json
+d0c555eec70caecd08999d27dc8454d8d40325db43d40fdce2877b803a860437  tokenizers/LankaAI_SinhalaLM-V.0.0.1-it/modeling_sinhalalm.py
 # tiktoken encodings, stored by tiktoken under these cache names: o200k_base, cl100k_base
 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d  tokenizers/tiktoken/fb374d419588a4632f3f557e76b4b70aebbca790
 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7  tokenizers/tiktoken/9b5ad71b2ce5302211f9c61530b329a4922fc6a4
