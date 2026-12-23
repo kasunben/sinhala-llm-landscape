@@ -213,14 +213,19 @@ def run_items(model, base, key, items, items_path, out_dir, tag, direction, max_
                 (f"ERROR {why[:80]}" if got is None else f"{secs}s {got.get('completion_tokens')} tokens {got['finish']}"))
         return e
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, parallel)) as ex:
-        results = list(ex.map(one, items))
-    entries = [e for e in results if e is not None]
+    entries = []
+    # Each reply is written as soon as it and all replies before it are in (item order), so a
+    # stopped run keeps its replies for --resume.
+    with open(ans_path, "w", encoding="utf-8") as fh, \
+            concurrent.futures.ThreadPoolExecutor(max_workers=max(1, parallel)) as ex:
+        for e in ex.map(one, items):
+            if e is None:
+                continue
+            entries.append(e)
+            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+            fh.flush()
     if stop.is_set():
         log(f"{mcq.STOP_AFTER} failures in a row: stopped; --resume continues later")
-    with open(ans_path, "w", encoding="utf-8") as fh:
-        for e in entries:
-            fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     done = [e for e in entries if "error" not in e]
     first = build_body(model, items[0], direction, max_tokens, wrap)
     run = {"script": "08-translate.py", "script_sha256": mcq.sha256_file(os.path.abspath(__file__)),
