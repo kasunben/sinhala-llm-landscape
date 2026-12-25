@@ -1,0 +1,41 @@
+# FLORES+ devtest (openlanguagedata/flores_plus, downloaded 2026-12-19; gated, not in this repository)
+afa116a2ffb7de95aa320c11c229301d76a8108cba3125744c10304ffaa128bd  openlanguagedata/flores_plus/devtest/eng_Latn.jsonl
+111d661ffe8bb7f3ee3f6a4d8d644a8f28856b476df4ef74890f7bc97b1ab890  openlanguagedata/flores_plus/devtest/sin_Sinh.jsonl
+# Item file made by 08-translate.py prepare (not in this repository: it holds FLORES+ text)
+d0dee9e43c8f4303329b7c48da9b7028cdb989303d6e0f9e93e686365dad35f4  flores-devtest.jsonl
+# COMET model files (Unbabel/wmt22-comet-da revision 2760a223ac957f30acfb18c8aa649b01cf1d75f2;
+# FacebookAI/xlm-roberta-large revision c23d21b0620b635a76227c604d44e43a9f0ee389, config and tokenizer only)
+265ef22345ea5b9ffa020a7fe5be613a95ff931c44bf8d09a26d96c6c6048f60  Unbabel/wmt22-comet-da/hparams.yaml
+33022594d5a8c22ae79dde9cd4e7ce7cb56a89e72da2bab386bb10dfa2621a41  Unbabel/wmt22-comet-da/LICENSE
+3a9b6fcaf83209e4b63a80e0586dead77c8789d8c26f0cef28f959ca459998cf  Unbabel/wmt22-comet-da/README.md
+ec7c3a99c58a38ebb702a2297f1c4586944e841b5eb29d201ff87e0f9c9abe0e  FacebookAI/xlm-roberta-large/config.json
+91cd3a7fe31e0695240283d76aad420bbbca29fe5fcc45f7c260362c2949beb9  FacebookAI/xlm-roberta-large/README.md
+cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  FacebookAI/xlm-roberta-large/sentencepiece.bpe.model
+994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce  FacebookAI/xlm-roberta-large/tokenizer_config.json
+a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c  FacebookAI/xlm-roberta-large/tokenizer.json
+e213091cde220f97b89f8bdfa750c458cfea741ad62affb455b59900210ff2af  Unbabel/wmt22-comet-da/checkpoints/model.ckpt
+# Answer files with the replies (kept on the workstation: they hold translations of FLORES+ text)
+62aea45cc522e302f816ddf36b3054d2eca8211a77c0558d8d2626a8dbc69b12  runs/gemma-4-26B-A4B.flores-en-si.answers.jsonl
+7a7cf2874f6288c6280cbbb5a51da585053ae76c3d59593d320c8d6778b66b37  runs/gemma-4-E4B-it-Q8_0.flores-en-si.answers.jsonl
+1bfa524e7958a6a837802152020e248d9c48fe1c9973d5972038cb557e5c5080  runs/gemma-4-12B-qat.flores-en-si.answers.jsonl
+d51cea2b01b8be6c883adcf6bc7333e77b5b8fd4cd82c5d42fbf6dc4f14d8658  runs/Qwen4-35B-A3B.flores-en-si.answers.jsonl
+71b778b5af063d48dae18387c8ff758a7e6186a5a87889a53cfdb6bc20912d44  runs/Muse-Glimmer-1.5-30B-INT4.flores-en-si.answers.jsonl
+5511f01b87a0d0422b7f2330845afc0ddb1230cfad8effddc671adade0f1d195  runs/ihalage-llama3-sinhala.flores-en-si.answers.jsonl
+48ebb5b468d8e38be501094fe0b7180eb7128d8531fc7b62cd5f5cb32cae298b  runs/gpt-oss-20b-MXFP4.flores-en-si.answers.jsonl
+3fdd8e77ea90755974e01ee2f7e014d4fa2a33449683b098e21c38f76b134383  runs/Inkling-2-Mini-NVFP4.flores-en-si.answers.jsonl
+a41bf1642c251ffb759d53966d933040d865bc8691888c2a51c9f04b3282cd22  runs/Meta-Llama-3-8B-Instruct.flores-en-si.answers.jsonl
+49c36e44a7fc8dfd8a728575f0137d17db0091e9b91b6fee9f5ca241214555ac  runs/Ministral-3-8B-Instruct-2512-Q8_0.flores-en-si.answers.jsonl
+fb841ca2ec1c3e25aafed4c96f18db0d9e9f65e59ef118b6e377ee4543d2d4c3  runs/SinhalaLLM-1.7B-v2.1.flores-en-si.answers.jsonl
+589102fa06be1bef6f4e0108e46bbfc875fa12eaf862e46c0c340b4747e6fa54  runs/NanoLlama-250M-Instruct.flores-en-si.answers.jsonl
+28cbab604b44ec2512ba9703a35e0f4d4d7ca1dbf3085f96babd433073b865a3  runs/gemma-4-26B-A4B.flores-si-en.answers.jsonl
+6af7978d1e2ee437fca9dc70b6ee4cb7486199df39b70a184aef5a2757ff51c3  runs/gemma-4-E4B-it-Q8_0.flores-si-en.answers.jsonl
+1215910a135e80bd3b89340f0591b86e6b81bbc8599715f523ae545d0f83eafc  runs/gemma-4-12B-qat.flores-si-en.answers.jsonl
+61545656f074124f051e3fcc6339228f0ee1dc01151ab80e457ea2c49c156674  runs/Qwen4-35B-A3B.flores-si-en.answers.jsonl
+1012511c45eb862c0dd7452d0700baa17d828320730d86a55071a6edfff95d3f  runs/Muse-Glimmer-1.5-30B-INT4.flores-si-en.answers.jsonl
+23885cc38d7c1bf4a28e3dc65a2621d52a663fdb8f3765b1ca50ae3e12ec52cb  runs/ihalage-llama3-sinhala.flores-si-en.answers.jsonl
+fe7d101867a0f7bd8a18301c25596e5191ebd44697f6537221da08e7aca2ba10  runs/gpt-oss-20b-MXFP4.flores-si-en.answers.jsonl
+c11c9f2261c3ac0a1c2bb49945cb7a9adfdeb59e689ad5978a969689c91a64d8  runs/Inkling-2-Mini-NVFP4.flores-si-en.answers.jsonl
+2a5e82426df8a6f376fd79ed5e1c144ebb055d74e2ed71e02363729e25622e9c  runs/Meta-Llama-3-8B-Instruct.flores-si-en.answers.jsonl
+035e6b3bd9a74acf1d176f8a7cdaff0adfd2f9b6ccd4cb82b072a00af083712e  runs/Ministral-3-8B-Instruct-2512-Q8_0.flores-si-en.answers.jsonl
+e2de5f46af86a41f32cbb4018624251f8541c534f8265fc9a8659a0b6b5743c6  runs/SinhalaLLM-1.7B-v2.1.flores-si-en.answers.jsonl
+9911e6f6e6697d3c0aedd1f5bcbf0e32077e78e6cb5208585dbad1e5e1e4630f  runs/NanoLlama-250M-Instruct.flores-si-en.answers.jsonl

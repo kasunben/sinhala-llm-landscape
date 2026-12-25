@@ -40,7 +40,10 @@ score   (needs sacrebleu 2.6.0)
     letters in the target script); ZWJ (U+200D) count against the reference
     (en-si); chrF++ with all ZWJ removed from both sides (en-si).
     --public <csv> writes one row per sentence with no text: id, chrF++ of
-    the sentence, characters, SHA-256 of the reply, and the checks.
+    the sentence, characters, SHA-256 of the reply, the checks, and the chrF++
+    statistics of the sentence (the n-gram counts that sacrebleu adds up for
+    the corpus score), so that the corpus score and the intervals can be
+    calculated again without the text.
     With more than one answer file (the same direction and sentences), each
     file after the first also gets its corpus chrF++ difference to the first,
     with a paired bootstrap interval (the same resampled sentences for both).
@@ -377,13 +380,13 @@ def cmd_score(a):
             with open(a.public, "w", newline="", encoding="utf-8") as fh:
                 w = csv.writer(fh)
                 w.writerow(["id", "chrf_pp", "chars", "reply_sha256", "empty", "cut_off", "reasoning", "refusal",
-                            "copy", "wrong_script", "script_share", "zwj_reply", "zwj_ref"])
+                            "copy", "wrong_script", "script_share", "zwj_reply", "zwj_ref", "chrf_stats"])
                 t = DIRECTIONS[a.direction][1]
-                for it, h, c in zip(items_here, hyps, ck):
+                for it, h, c, st in zip(items_here, hyps, ck, stats):
                     w.writerow([it["id"], round(metric.sentence_score(h, [it[t]]).score, 2), len(h),
                                 hashlib.sha256(h.encode("utf-8")).hexdigest(), int(c["empty"]), int(c["cut_off"]),
                                 int(c["reasoning"]), int(c["refusal"]), int(c["copy"]), int(c["wrong_script"]),
-                                c["script_share"], c["zwj_reply"], c["zwj_ref"]])
+                                c["script_share"], c["zwj_reply"], c["zwj_ref"], " ".join(str(v) for v in st)])
     cols = ["answers", "n", "chrF++ (95%)", "empty", "cut off", "reasoning", "refusal", "copy", "wrong script"]
     if a.direction == "en-si":
         cols += ["ZWJ reply/ref", "chrF++ no ZWJ"]

@@ -1,0 +1,36 @@
+{
+  "script": "08-translate.py",
+  "script_sha256": "549f40c75094cf18af070fdb0987e9833717c0914e02e2bd15fb2f76f01c6027",
+  "model": "gemma-4-26B-A4B",
+  "tag": "flores-en-si",
+  "direction": "en-si",
+  "base_url": "http://localhost:7101/v1",
+  "items": "flores-devtest.jsonl",
+  "items_sha256": "d0dee9e43c8f4303329b7c48da9b7028cdb989303d6e0f9e93e686365dad35f4",
+  "item_ids": "all",
+  "served_model_names": [
+    "gemma-4-26B-A4B"
+  ],
+  "wrap": "none",
+  "endpoint": "/chat/completions",
+  "temperature": 0,
+  "max_tokens": 1536,
+  "parallel": 1,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "prompt_template_sha256": "45e591dd9e55deab64a81095b74419fc78b1f7d6bbd51cdcb720f52bd5e7ac1f",
+  "requested": 1012,
+  "answered": 1012,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 1,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 57474,
+  "completion_tokens": 67754,
+  "request_seconds": 2036.0,
+  "wall_seconds": 2036.2,
+  "started": "2026-12-23T09:38:43+00:00",
+  "finished": "2026-12-23T10:12:39+00:00",
+  "complete": true
+}

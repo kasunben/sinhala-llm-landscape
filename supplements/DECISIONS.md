@@ -8,6 +8,15 @@ If you think that a decision is wrong, or that we did not consider a model, plea
 
 | Date | Supplement | Item | Decision | Reason |
 | --- | --- | --- | --- | --- |
+| 2026-12-24 | B4 | COMET as the main score | chrF++ is the main score; COMET is the second score | COMET gives too high scores to replies in the wrong language and to repeated text (for example 0.6220 for SinhalaLLM 1.7B, with chrF++ 5.71). |
+| 2026-12-24 | B4 | The translations of the models in `results/` | Not published; SHA-256 and chrF++ statistics of each reply published | The FLORES+ terms do not allow a copy that web crawlers can read, and the translations contain much of the FLORES+ text. The scores can be calculated again from the statistics. |
+| 2026-12-23 | B4 | A person check of a sample of translations | Not done yet | It was optional in the plan, and it was not done before this version. The scores come from scripts only. A blind sample read by a Sinhala reader can be added later. |
+| 2026-12-23 | B4 | Four request slots (`-np 4`) to make the runs faster | Not used; one slot (`-np 1`) | With four slots, only 10 of 20 replies were the same in two runs. With one slot, all 20 were the same. |
+| 2026-12-23 | B4 | A shorter length limit for Ministral 3 8B | Not used; the same limit (1,536 tokens) as the other models | The same settings for all models. Its run took 15.8 hours, because 781 replies repeat text to the limit. |
+| 2026-12-23 | B4 | Gemma 4 26B and Gemma 4 12B on our own llama.cpp server | Not done; run through LiteLLM, as in B3 | The same way as in B2 and B3. Their replies through LiteLLM cannot be repeated exactly (10 and 12 of 20 the same). |
+| 2026-12-22 | B4 | Llama 3 8B (base) and Llama 3 8B + SinLlama (base) | Not tested | Base models do not follow an instruction, and B4 asks for a translation with an instruction. |
+| 2026-12-22 | B4 | The SinhalaMMLU fine-tune of Gemma 4 E4B, SinLlama-Instruct-BactrianX and `Captainsl/SinhalaLLM` | Not tested | The fine-tune is made for multiple-choice questions, and in B3 it was at the level of Gemma 4 E4B. The other two gave no usable answers in B2. |
+| 2026-12-22 | B4 | Nemotron 3.5 Super VL and Qwen3.8 Flash-Next | Not tested | As in B2: possibly too large to run beside the other services on the workstation. |
 | 2026-12-22 | B3 | The other 40 models trained for SinhalaMMLU in the [register](../register/README.md) (36 from the SinhalaMMLU shared task) | Not tested yet | Most are not ready to run: 21 have no tokenizer files, 14 are adapters (LoRA) that need a merge, and the most downloaded has 20 downloads. B3 tested the most downloaded model trained for SinhalaMMLU, `sinhala-mmlu/gemma-4-e4b-sinhala-mmlu` (71 downloads). |
 | 2026-12-22 | B3 | Thinking for the Gemma 4 E4B fine-tune | Not tested | The other models were tested without thinking, so B3 tests the fine-tune in the same way. Its card gives 68.00% with thinking. |
 | 2026-12-22 | B3 | Replies longer than 8 characters in the public `runs/` | Removed; letter, length and SHA-256 kept | Some replies copy parts of the questions, and the SinhalaMMLU licence (CC BY-NC-ND 4.0) does not let us publish them. The scores do not change. |

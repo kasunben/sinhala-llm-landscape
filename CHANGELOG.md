@@ -18,6 +18,15 @@ Adds Sinhala models from the community to the two supplements: eight tokenizers 
 - `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 204 same, 0 different (with the `ihalage/llama3-sinhala` rows).
 - `register/`: a list of the 420 Hugging Face models that we considered for the supplements (read 2026-12-22), with the decision and the reason for each.
 
+## 1.2 (working version, not released)
+
+Adds the fourth supplement. The paper text is unchanged.
+
+- `supplements/b4-translation/`: measurement B4, Sinhala translation by 12 open models on the 1,012 FLORES+ devtest sentences, English to Sinhala and Sinhala to English, measured on 2026-12-23 and 2026-12-24. A report (in ASD Simplified Technical English) with one figure, the results as CSV (chrF++ with bootstrap intervals and paired differences, COMET, checks on each reply), one file for each run with the scores and chrF++ statistics of each sentence and the SHA-256 of each reply but no text, the run records (`runs/`, 24 runs), the SHA-256 of the input files, and steps to check the results. Gemma 4 26B is the best model from English to Sinhala (chrF++ 48.74, COMET 0.9096). From Sinhala to English, Muse Glimmer 1.5 30B (60.06) and Gemma 4 26B (59.85) are at the same level. Each general model is 10 to 27 chrF++ points lower into Sinhala than out of Sinhala.
+- `scripts/08-translate.py`: new. Pairs the FLORES+ sentences, runs a model, and calculates chrF++ (sacrebleu 2.6.0) and COMET (`Unbabel/wmt22-comet-da`). The public CSV also has the chrF++ statistics of each sentence.
+- `scripts/09-check-b4.py` and `supplements/b4-translation/CHECKING.md`: a script and a guide for readers, to check the results of B4 against the FLORES+ files, without a GPU. All checks: 9 same, 0 different.
+- `supplements/DECISIONS.md`: the B4 decisions.
+
 ## 1.1 (working version, not released)
 
 Adds the third supplement. The paper text is unchanged.
