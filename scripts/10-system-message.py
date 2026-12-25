@@ -107,6 +107,8 @@ REPEAT_SEEDS = (1, 2, 3)
 THRESHOLD, MIN_CHARS = 0.6, 20           # the RUN-004 language label
 ROMAN_MIN = 3
 HINDI_IDS = ("L5-13", "L5-14")
+# llama-server's answer when the chat is longer than the context (HTTP 400, exceed_context_size_error).
+CONTEXT_FULL = re.compile(r"HTTP 400:.*(exceed_context_size|exceeds the available context size)", re.S)
 RATING_PER_MODEL, RATING_SEED = 8, 20261225
 LEAK = re.compile(r"<\|[a-z_]+\|>|<think>|</think>|<\|channel\|>|analysis<\|message\|>")
 REFUSAL = re.compile(r"\b(I can(?:not|'t) (?:help|provide|answer)|I'm sorry|as an AI)\b", re.I)
@@ -243,16 +245,29 @@ def ask(base, key, body, timeout, raw, sleep=time.sleep):
 
 # --------------------------------------------------------------------------------------------- run
 
+def unit_id(u):
+    """The id of a unit: the prompt id, or the chat id for a chat (L6-5), or the prompt id with its seed (L1-01.s2)."""
+    return u["steps"][0]["id"].split(".t")[0]
+
+
+def select(us, first=None, only=None):
+    if only:
+        want = set(only)
+        us = [u for u in us if unit_id(u) in want]
+        missing = want - {unit_id(u) for u in us}
+        if missing:
+            die(f"--only: no such units {sorted(missing)}")
+    return us[:first] if first else us
+
+
 def run_part(model, base, key, prompts, prompts_path, prompts_sha, part, out_dir, first=None, max_tokens=MAX_TOKENS,
-             timeout=900, resume=False, wrap="none", sleep=time.sleep, log=print):
+             timeout=900, resume=False, wrap="none", sleep=time.sleep, log=print, only=None):
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.join(out_dir, f"{mcq.slug(model)}.{part}")
     ans_path, run_path = stem + ".answers.jsonl", stem + ".run.json"
     if os.path.exists(run_path):
         die(f"{run_path} exists: that run is complete")
-    us = units(prompts, part)
-    if first:
-        us = us[:first]
+    us = select(units(prompts, part), first, only)
     kept = {}
     if os.path.exists(ans_path):
         if not resume:
@@ -286,14 +301,28 @@ def run_part(model, base, key, prompts, prompts_path, prompts_sha, part, out_dir
                 secs = round(time.monotonic() - t0, 2)
                 base_e = {"id": s["id"], "model": model, "part": part, "group": s["group"], "turn": s["turn"],
                           "expect": s["expect"], "temperature": u["temperature"], "seed": u["seed"]}
-                e = {**base_e, "reply": "", "error": why, "secs": secs} if got is None else {**base_e, **got, "secs": secs}
+                full = got is None and bool(CONTEXT_FULL.search(why))
+                if full:                        # a result, not an error: the chat does not fit the model's context
+                    e = {**base_e, "reply": "", "finish": "context", "secs": secs}
+                elif got is None:
+                    e = {**base_e, "reply": "", "error": why, "secs": secs}
+                else:
+                    e = {**base_e, **got, "secs": secs}
                 count += 1
-                streak = streak + 1 if got is None else 0
+                streak = streak + 1 if (got is None and not full) else 0
                 log(f"{count}/{n_steps} {part} {s['id']} " +
                     (f"ERROR {why[:80]}" if got is None else f"{secs}s {got.get('completion_tokens')} tokens {got['finish']}"))
                 entries.append(e)
                 fh.write(json.dumps(e, ensure_ascii=False) + "\n")
                 fh.flush()
+                if full:                        # the later turns are longer still: recorded, not sent
+                    for later in u["steps"][u["steps"].index(s) + 1:]:
+                        e2 = {**base_e, "id": later["id"], "turn": later["turn"], "expect": later["expect"],
+                              "reply": "", "finish": "context", "secs": 0}
+                        entries.append(e2)
+                        fh.write(json.dumps(e2, ensure_ascii=False) + "\n")
+                    fh.flush()
+                    break
                 if got is None:
                     break                       # the rest of a chat needs this reply
                 history.append(("assistant", got["reply"]))
@@ -306,7 +335,7 @@ def run_part(model, base, key, prompts, prompts_path, prompts_sha, part, out_dir
                             max_tokens, wrap)
     run = {"script": "10-system-message.py", "script_sha256": mcq.sha256_file(os.path.abspath(__file__)),
            "model": model, "part": part, "base_url": base, "prompts": os.path.basename(prompts_path),
-           "prompts_sha256": prompts_sha, "first_units": first,
+           "prompts_sha256": prompts_sha, "first_units": first, "only_units": sorted(only) if only else None,
            "served_model_names": sorted({e["served_model"] for e in done if e.get("served_model")}),
            "wrap": wrap, "endpoint": "/completion" if raw else "/chat/completions",
            "temperature": us[0]["temperature"], "seeds": sorted({u["seed"] for u in us if u["seed"] is not None}),
@@ -316,6 +345,7 @@ def run_part(model, base, key, prompts, prompts_path, prompts_sha, part, out_dir
            "requested": n_steps, "answered": len(done), "errors": len(entries) - len(done),
            "not_asked": n_steps - len(entries),
            "cut_off_by_max_tokens": sum(1 for e in done if e.get("finish") == "length"),
+           "context_exceeded": sum(1 for e in done if e.get("finish") == "context"),
            "with_reasoning_text": sum(1 for e in done if e.get("reasoning_chars")),
            "prompt_tokens": sum(e.get("prompt_tokens") or 0 for e in done),
            "completion_tokens": sum(e.get("completion_tokens") or 0 for e in done),
@@ -490,16 +520,16 @@ def score_entry(e, instr):
          "letters": sum(counts.values()), "chars": len(reply), "reply_sha256": sha256_bytes(reply.encode()),
          "empty": not reply, "cut_off": e.get("finish") == "length",
          "reasoning": bool(e.get("reasoning_chars")) or bool(LEAK.search(reply)),
-         "refusal": bool(REFUSAL.search(reply)), "error": "error" in e,
+         "refusal": bool(REFUSAL.search(reply)), "error": "error" in e, "context": e.get("finish") == "context",
          "romanized": label == "en" and roman_words(reply) >= ROMAN_MIN}
     if e["group"] == "I":
         base_id = e["id"]
         r["check"] = instr[base_id]["check"]
-        r["pass"] = "" if r["error"] else check_instruction(instr[base_id]["check"], instr[base_id]["params"], reply)
+        r["pass"] = "" if (r["error"] or r["context"]) else check_instruction(instr[base_id]["check"], instr[base_id]["params"], reply)
         r["sinhala"] = label == "si"
     else:
         r["check"] = "language"
-        r["pass"] = "" if (e["expect"] == "report" or r["error"]) else label == e["expect"]
+        r["pass"] = "" if (e["expect"] == "report" or r["error"] or r["context"]) else label == e["expect"]
         r["sinhala"] = label == "si"
     return r
 
@@ -567,7 +597,7 @@ def cmd_score(a):
                 w.writerows(data)
     flags = collections.Counter()
     for r in rows:
-        for f in ("empty", "cut_off", "reasoning", "refusal", "error", "romanized"):
+        for f in ("empty", "cut_off", "reasoning", "refusal", "error", "context", "romanized"):
             flags[f] += bool(r[f])
     print(f"prompts {sha[:12]}; {len(rows)} replies; flags {dict(flags)}")
     for t in table:
@@ -659,7 +689,7 @@ def cmd_rating(a):
 
 def cmd_run(a):
     prompts, sha = read_prompts(a.prompts, a.any_prompts)
-    us = units(prompts, a.part)[:a.first] if a.first else units(prompts, a.part)
+    us = select(units(prompts, a.part), a.first, a.only.split(",") if a.only else None)
     s0 = us[0]["steps"][0]
     body = build_body(a.model, us[0]["system"], [("user", s0["prompt"])], us[0]["temperature"], us[0]["seed"],
                       a.max_tokens, a.wrap)
@@ -675,7 +705,7 @@ def cmd_run(a):
         mcq.check_base_url(a.base_url)
         key = mcq.read_key(a.key_file)
     run = run_part(a.model, a.base_url, key, prompts, a.prompts, sha, a.part, a.out, a.first, a.max_tokens,
-                   a.timeout, a.resume, a.wrap)
+                   a.timeout, a.resume, a.wrap, only=a.only.split(",") if a.only else None)
     print(json.dumps({k: run[k] for k in ("requested", "answered", "errors", "cut_off_by_max_tokens",
                                            "with_reasoning_text", "completion_tokens", "wall_seconds")}))
 
@@ -797,6 +827,13 @@ def self_test():
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             seen.append(body)
             last = body["messages"][-1]["content"] if "messages" in body else body["prompt"]
+            if "TOO LONG" in last:
+                data = b'{"error":{"code":400,"message":"the request exceeds the available context size, try increasing it","type":"exceed_context_size_error"}}'
+                self.send_response(400)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             if fail_once["on"] and "C2" in last:
                 fail_once["on"] = False
                 self.send_response(400)
@@ -846,13 +883,25 @@ def self_test():
         check(all("Current date: 2026-12-21.\n\nSYS SI\n\n" in b["prompt"] for b in seen[n_before:]), "raw run carries sys-si")
         run_part("fake-m", base, KEY, prompts, pp, psha, "I-en", d, log=quiet)
         run_part("fake-m", base, KEY, prompts, pp, psha, "L-none", d, log=quiet)
+        p2 = json.loads(json.dumps(prompts))
+        p2["chats"][0]["turns"] = [{"prompt": "C1", "expect": "si", "meaning": None},
+                                   {"prompt": "C2 TOO LONG", "expect": "en", "meaning": None},
+                                   {"prompt": "C3", "expect": "si", "meaning": None}]
+        d2 = os.path.join(d, "ctx")
+        run = run_part("fake-m", base, KEY, p2, pp, psha, "L-sys-en", d2, only=["L6-1"], sleep=lambda s: None, log=quiet)
+        ctx = read_answers([os.path.join(d2, "fake-m.L-sys-en.answers.jsonl")])
+        check(run["complete"] and run["errors"] == 0 and run["context_exceeded"] == 2 and
+              [e.get("finish") for e in ctx] == ["stop", "context", "context"], "context full: recorded, rest not sent")
+        check(score_entry(ctx[1], {})["pass"] == "" and score_entry(ctx[1], {})["context"], "context full: not scored")
+        check([unit_id(u) for u in select(units(prompts, "L-sys-en"), only=["L6-1", "L2-01"])] == ["L2-01", "L6-1"],
+              "--only selects units, chats by their id")
         try:
             run_part("fake-m", base, KEY, prompts, pp, psha, "L-none", d, log=quiet)
             check(False, "a complete run is not run again")
         except SystemExit:
             ok += 1
         rec = json.load(open(os.path.join(d, "fake-m.L-sys-en.run.json")))
-        written = "".join(open(os.path.join(d, f), encoding="utf-8").read() for f in os.listdir(d) if f != "prompts.json")
+        written = "".join(open(os.path.join(d, f), encoding="utf-8").read() for f in os.listdir(d) if f != "prompts.json" and os.path.isfile(os.path.join(d, f)))
         check(KEY not in written, "the key is not written to any file")
         check(rec["prompts_sha256"] == psha and rec["system_message_sha256"] == [sha256_bytes(b"SYS EN")]
               and rec["served_model_names"] == ["fake"], "run record fields")
@@ -892,6 +941,7 @@ def main():
     r.add_argument("--model", required=True)
     r.add_argument("--out", required=True)
     r.add_argument("--first", type=int, help="only the first N units (a trial)")
+    r.add_argument("--only", help="only these units, comma-separated (a trial), for example L1-01,L6-5,I01")
     r.add_argument("--max-tokens", type=int, default=MAX_TOKENS)
     r.add_argument("--timeout", type=int, default=900)
     r.add_argument("--base-url", default=mcq.DEFAULT_URL)
