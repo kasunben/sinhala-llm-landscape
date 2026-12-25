@@ -66,11 +66,11 @@ From Sinhala to English, the prompt says "from Sinhala to English".
 
 ### Scoring
 
-**chrF++** ([Popović, 2017](https://aclanthology.org/W17-4770/)) compares the character groups (up to 6 characters) and the word pairs of the translation with the reference. We used sacrebleu 2.6.0 ([Post, 2018](https://aclanthology.org/W18-6319/)), signature `nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0`. The score is for all 1,012 sentences together (corpus level). We removed only the spaces at the two ends of each reply.
+**chrF++** ([Popović, 2017](https://doi.org/10.18653/v1/W17-4770)) compares the character groups (up to 6 characters) and the word pairs of the translation with the reference. We used sacrebleu 2.6.0 ([Post, 2018](https://doi.org/10.18653/v1/W18-6319)), signature `nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0`. The score is for all 1,012 sentences together (corpus level). We removed only the spaces at the two ends of each reply.
 
 Each chrF++ has a 95% interval from 1,000 bootstrap samples of the sentences (seed 20261223). To compare a model with Gemma 4 26B, we used the same 1,000 samples for the two models (paired bootstrap). We call a difference significant if its interval does not include 0.
 
-**COMET** ([Rei et al., 2022](https://aclanthology.org/2022.wmt-1.52/)) is a model that reads the source sentence, the translation and the reference, and gives a score. We used `Unbabel/wmt22-comet-da` (revision `2760a223`) with `unbabel-comet` 2.2.7, on the CPU, with no network connection. COMET uses XLM-R, which was trained with Sinhala text, but its training data for translation scores has little Sinhala.
+**COMET** ([Rei et al., 2022](https://doi.org/10.18653/v1/2022.wmt-1.52)) is a model that reads the source sentence, the translation and the reference, and gives a score. We used `Unbabel/wmt22-comet-da` (revision `2760a223`) with `unbabel-comet` 2.2.7, on the CPU, with no network connection. COMET uses XLM-R, which was trained with Sinhala text, but its training data for translation scores has little Sinhala.
 
 **Checks on each reply.** A script marks each reply that is empty, cut off, contains reasoning text, contains an English refusal, is a copy of the source sentence, or is in the wrong script (less than half of its letters in the script of the target language). A marked reply stays in the score.
 
@@ -246,9 +246,9 @@ The models and tests that we left out, and the reasons, are in [DECISIONS.md](..
 
 ### References
 
-- Maja Popović. 2017. [chrF++: words helping character n-grams](https://aclanthology.org/W17-4770/). In Proceedings of the Second Conference on Machine Translation (WMT 2017).
-- Matt Post. 2018. [A Call for Clarity in Reporting BLEU Scores](https://aclanthology.org/W18-6319/). In Proceedings of the Third Conference on Machine Translation (WMT 2018).
-- Ricardo Rei et al. 2022. [COMET-22: Unbabel-IST 2022 Submission for the Metrics Shared Task](https://aclanthology.org/2022.wmt-1.52/). In Proceedings of the Seventh Conference on Machine Translation (WMT 2022). Model: [Unbabel/wmt22-comet-da](https://huggingface.co/Unbabel/wmt22-comet-da).
+- Maja Popović. 2017. [chrF++: words helping character n-grams](https://doi.org/10.18653/v1/W17-4770). In Proceedings of the Second Conference on Machine Translation, pages 612–618.
+- Matt Post. 2018. [A Call for Clarity in Reporting BLEU Scores](https://doi.org/10.18653/v1/W18-6319). In Proceedings of the Third Conference on Machine Translation: Research Papers, pages 186–191.
+- Ricardo Rei et al. 2022. [COMET-22: Unbabel-IST 2022 Submission for the Metrics Shared Task](https://doi.org/10.18653/v1/2022.wmt-1.52). In Proceedings of the Seventh Conference on Machine Translation (WMT), pages 578–585. Model: [Unbabel/wmt22-comet-da](https://huggingface.co/Unbabel/wmt22-comet-da).
 - NLLB Team et al. 2022. [No Language Left Behind: Scaling Human-Centered Machine Translation](https://arxiv.org/abs/2207.04672). Data: [openlanguagedata/flores_plus](https://huggingface.co/datasets/openlanguagedata/flores_plus).
 - Kasun Benthara. 2026. [Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026](https://github.com/kasunben/sinhala-llm-landscape).
 - Models: as in [Supplement B2](../b2-mcq-accuracy/README.md#references) and [Supplement B3](../b3-sinhalammlu/README.md#references).
