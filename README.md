@@ -88,6 +88,7 @@ Facts about Sinhala support change quickly. If a figure is wrong or out of date,
 Use the "Cite this repository" button on GitHub, or the entry in [`CITATION.cff`](CITATION.cff). Each release is archived on Zenodo with its own DOI:
 
 - All versions (always the latest): [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
+- Version 2.0: [10.5281/zenodo.25671153](https://doi.org/10.5281/zenodo.25671153)
 - Version 0.1.2: [10.5281/zenodo.25522133](https://doi.org/10.5281/zenodo.25522133)
 
 Cite the DOI of all versions, or the DOI of the version that you used if a later version changes a result.
