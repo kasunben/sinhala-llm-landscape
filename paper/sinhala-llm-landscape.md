@@ -1,6 +1,6 @@
 # Sinhala Language Support in Large Language Models: status, resources and gaps, December 2026
 
-Dec 19, 2026 · Kasun Benthara \
+Dec 27, 2026 · Kasun Benthara \
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Version 2.0. Corrections and contact: [GitHub issues](https://github.com/kasunben/sinhala-llm-landscape/issues).
 
 ## Abstract
