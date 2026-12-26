@@ -1,0 +1,13 @@
+model,n,language_mean,content_mean,language_1,language_2,language_3,content_1,content_2,content_3
+Inkling-2-Mini-NVFP4,8,2.750,2.750,1,0,7,1,0,7
+gemma-4-26B-A4B,8,2.500,2.500,1,2,5,1,2,5
+gemma-4-12B-qat,8,2.125,2.250,1,5,2,2,2,4
+gemma-4-E4B-it-Q8_0,8,2.000,2.000,3,2,3,3,2,3
+Muse-Glimmer-1.5-30B-INT4,8,1.750,2.000,4,2,2,3,2,3
+ihalage-llama3-sinhala,8,1.500,1.500,4,4,0,4,4,0
+NanoLlama-250M-Instruct,8,1.250,1.250,7,0,1,7,0,1
+gpt-oss-20b-MXFP4,8,1.250,1.250,7,0,1,7,0,1
+Qwen4-35B-A3B,8,1.125,1.250,7,1,0,6,2,0
+SinhalaLLM-1.7B-v2.1,8,1.125,1.125,7,1,0,7,1,0
+Meta-Llama-3-8B-Instruct,8,1.000,1.000,8,0,0,8,0,0
+Ministral-3-8B-Instruct-2512-Q8_0,8,1.000,1.000,8,0,0,8,0,0

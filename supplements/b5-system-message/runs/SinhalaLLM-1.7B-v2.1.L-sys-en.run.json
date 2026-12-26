@@ -1,0 +1,40 @@
+{
+  "script": "10-system-message.py",
+  "script_sha256": "a02bcf02bc6d443d5427951e79afdf4409732c883ce830c91797703f286d71c3",
+  "model": "SinhalaLLM-1.7B-v2.1",
+  "part": "L-sys-en",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "prompts": "prompts.json",
+  "prompts_sha256": "fcc2b6a081639e830fef670fabeaf33900b70b38ed5d8feb25fdfd3a9cd471de",
+  "first_units": null,
+  "only_units": null,
+  "served_model_names": [
+    "SinhalaLLM-1.7B-v2.1"
+  ],
+  "wrap": "none",
+  "endpoint": "/chat/completions",
+  "temperature": 0,
+  "seeds": [],
+  "max_tokens": 1536,
+  "parallel": 1,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "system_message_sha256": [
+    "5e753b3fa0a919e9b154111526fc841aa09f25b4cb74b0a08b844a38edc0a2b8"
+  ],
+  "requested": 80,
+  "answered": 80,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 31,
+  "context_exceeded": 2,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 23609,
+  "completion_tokens": 50591,
+  "request_seconds": 547.3,
+  "wall_seconds": 547.3,
+  "started": "2026-12-26T12:38:47+00:00",
+  "finished": "2026-12-26T12:47:54+00:00",
+  "complete": true
+}

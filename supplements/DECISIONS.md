@@ -8,6 +8,12 @@ If you think that a decision is wrong, or that we did not consider a model, plea
 
 | Date | Supplement | Item | Decision | Reason |
 | --- | --- | --- | --- | --- |
+| 2026-12-26 | B5 | Short correct replies that fail by the 20-letter rule (103, most in Japanese) | Main scores with the rule as fixed before the runs; a sensitivity check with these replies as passes | The rule was fixed before the runs. With these replies as passes, each comparison has the same result (`results/sensitivity.csv`). |
+| 2026-12-26 | B5 | Rating of replies from other conditions and groups | Not done; 96 replies from sys-en, L1 and L2 only | The plan fixed this sample before the runs. One rater, about 1.5 to 2 hours. |
+| 2026-12-25 | B5 | "Hindi" as an example language in the Sinhala system message | Removed in the Sinhala message, kept in the English message | The author removed it when correcting the Sinhala and decided to keep and record the difference. The comparison is also reported without the two Hindi prompts. |
+| 2026-12-25 | B5 | Google Translate and commercial models | Not tested | Google Translate has no system message, and it needs a paid API key or the web page. B5 tests open models that run on the workstation. |
+| 2026-12-25 | B5 | Other wordings of the system message | Not tested; one wording, in English and in Sinhala | The English wording was one of the two best of three wordings in an earlier test on Gemma 4 26B. More wordings would multiply the run time (27.7 hours for one wording). |
+| 2026-12-25 | B5 | The base models and the models left out of B4 | Not tested; the 12 models of B4 | As in B4: base models do not follow an instruction, and the others gave no usable answers in B2 or B3. |
 | 2026-12-24 | B4 | COMET as the main score | chrF++ is the main score; COMET is the second score | COMET gives too high scores to replies in the wrong language and to repeated text (for example 0.6220 for SinhalaLLM 1.7B, with chrF++ 5.71). |
 | 2026-12-24 | B4 | The translations of the models in `results/` | Not published; SHA-256 and chrF++ statistics of each reply published | The FLORES+ terms do not allow a copy that web crawlers can read, and the translations contain much of the FLORES+ text. The scores can be calculated again from the statistics. |
 | 2026-12-23 | B4 | A person check of a sample of translations | Not done yet | It was optional in the plan, and it was not done before this version. The scores come from scripts only. A blind sample read by a Sinhala reader can be added later. |

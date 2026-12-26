@@ -4,7 +4,7 @@ A report on how well current large language models handle Sinhala, what open res
 
 **Read it:** [PDF](paper/sinhala-llm-landscape.pdf) · [Markdown](paper/sinhala-llm-landscape.md) · DOI: [10.5281/zenodo.25425553](https://doi.org/10.5281/zenodo.25425553)
 
-**Version 0.1.3** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 added [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). Version 0.1.3 adds SinhalaLM to B1 as the 15th tokenizer. The working version, 1.0 (not released), adds Sinhala models from the community to B1 (eight tokenizers) and B2 (four models), and starts to add the B1 and B2 results to the paper text. The working version 1.1 adds [B3, Sinhala knowledge of open models on SinhalaMMLU](supplements/b3-sinhalammlu/README.md). The working version 1.2 adds [B4, Sinhala translation by open models on FLORES+](supplements/b4-translation/README.md). Versions 1.x are working versions in this repository: they are not tagged and not released. When the planned measurements are complete, the paper is updated fully and version 2.0 is released, with a new DOI. See the [changelog](CHANGELOG.md).
+**Version 0.1.3** (December 2026). This is a living report: later versions add new measurements, as supplements. Version 0.1.1 added [B1, Sinhala token cost in 14 tokenizers](supplements/b1-token-cost/README.md). Version 0.1.2 added [B2, Sinhala multiple-choice accuracy of eleven open models](supplements/b2-mcq-accuracy/README.md). Version 0.1.3 adds SinhalaLM to B1 as the 15th tokenizer. The working version, 1.0 (not released), adds Sinhala models from the community to B1 (eight tokenizers) and B2 (four models), and starts to add the B1 and B2 results to the paper text. The working version 1.1 adds [B3, Sinhala knowledge of open models on SinhalaMMLU](supplements/b3-sinhalammlu/README.md). The working version 1.2 adds [B4, Sinhala translation by open models on FLORES+](supplements/b4-translation/README.md). The working version 1.3 adds [B5, system messages in Sinhala](supplements/b5-system-message/README.md). Versions 1.x are working versions in this repository: they are not tagged and not released. When the planned measurements are complete, the paper is updated fully and version 2.0 is released, with a new DOI. See the [changelog](CHANGELOG.md).
 
 ## Main findings
 
@@ -16,6 +16,7 @@ A report on how well current large language models handle Sinhala, what open res
 - Open Sinhala work is small, and most instruction data is machine-translated from English.
 - **New in Supplement B3:** on the 1,734 public SinhalaMMLU questions, written in Sinhala for Sri Lankan school examinations, the best open model, Gemma 4 26B, is correct on 66.6%. Each model above the random level is 6 to 31 points lower than on Sinhala reading (Belebele). A SinhalaMMLU fine-tune of Gemma 4 E4B is not better than Gemma 4 E4B without thinking.
 - **New in Supplement B4:** on the 1,012 FLORES+ devtest sentences, Gemma 4 26B translates best from English to Sinhala (chrF++ 48.7). Each general model is 10 to 27 chrF++ points lower into Sinhala than out of Sinhala. The Sinhala fine-tunes write Sinhala, but they reply in Sinhala when asked for English.
+- **New in Supplement B5:** a system message in English makes 8 of 12 open models reply in Sinhala to English questions; the same message written in Sinhala works significantly less well for four of them. A blind rating by the author found 58 of 96 replies in Sinhala script to be broken Sinhala; only Inkling 2 Mini and Gemma 4 26B wrote natural Sinhala in most rated replies.
 - The report names six gaps. The first is the lack of a current, independent Sinhala baseline for open models such as Gemma 3 and 4. Supplement B2 is a first step to fill it.
 
 ## Contents
@@ -34,6 +35,8 @@ A report on how well current large language models handle Sinhala, what open res
 | `scripts/07-check-b3.py` | Checks the results of Supplement B3 against the SinhalaMMLU files ([guide](supplements/b3-sinhalammlu/CHECKING.md)) |
 | `scripts/08-translate.py` | Runs a local model on FLORES+ translation and calculates chrF++ and COMET (Supplement B4) |
 | `scripts/09-check-b4.py` | Checks the results of Supplement B4 against the FLORES+ files ([guide](supplements/b4-translation/CHECKING.md)) |
+| `scripts/10-system-message.py` | Runs a local model with and without a system message, labels the reply language, checks instructions and makes the blind rating page (Supplement B5) |
+| `scripts/11-check-b5.py` | Checks the published results of Supplement B5 ([guide](supplements/b5-system-message/CHECKING.md)) |
 | `supplements/` | Measurements made after the paper, each with its report, results and file hashes ([index](supplements/README.md)) |
 | `register/` | Every Hugging Face model that we considered for the supplements, with the decision and the reason ([list](register/README.md)) |
 

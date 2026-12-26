@@ -1,0 +1,38 @@
+{
+  "script": "10-system-message.py",
+  "script_sha256": "a02bcf02bc6d443d5427951e79afdf4409732c883ce830c91797703f286d71c3",
+  "model": "Muse-Glimmer-1.5-30B-INT4",
+  "part": "L-sys-si",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "prompts": "prompts.json",
+  "prompts_sha256": "fcc2b6a081639e830fef670fabeaf33900b70b38ed5d8feb25fdfd3a9cd471de",
+  "first_units": null,
+  "only_units": null,
+  "served_model_names": [
+    "Muse-Glimmer-1.5-30B-INT4"
+  ],
+  "wrap": "glimmer-final",
+  "endpoint": "/completion",
+  "temperature": 0,
+  "seeds": [],
+  "max_tokens": 1536,
+  "parallel": 1,
+  "chat_template_kwargs": null,
+  "system_message_sha256": [
+    "2777de9531f10ddebc5a1c7c59448484257b5f2231dd3150c46621900c1e850d"
+  ],
+  "requested": 80,
+  "answered": 80,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 13,
+  "context_exceeded": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 50083,
+  "completion_tokens": 47322,
+  "request_seconds": 3538.6,
+  "wall_seconds": 3538.6,
+  "started": "2026-12-26T00:59:37+00:00",
+  "finished": "2026-12-26T01:58:36+00:00",
+  "complete": true
+}

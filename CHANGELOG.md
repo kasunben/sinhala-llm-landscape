@@ -18,6 +18,15 @@ Adds Sinhala models from the community to the two supplements: eight tokenizers 
 - `scripts/06-check-b2.py` and `CHECKING.md`: the new runs are checked; a third public tokenizer (`Captainsl/SinhalaLLM`) for check 4. All checks: 204 same, 0 different (with the `ihalage/llama3-sinhala` rows).
 - `register/`: a list of the 420 Hugging Face models that we considered for the supplements (read 2026-12-22), with the decision and the reason for each.
 
+## 1.3 (working version, not released)
+
+Adds the fifth supplement. The paper text is unchanged.
+
+- `supplements/b5-system-message/`: measurement B5, system messages in Sinhala, 12 open models, measured on 2026-12-25 and 2026-12-26. Each model got 472 requests: 80 with no system message, 80 with a system message in English that sets Sinhala as the default, 80 with the same message in Sinhala, 20 instructions in a system message in English and 20 in Sinhala, and 192 repeats at temperature 0.7. A report (in ASD Simplified Technical English) with one figure, the results as CSV (language label and checks of each reply, pass rates with Wilson intervals, exact McNemar tests), all prompts and all 5,664 replies, the run records (84 runs), the blind rating page with its key and the author's ratings of 96 replies, and steps to check the results. The English system message increased the replies in the expected language for 8 of 12 models (p < 0.001); the Sinhala message was significantly worse than the English one for Llama 3 8B Instruct, Ministral 3 8B, Gemma 4 12B and gpt-oss-20b. The author rated 58 of 96 replies in Sinhala script as broken Sinhala.
+- `scripts/10-system-message.py`: new. Runs a model on the B5 prompts, labels the language of each reply by script, checks 20 instruction types, calculates the scores and makes the blind rating page. Self-test: 79 checks.
+- `scripts/11-check-b5.py` and `supplements/b5-system-message/CHECKING.md`: a script and a guide for readers, to check the results of B5 without a GPU. All checks: same, 0 different.
+- `supplements/DECISIONS.md`: the B5 decisions.
+
 ## 1.2 (working version, not released)
 
 Adds the fourth supplement. The paper text is unchanged.

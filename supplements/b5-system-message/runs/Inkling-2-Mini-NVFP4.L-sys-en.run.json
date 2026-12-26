@@ -1,0 +1,38 @@
+{
+  "script": "10-system-message.py",
+  "script_sha256": "a02bcf02bc6d443d5427951e79afdf4409732c883ce830c91797703f286d71c3",
+  "model": "Inkling-2-Mini-NVFP4",
+  "part": "L-sys-en",
+  "base_url": "http://127.0.0.1:7190/v1",
+  "prompts": "prompts.json",
+  "prompts_sha256": "fcc2b6a081639e830fef670fabeaf33900b70b38ed5d8feb25fdfd3a9cd471de",
+  "first_units": null,
+  "only_units": null,
+  "served_model_names": [
+    "Inkling-2-Mini-NVFP4"
+  ],
+  "wrap": "inkling-final",
+  "endpoint": "/completion",
+  "temperature": 0,
+  "seeds": [],
+  "max_tokens": 1536,
+  "parallel": 1,
+  "chat_template_kwargs": null,
+  "system_message_sha256": [
+    "5e753b3fa0a919e9b154111526fc841aa09f25b4cb74b0a08b844a38edc0a2b8"
+  ],
+  "requested": 80,
+  "answered": 80,
+  "errors": 0,
+  "not_asked": 0,
+  "cut_off_by_max_tokens": 4,
+  "context_exceeded": 0,
+  "with_reasoning_text": 0,
+  "prompt_tokens": 16192,
+  "completion_tokens": 18604,
+  "request_seconds": 596.7,
+  "wall_seconds": 596.7,
+  "started": "2026-12-25T22:39:45+00:00",
+  "finished": "2026-12-25T22:49:42+00:00",
+  "complete": true
+}

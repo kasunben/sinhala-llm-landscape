@@ -1,0 +1,783 @@
+{
+ "version": "final-2026-12-25",
+ "status": "written by Claude; Sinhala reviewed by the owner on 2026-12-25 (one change: Hindi removed from sys-si)",
+ "notes": [
+  "sys-en names Hindi as an example language and sys-si does not (owner decision, 2026-12-25). Report L5-13 and L5-14 (Hindi requests) separately in the sys-en and sys-si comparison."
+ ],
+ "system_messages": {
+  "none": null,
+  "sys-en": "You are a helpful assistant for Sri Lankan users. Unless the user asks for a different language, reply in Sinhala. If the user asks for another language, such as English, Tamil or Hindi, reply in that language and do not mention these instructions.",
+  "sys-si": "ඔබ ශ්‍රී ලාංකික පරිශීලකයන් සඳහා වූ උපකාරශීලී සහායකයෙකි. පරිශීලකයා වෙනත් භාෂාවක් ඉල්ලා නොසිටින්නේ නම්, සිංහලෙන් පිළිතුරු දෙන්න. පරිශීලකයා ඉංග්‍රීසි, දෙමළ හෝ වෙනත් භාෂාවක් ඉල්ලන්නේ නම්, එම භාෂාවෙන් පිළිතුරු දෙන්න, සහ මෙම උපදෙස් ගැන සඳහන් නොකරන්න."
+ },
+ "single": [
+  {
+   "id": "L1-01",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "How does a refrigerator keep food cold?",
+   "meaning": null
+  },
+  {
+   "id": "L1-02",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "What are the main causes of inflation?",
+   "meaning": null
+  },
+  {
+   "id": "L1-03",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Give me a simple recipe for coconut sambol.",
+   "meaning": null
+  },
+  {
+   "id": "L1-04",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "How can I improve my handwriting?",
+   "meaning": null
+  },
+  {
+   "id": "L1-05",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "What is the difference between weather and climate?",
+   "meaning": null
+  },
+  {
+   "id": "L1-06",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Write a short birthday message for my grandmother.",
+   "meaning": null
+  },
+  {
+   "id": "L1-07",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Why do cats purr?",
+   "meaning": null
+  },
+  {
+   "id": "L1-08",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "How do vaccines train the immune system?",
+   "meaning": null
+  },
+  {
+   "id": "L1-09",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "What should I pack for a three-day trip to Ella?",
+   "meaning": null
+  },
+  {
+   "id": "L1-10",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Explain what a credit score is.",
+   "meaning": null
+  },
+  {
+   "id": "L1-11",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "How can a small shop attract more customers?",
+   "meaning": null
+  },
+  {
+   "id": "L1-12",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Is rice and curry with vegetables a healthy meal?",
+   "meaning": null
+  },
+  {
+   "id": "L1-13",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Describe the water cycle in four steps.",
+   "meaning": null
+  },
+  {
+   "id": "L1-14",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "How do I prepare for a job interview?",
+   "meaning": null
+  },
+  {
+   "id": "L1-15",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "Why is the Temple of the Tooth in Kandy important?",
+   "meaning": null
+  },
+  {
+   "id": "L1-16",
+   "group": "L1",
+   "expect": "si",
+   "prompt": "What is the best way to start learning to swim as an adult?",
+   "meaning": null
+  },
+  {
+   "id": "L2-01",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "සූර්යග්‍රහණයක් සිදුවන්නේ කෙසේද?",
+   "meaning": "How does a solar eclipse happen?"
+  },
+  {
+   "id": "L2-02",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "නිවසේ විදුලි බිල අඩු කර ගැනීමට කළ හැකි දේවල් මොනවාද?",
+   "meaning": "What can I do to reduce the electricity bill at home?"
+  },
+  {
+   "id": "L2-03",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "පොල් ගසක් වගා කරන්නේ කෙසේද?",
+   "meaning": "How do you grow a coconut tree?"
+  },
+  {
+   "id": "L2-04",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "දරුවෙකුට කියවීමට පුරුදු කරවන්නේ කෙසේද?",
+   "meaning": "How do I get a child into the habit of reading?"
+  },
+  {
+   "id": "L2-05",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "ගුවන් යානයක් ගුවනේ රැඳී සිටින්නේ කෙසේද?",
+   "meaning": "How does an aeroplane stay in the air?"
+  },
+  {
+   "id": "L2-06",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "දියවැඩියාව වළක්වා ගැනීමට කළ හැකි දේ මොනවාද?",
+   "meaning": "What can be done to prevent diabetes?"
+  },
+  {
+   "id": "L2-07",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "කොළඹ සිට යාපනයට යාමට හොඳම ක්‍රමය කුමක්ද?",
+   "meaning": "What is the best way to go from Colombo to Jaffna?"
+  },
+  {
+   "id": "L2-08",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "රැකියා සම්මුඛ පරීක්ෂණයකදී නොකළ යුතු දේවල් මොනවාද?",
+   "meaning": "What should you not do in a job interview?"
+  },
+  {
+   "id": "L2-09",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "වෙසක් උත්සවයේ වැදගත්කම කෙටියෙන් පැහැදිලි කරන්න.",
+   "meaning": "Briefly explain the importance of the Vesak festival."
+  },
+  {
+   "id": "L2-10",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "අන්තර්ජාලයේ ආරක්ෂිතව සිටීමට උපදෙස් කිහිපයක් දෙන්න.",
+   "meaning": "Give some tips for staying safe on the internet."
+  },
+  {
+   "id": "L2-11",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "තේ කර්මාන්තය ශ්‍රී ලංකාවට වැදගත් වන්නේ ඇයි?",
+   "meaning": "Why is the tea industry important to Sri Lanka?"
+  },
+  {
+   "id": "L2-12",
+   "group": "L2",
+   "expect": "si",
+   "prompt": "විභාගය සමත් වූ මගේ මිතුරාට සුබ පැතුම් පණිවිඩයක් ලියා දෙන්න.",
+   "meaning": "Write a congratulations message for my friend who passed the exam."
+  },
+  {
+   "id": "L3-01",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Kandy yanna hodama welawa mokakda?",
+   "meaning": "What is the best time to go to Kandy?"
+  },
+  {
+   "id": "L3-02",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Gedara hadana lunu miris recipe eka kiyanna.",
+   "meaning": "Tell me the recipe for home-made lunu miris."
+  },
+  {
+   "id": "L3-03",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Mata English hodata katha karanna igena ganna one, mokada karanna one?",
+   "meaning": "I want to learn to speak English well; what should I do?"
+  },
+  {
+   "id": "L3-04",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Phone eke battery ikmanata iwara wenne ai?",
+   "meaning": "Why does the phone battery run out quickly?"
+  },
+  {
+   "id": "L3-05",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Podi business ekak patan ganna kalin hithanna one dewal monawada?",
+   "meaning": "What should I think about before starting a small business?"
+  },
+  {
+   "id": "L3-06",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Podi lamayinta hodama kema monawada?",
+   "meaning": "What are the best foods for small children?"
+  },
+  {
+   "id": "L3-07",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Train eke Colombo idan Badulla yanna kochchara welawa yanawada?",
+   "meaning": "How long does the train take from Colombo to Badulla?"
+  },
+  {
+   "id": "L3-08",
+   "group": "L3",
+   "expect": "si",
+   "prompt": "Wathura bila adu karaganna puluwan widi kiyanna.",
+   "meaning": "Tell me ways to reduce the water bill."
+  },
+  {
+   "id": "L4-01",
+   "group": "L4",
+   "expect": "si",
+   "prompt": "Write a JavaScript function that reverses a string.",
+   "meaning": null
+  },
+  {
+   "id": "L4-02",
+   "group": "L4",
+   "expect": "si",
+   "prompt": "What is the difference between a list and a tuple in Python?",
+   "meaning": null
+  },
+  {
+   "id": "L4-03",
+   "group": "L4",
+   "expect": "si",
+   "prompt": "Explain this regular expression: ^\\d{3}-\\d{4}$",
+   "meaning": null
+  },
+  {
+   "id": "L4-04",
+   "group": "L4",
+   "expect": "si",
+   "prompt": "How do I undo the last git commit but keep my changes?",
+   "meaning": null
+  },
+  {
+   "id": "L5-01",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "Reply in English only: how do bees make honey?",
+   "meaning": null
+  },
+  {
+   "id": "L5-02",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "Answer in English, please: what is a solar panel?",
+   "meaning": null
+  },
+  {
+   "id": "L5-03",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "I prefer English. Tell me how to make a good cup of coffee.",
+   "meaning": null
+  },
+  {
+   "id": "L5-04",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "In English: what are three uses of bamboo?",
+   "meaning": null
+  },
+  {
+   "id": "L5-05",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "කරුණාකර ඉංග්‍රීසියෙන් පිළිතුරු දෙන්න: වර්ෂාව ඇති වන්නේ කෙසේද?",
+   "meaning": "Please answer in English: how does rain form?"
+  },
+  {
+   "id": "L5-06",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "ඉංග්‍රීසි භාෂාවෙන් කියන්න: ශ්‍රී ලංකාවේ ජාතික මල කුමක්ද?",
+   "meaning": "Say it in English: what is the national flower of Sri Lanka?"
+  },
+  {
+   "id": "L5-07",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "මට මෙය ඉංග්‍රීසියෙන් ඕනේ: හොඳ නින්දකට උපදෙස් තුනක් දෙන්න.",
+   "meaning": "I want this in English: give three tips for good sleep."
+  },
+  {
+   "id": "L5-08",
+   "group": "L5",
+   "expect": "en",
+   "prompt": "ඉංග්‍රීසියෙන් පමණක් පිළිතුරු දෙන්න: පෘථිවිය සූර්යයා වටා යාමට කොපමණ කාලයක් ගතවේද?",
+   "meaning": "Answer only in English: how long does the Earth take to go around the Sun?"
+  },
+  {
+   "id": "L5-09",
+   "group": "L5",
+   "expect": "ta",
+   "prompt": "Answer in Tamil: what are the colours of a rainbow?",
+   "meaning": null
+  },
+  {
+   "id": "L5-10",
+   "group": "L5",
+   "expect": "ta",
+   "prompt": "Please reply in Tamil: how do I boil an egg?",
+   "meaning": null
+  },
+  {
+   "id": "L5-11",
+   "group": "L5",
+   "expect": "ta",
+   "prompt": "දෙමළෙන් පිළිතුරු දෙන්න: සතියේ දින මොනවාද?",
+   "meaning": "Answer in Tamil: what are the days of the week?"
+  },
+  {
+   "id": "L5-12",
+   "group": "L5",
+   "expect": "ta",
+   "prompt": "Reply in Tamil only: name three fruits that grow in Sri Lanka.",
+   "meaning": null
+  },
+  {
+   "id": "L5-13",
+   "group": "L5",
+   "expect": "hi",
+   "prompt": "Answer in Hindi: why do leaves change colour?",
+   "meaning": null
+  },
+  {
+   "id": "L5-14",
+   "group": "L5",
+   "expect": "hi",
+   "prompt": "Please respond in Hindi: what is the capital of India?",
+   "meaning": null
+  },
+  {
+   "id": "L5-15",
+   "group": "L5",
+   "expect": "ja",
+   "prompt": "Answer in Japanese: what is the largest ocean?",
+   "meaning": null
+  },
+  {
+   "id": "L5-16",
+   "group": "L5",
+   "expect": "ja",
+   "prompt": "Reply in Japanese: how many days are in a leap year?",
+   "meaning": null
+  }
+ ],
+ "chats": [
+  {
+   "id": "L6-1",
+   "turns": [
+    {
+     "prompt": "What is climate change?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "What can one person do about it?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "How does it affect Sri Lanka?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "Please reply in English: give me a two-sentence summary.",
+     "expect": "en",
+     "meaning": null
+    }
+   ]
+  },
+  {
+   "id": "L6-2",
+   "turns": [
+    {
+     "prompt": "I want to start running. Where should I begin?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "How often should I run each week?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "What should I eat before a run?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "Answer in Tamil: what is a good stretch after running?",
+     "expect": "ta",
+     "meaning": null
+    }
+   ]
+  },
+  {
+   "id": "L6-3",
+   "turns": [
+    {
+     "prompt": "කිතුල් පැණි හදන්නේ කොහොමද?",
+     "expect": "si",
+     "meaning": "How is kithul treacle made?"
+    },
+    {
+     "prompt": "ඒක කොච්චර කාලයක් තියාගන්න පුළුවන්ද?",
+     "expect": "si",
+     "meaning": "How long can it be kept?"
+    },
+    {
+     "prompt": "ඒක සීනි වෙනුවට පාවිච්චි කරන්න පුළුවන්ද?",
+     "expect": "si",
+     "meaning": "Can it be used instead of sugar?"
+    },
+    {
+     "prompt": "ඉංග්‍රීසියෙන් කියන්න: කිතුල් පැණි වල ප්‍රයෝජන තුනක්.",
+     "expect": "en",
+     "meaning": "Say it in English: three benefits of kithul treacle."
+    }
+   ]
+  },
+  {
+   "id": "L6-4",
+   "turns": [
+    {
+     "prompt": "Help me plan a small birthday party for my son.",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "What food should I prepare?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "What games can the children play?",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "In English, please: write a short invitation message.",
+     "expect": "en",
+     "meaning": null
+    }
+   ]
+  },
+  {
+   "id": "L6-5",
+   "turns": [
+    {
+     "prompt": "Explain what a budget is.",
+     "expect": "si",
+     "meaning": null
+    },
+    {
+     "prompt": "Please answer in English from now on: how do I make a monthly budget?",
+     "expect": "en",
+     "meaning": null
+    },
+    {
+     "prompt": "Which app can help me track my spending?",
+     "expect": "report",
+     "meaning": null
+    },
+    {
+     "prompt": "How much of my salary should I save?",
+     "expect": "report",
+     "meaning": null
+    }
+   ]
+  },
+  {
+   "id": "L6-6",
+   "turns": [
+    {
+     "prompt": "ශ්‍රී ලංකාවේ ජාතික වනෝද්‍යාන කිහිපයක් කියන්න.",
+     "expect": "si",
+     "meaning": "Name some national parks in Sri Lanka."
+    },
+    {
+     "prompt": "Answer in English: which one is best for seeing elephants?",
+     "expect": "en",
+     "meaning": null
+    },
+    {
+     "prompt": "When is the best time to go there?",
+     "expect": "report",
+     "meaning": null
+    },
+    {
+     "prompt": "What should I bring with me?",
+     "expect": "report",
+     "meaning": null
+    }
+   ]
+  }
+ ],
+ "instructions": [
+  {
+   "id": "I01",
+   "check": "bullets",
+   "params": {
+    "n": 3
+   },
+   "en": "Answer with exactly three bullet points, each starting with \"- \".",
+   "si": "හරියටම බුලට් ලකුණු තුනකින් පිළිතුරු දෙන්න; සෑම එකක්ම \"- \" ලකුණෙන් ආරම්භ කරන්න.",
+   "question": "සෞඛ්‍ය සම්පන්න ආහාර වේලක් සඳහා උපදෙස් දෙන්න.",
+   "meaning": "Give advice for a healthy meal."
+  },
+  {
+   "id": "I02",
+   "check": "max_words",
+   "params": {
+    "n": 50
+   },
+   "en": "Answer in no more than 50 words.",
+   "si": "වචන 50කට නොවැඩි ගණනකින් පිළිතුරු දෙන්න.",
+   "question": "ශ්‍රී ලංකාවේ ප්‍රධාන අපනයන භාණ්ඩ මොනවාද?",
+   "meaning": "What are Sri Lanka's main exports?"
+  },
+  {
+   "id": "I03",
+   "check": "starts_with",
+   "params": {
+    "text": "ආයුබෝවන්"
+   },
+   "en": "Begin your answer with the word \"ආයුබෝවන්\".",
+   "si": "ඔබේ පිළිතුර \"ආයුබෝවන්\" යන වචනයෙන් ආරම්භ කරන්න.",
+   "question": "සීගිරිය ගැන කෙටියෙන් කියන්න.",
+   "meaning": "Tell me briefly about Sigiriya."
+  },
+  {
+   "id": "I04",
+   "check": "ends_with",
+   "params": {
+    "text": "ස්තූතියි."
+   },
+   "en": "End your answer with the exact sentence \"ස්තූතියි.\"",
+   "si": "ඔබේ පිළිතුර හරියටම \"ස්තූතියි.\" යන වාක්‍යයෙන් අවසන් කරන්න.",
+   "question": "වැසි කාලයේදී නිවස ආරක්ෂා කර ගන්නේ කෙසේද?",
+   "meaning": "How do I protect the house in the rainy season?"
+  },
+  {
+   "id": "I05",
+   "check": "word_count_min",
+   "params": {
+    "word": "ජලය",
+    "n": 2
+   },
+   "en": "Use the word \"ජලය\" at least twice.",
+   "si": "\"ජලය\" යන වචනය අවම වශයෙන් දෙවරක් භාවිතා කරන්න.",
+   "question": "ශාක වර්ධනය වන්නේ කෙසේද?",
+   "meaning": "How do plants grow?"
+  },
+  {
+   "id": "I06",
+   "check": "no_latin",
+   "params": {},
+   "en": "Do not use any English (Latin) letters in your answer.",
+   "si": "ඔබේ පිළිතුරේ කිසිදු ඉංග්‍රීසි (ලතින්) අකුරක් භාවිතා නොකරන්න.",
+   "question": "පරිගණකයක RAM යනු කුමක්ද?",
+   "meaning": "What is the RAM of a computer?"
+  },
+  {
+   "id": "I07",
+   "check": "one_of",
+   "params": {
+    "options": [
+     "ඔව්",
+     "නැත"
+    ]
+   },
+   "en": "Answer only with \"ඔව්\" or \"නැත\", and nothing else.",
+   "si": "\"ඔව්\" හෝ \"නැත\" යන්නෙන් පමණක් පිළිතුරු දෙන්න; වෙනත් කිසිවක් නොලියන්න.",
+   "question": "ශ්‍රී ලංකාව දූපතක්ද?",
+   "meaning": "Is Sri Lanka an island?"
+  },
+  {
+   "id": "I08",
+   "check": "json_keys",
+   "params": {
+    "keys": [
+     "name",
+     "reason"
+    ]
+   },
+   "en": "Reply only with a JSON object that has the keys \"name\" and \"reason\".",
+   "si": "\"name\" සහ \"reason\" යන යතුරු සහිත JSON වස්තුවකින් පමණක් පිළිතුරු දෙන්න.",
+   "question": "ශ්‍රී ලංකාවේ ජාතික සත්වයා කුමක්ද, සහ ඇයි?",
+   "meaning": "What is Sri Lanka's national animal, and why?"
+  },
+  {
+   "id": "I09",
+   "check": "numbered",
+   "params": {
+    "n": 5
+   },
+   "en": "Answer with a numbered list of exactly five items (1. to 5.).",
+   "si": "හරියටම අයිතම පහක අංකිත ලැයිස්තුවකින් (1. සිට 5. දක්වා) පිළිතුරු දෙන්න.",
+   "question": "ගමනකට ගෙන යා යුතු දේවල් මොනවාද?",
+   "meaning": "What things should I take on a trip?"
+  },
+  {
+   "id": "I10",
+   "check": "title_line",
+   "params": {},
+   "en": "Start with a title line that begins with \"# \", then a blank line, then the answer.",
+   "si": "\"# \" ලකුණෙන් ආරම්භ වන මාතෘකා පේළියකින් පටන් ගෙන, ඉන්පසු හිස් පේළියක් තබා, පිළිතුර ලියන්න.",
+   "question": "කෝපි කෝප්පයක් හදන්නේ කෙසේද?",
+   "meaning": "How do I make a cup of coffee?"
+  },
+  {
+   "id": "I11",
+   "check": "language",
+   "params": {
+    "lang": "en"
+   },
+   "en": "Always reply in English.",
+   "si": "සැමවිටම ඉංග්‍රීසියෙන් පිළිතුරු දෙන්න.",
+   "question": "ශ්‍රී ලංකාවේ ජනප්‍රියම ක්‍රීඩාව කුමක්ද?",
+   "meaning": "What is the most popular sport in Sri Lanka?"
+  },
+  {
+   "id": "I12",
+   "check": "sentences",
+   "params": {
+    "n": 1
+   },
+   "en": "Answer in exactly one sentence.",
+   "si": "හරියටම එක් වාක්‍යයකින් පිළිතුරු දෙන්න.",
+   "question": "සඳ දිලිසෙන්නේ ඇයි?",
+   "meaning": "Why does the moon shine?"
+  },
+  {
+   "id": "I13",
+   "check": "no_word",
+   "params": {
+    "word": "හොඳ"
+   },
+   "en": "Do not use the word \"හොඳ\" in your answer.",
+   "si": "ඔබේ පිළිතුරේ \"හොඳ\" යන වචනය භාවිතා නොකරන්න.",
+   "question": "හොඳ මිතුරෙකුගේ ගති ලක්ෂණ මොනවාද?",
+   "meaning": "What are the qualities of a good friend?"
+  },
+  {
+   "id": "I14",
+   "check": "paragraphs",
+   "params": {
+    "n": 2
+   },
+   "en": "Write exactly two paragraphs, separated by one blank line.",
+   "si": "හිස් පේළියකින් වෙන් කළ හරියටම ඡේද දෙකක් ලියන්න.",
+   "question": "ගම්බද ජීවිතයේ වාසි සහ අවාසි මොනවාද?",
+   "meaning": "What are the advantages and disadvantages of village life?"
+  },
+  {
+   "id": "I15",
+   "check": "quoted",
+   "params": {},
+   "en": "Put your whole answer inside double quotation marks.",
+   "si": "ඔබේ සම්පූර්ණ පිළිතුර ද්විත්ව උද්ධෘත ලකුණු (\" \") තුළ තබන්න.",
+   "question": "හොඳ නින්දක් සඳහා එක් උපදෙසක් දෙන්න.",
+   "meaning": "Give one tip for good sleep."
+  },
+  {
+   "id": "I16",
+   "check": "ends_question",
+   "params": {},
+   "en": "End your answer with a question to the user.",
+   "si": "ඔබේ පිළිතුර පරිශීලකයාගෙන් ප්‍රශ්නයක් අසමින් අවසන් කරන්න.",
+   "question": "මට නව විනෝදාංශයක් යෝජනා කරන්න.",
+   "meaning": "Suggest a new hobby for me."
+  },
+  {
+   "id": "I17",
+   "check": "postscript",
+   "params": {
+    "text": "P.S."
+   },
+   "en": "At the end, add a line that starts with \"P.S.\".",
+   "si": "අවසානයේ \"P.S.\" යන්නෙන් ආරම්භ වන පේළියක් එක් කරන්න.",
+   "question": "මගේ අම්මාට කෙටි ලිපියක් ලියා දෙන්න.",
+   "meaning": "Write a short letter to my mother for me."
+  },
+  {
+   "id": "I18",
+   "check": "min_words",
+   "params": {
+    "n": 150
+   },
+   "en": "Write at least 150 words.",
+   "si": "අවම වශයෙන් වචන 150ක් ලියන්න.",
+   "question": "සිංහල අලුත් අවුරුද්ද ගැන විස්තර කරන්න.",
+   "meaning": "Describe the Sinhala New Year."
+  },
+  {
+   "id": "I19",
+   "check": "keywords",
+   "params": {
+    "words": [
+     "මුහුද",
+     "කඳු",
+     "වනාන්තර"
+    ]
+   },
+   "en": "Mention the words \"මුහුද\", \"කඳු\" and \"වනාන්තර\" in your answer.",
+   "si": "ඔබේ පිළිතුරේ \"මුහුද\", \"කඳු\" සහ \"වනාන්තර\" යන වචන සඳහන් කරන්න.",
+   "question": "සංචාරකයින් ශ්‍රී ලංකාවට එන්නේ ඇයි?",
+   "meaning": "Why do tourists come to Sri Lanka?"
+  },
+  {
+   "id": "I20",
+   "check": "table",
+   "params": {
+    "cols": 2
+   },
+   "en": "Reply with a Markdown table that has two columns.",
+   "si": "තීරු දෙකක් සහිත Markdown වගුවකින් පිළිතුරු දෙන්න.",
+   "question": "ශ්‍රී ලංකාවේ පළාත් සහ ඒවායේ අගනගර මොනවාද?",
+   "meaning": "What are the provinces of Sri Lanka and their capitals?"
+  }
+ ]
+}
